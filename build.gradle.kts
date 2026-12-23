@@ -1,3 +1,6 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+
 plugins {
     kotlin("jvm") version "2.3.20"
     id("net.neoforged.moddev") version "2.0.151"
@@ -47,5 +50,29 @@ tasks.test {
 tasks.processResources {
     filesMatching("META-INF/neoforge.mods.toml") {
         expand("version" to project.version)
+    }
+}
+
+// Only workspaces with an explicit local profile path install the tested JAR.
+val profilePath = providers.fileContents(layout.projectDirectory.file(".curseforge-profile")).asText
+if (profilePath.isPresent) {
+    val instance = file(profilePath.get().trim())
+    val archive = tasks.jar.flatMap { it.archiveFile }
+    tasks.build {
+        doLast {
+            val mods = instance.resolve("mods")
+            check(instance.resolve("minecraftinstance.json").isFile && mods.isDirectory) {
+                "Invalid CurseForge profile: $instance"
+            }
+            val target = mods.resolve("passatempos.jar").toPath()
+            val temp = Files.createTempFile(mods.toPath(), "passatempos-", ".tmp")
+            try {
+                Files.copy(archive.get().asFile.toPath(), temp, StandardCopyOption.REPLACE_EXISTING)
+                Files.move(temp, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+                logger.lifecycle("Passatempos installed in {}", instance)
+            } finally {
+                Files.deleteIfExists(temp)
+            }
+        }
     }
 }
