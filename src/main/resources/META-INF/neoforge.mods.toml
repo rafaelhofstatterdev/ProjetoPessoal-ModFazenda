@@ -1,0 +1,17 @@
+license="All Rights Reserved"
+
+[[mods]]
+modId="passatempos"
+version="${version}"
+displayName="Passatempos"
+description="Enjoy the little things."
+
+[[dependencies.passatempos]]
+modId="minecraft"
+type="required"
+versionRange="[26.1.2]"
+
+[[dependencies.passatempos]]
+modId="neoforge"
+type="required"
+versionRange="[26.1.2.130,26.1.3)"
