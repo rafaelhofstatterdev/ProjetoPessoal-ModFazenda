@@ -14,4 +14,5 @@ Estas regras se aplicam a todas as tarefas neste repositório.
 - Verifique as alterações e execute os testes pertinentes, quando aplicável.
 - Faça commit, publique a branch e abra um pull request no GitHub ao concluir cada entrega com alterações versionáveis. Informe o link ao Rafael.
 - Em discussões exclusivamente conceituais, sem arquivos alterados, mantenha a discussão no chat até que Rafael solicite registrar uma decisão no repositório.
+- Ao concluir qualquer tarefa ou etapa de planejamento, sugira proativamente o próximo passo concreto e relevante para o projeto. Submeta as decisões necessárias a perguntas interativas antes de iniciar seu desenvolvimento.
 - Utilize o GitHub CLI (`gh`) para operações no GitHub.
