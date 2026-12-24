@@ -9,6 +9,8 @@ item_ids:
   - passatempos:potato_seeds
   - passatempos:seed_bag
   - passatempos:seed_stall
+  - passatempos:watering_can
+  - passatempos:sprinkler
 ---
 
 # Seed quality
@@ -34,6 +36,22 @@ Place three wool blocks across the top of a crafting table, an emerald between t
 Put string in both top corners, leather on both sides of the middle row and three leather across the bottom. Use the bag in the air to open its 27 slots. Shift-click to transfer seeds. The bag groups stacks by crop and quality.
 
 Right-click a stack to select it. Hold the bag and right-click farmland to plant. Sneak to open the bag on farmland. When the selected variety runs out, choose another to continue.
+
+## Irrigation
+
+### Copper watering can
+
+Place an empty bucket between two copper ingots and a third ingot below it. Use the can on a water source to fill it without consuming the source. The blue bar shows the remaining water.
+
+Right-click farmland or a crop to water a 3×3 area. One refill provides 32 uses. Fully hydrated soil costs no water.
+
+### Copper sprinkler
+
+Place copper ingots in all four corners, redstone dust in the center and iron ingots above and below the dust.
+
+Dig a one-block hole in the center of your garden and fill it with water. Aim at the source with the sprinkler to preview its range. Right-click to install. Every two seconds it waters farmland at the source level up to five blocks in each direction, including corners. Flowing water will not power it.
+
+Both tools restore moisture without advancing crop stages.
 
 ## Try it
 

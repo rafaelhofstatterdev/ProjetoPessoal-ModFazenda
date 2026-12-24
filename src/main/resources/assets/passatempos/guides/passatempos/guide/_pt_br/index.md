@@ -9,6 +9,8 @@ item_ids:
   - passatempos:potato_seeds
   - passatempos:seed_bag
   - passatempos:seed_stall
+  - passatempos:watering_can
+  - passatempos:sprinkler
 ---
 
 # Qualidade das sementes
@@ -34,6 +36,22 @@ Na bancada de trabalho, coloque três lãs na primeira linha, uma esmeralda entr
 Coloque duas linhas nos cantos superiores da grade, dois couros nas laterais do meio e três couros na base. Use a bolsa no ar para abrir os 27 espaços. Clique com Shift para transferir sementes. A bolsa agrupa as pilhas por cultura e qualidade.
 
 Clique com o botão direito em uma pilha para selecioná-la. Com a bolsa na mão, use o botão direito na terra arada para plantar. Agache-se para abrir a bolsa sobre a terra. Se a variedade acabar, escolha outra antes de continuar.
+
+## Irrigação
+
+### Regador de cobre
+
+Coloque um balde vazio entre duas barras de cobre e uma terceira barra abaixo do balde. Use o regador numa fonte de água para encher sem consumir a fonte. A barra azul indica a carga.
+
+Clique com o botão direito na terra arada ou na planta para regar uma área de 3×3. Cada recarga permite 32 regas. Se toda a terra já estiver hidratada, a carga não diminui.
+
+### Aspersor de cobre
+
+Coloque quatro barras de cobre nos cantos da bancada, redstone no centro e uma barra de ferro acima e outra abaixo da redstone.
+
+Abra um buraco de um bloco no centro da horta e encha com água. Mire na fonte com o aspersor na mão para ver o alcance. Clique com o botão direito para instalar. A cada dois segundos, ele hidrata a terra no nível da fonte, até cinco blocos em cada direção, incluindo os cantos. Água corrente não alimenta o aspersor.
+
+Os dois equipamentos repõem a umidade sem avançar o estágio da planta.
 
 ## Experimente
 

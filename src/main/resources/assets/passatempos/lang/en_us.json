@@ -19,5 +19,12 @@
   "passatempos.stall.2": "Carrot",
   "passatempos.stall.3": "Potato",
   "passatempos.bag.empty": "No seed selected",
-  "passatempos.stall.balance": "Available emeralds: %s"
+  "passatempos.stall.balance": "Available emeralds: %s",
+  "item.passatempos.watering_can": "Copper Watering Can",
+  "block.passatempos.sprinkler": "Copper Sprinkler",
+  "passatempos.can.water": "Water: %s/%s",
+  "passatempos.can.empty": "Empty can. Use on a water source.",
+  "passatempos.can.wet": "The soil is already hydrated",
+  "passatempos.can.hint": "Waters 3×3 • Refill at a water source",
+  "passatempos.sprinkler.hint": "Waters 11×11 • Place on a water source"
 }

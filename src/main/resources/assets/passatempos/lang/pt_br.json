@@ -19,5 +19,12 @@
   "passatempos.stall.2": "Cenoura",
   "passatempos.stall.3": "Batata",
   "passatempos.bag.empty": "Nenhuma semente selecionada",
-  "passatempos.stall.balance": "Esmeraldas disponíveis: %s"
+  "passatempos.stall.balance": "Esmeraldas disponíveis: %s",
+  "item.passatempos.watering_can": "Regador de cobre",
+  "block.passatempos.sprinkler": "Aspersor de cobre",
+  "passatempos.can.water": "Água: %s/%s",
+  "passatempos.can.empty": "Regador vazio. Use em uma fonte de água.",
+  "passatempos.can.wet": "A terra já está hidratada",
+  "passatempos.can.hint": "Rega 3×3 • Recarregue em uma fonte de água",
+  "passatempos.sprinkler.hint": "Irriga 11×11 • Coloque sobre uma fonte de água"
 }
