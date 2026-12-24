@@ -1,4 +1,11 @@
 {
+  "desk.passatempos.crops": "Cultivos",
+  "desk.passatempos.open": "Clique para ampliar",
+  "desk.passatempos.reset": "Restaurar vista",
+  "desk.passatempos.pause": "Pausar giro",
+  "desk.passatempos.resume": "Retomar giro",
+  "desk.passatempos.back": "Voltar",
+  "desk.passatempos.help": "Arraste para girar e inclinar • Roda para zoom",
   "block.passatempos.drawing_desk": "Bancada de arquitetura",
   "desk.passatempos.craft": "Fabricar",
   "desk.passatempos.size": "13×13×8 • Horta 11×11",

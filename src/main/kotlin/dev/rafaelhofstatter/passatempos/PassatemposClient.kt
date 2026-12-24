@@ -30,6 +30,7 @@ class PassatemposClient(bus: IEventBus) {
     )
 
     init {
+        bus.addListener(net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent::class.java, GreenhouseRenderer::register)
         bus.addListener(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent::class.java, SeedScreens::register)
         bus.addListener(RegisterItemDecorationsEvent::class.java, ::registerStar)
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent::class.java, ::showQuality)

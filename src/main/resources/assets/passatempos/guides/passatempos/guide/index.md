@@ -124,6 +124,10 @@ Use fertilizer on farmland or the crop. One type lasts until the next mature har
 
 The new greenhouse has copper-braced oak beams, lattice glass and a gable roof.
 
+### Crops catalog
+
+Click the greenhouse thumbnail to enlarge it. Drag horizontally to rotate or vertically to tilt. Scroll to zoom. Adjusting the camera pauses automatic rotation. Use Resume rotation to restart it or Reset view to restore the initial angle and distance. Back and Esc return to the desk.
+
 ### Crafting
 
 Craft the architecture desk with two paper and one leather on top, three planks in the middle and planks in both bottom corners. Store all 391 parts in the desk. Bring four paper and an ink sac and press Craft to collect the blueprint and parts. Leave room for ten stacks. Surround a copper ingot with eight oak planks for beams. Surround an oak plank with eight glass blocks for lattice glass.
