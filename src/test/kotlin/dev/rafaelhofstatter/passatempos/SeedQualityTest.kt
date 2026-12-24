@@ -22,9 +22,27 @@ class SeedQualityTest {
     @org.junit.jupiter.api.BeforeAll
     fun prepareItems() {
         val items = BuiltInRegistries.ITEM
-        for (item in Passatempos.seeds + Garden.CROPS.map { it.produce().get() } + listOf(Items.WHEAT, Items.POTATO, Items.CARROT, Items.BEETROOT, Items.POISONOUS_POTATO, Items.EMERALD, Garden.ROASTED.get(), Garden.SALAD.get())) {
+        for (item in Passatempos.seeds + Garden.CROPS.map { it.produce().get() } + listOf(Items.WHEAT, Items.POTATO, Items.CARROT, Items.BEETROOT, Items.POISONOUS_POTATO, Items.PUMPKIN, Items.EMERALD, Garden.ROASTED.get(), Garden.SALAD.get())) {
             items.getOrThrow(items.getResourceKey(item).orElseThrow()).bindComponents(DataComponents.COMMON_ITEM_COMPONENTS)
         }
+    }
+
+    @Test
+    fun newCropsParticipateInTradeAndOnlyThreeReflower() {
+        assertEquals(17, SeedShop.seeds().distinct().size)
+        val recurring = mutableSetOf<String>()
+        for (crop in Garden.CROPS) {
+            assertEquals(16, SalesBoxEntity.price(ItemStack(crop.produce().get())))
+            assertTrue(CompostBin.accepts(ItemStack(crop.seed().get())))
+            assertTrue(CompostBin.accepts(ItemStack(crop.produce().get())))
+            val plant = crop.crop().get()
+            assertTrue(!Garden.recurring(plant.getStateForAge(6)))
+            if (Garden.recurring(plant.getStateForAge(7))) recurring.add(plant.descriptionId)
+        }
+        assertEquals(setOf("block.passatempos.cucumber_crop", "block.passatempos.eggplant_crop",
+            "block.passatempos.strawberry_crop"), recurring)
+        assertEquals(16, SalesBoxEntity.price(ItemStack(Items.PUMPKIN)))
+        assertTrue(CompostBin.accepts(ItemStack(Items.PUMPKIN_SEEDS)))
     }
 
     @Test
@@ -213,7 +231,7 @@ class SeedQualityTest {
         val component = Passatempos.seedQuality.get()
         val ops = JsonOps.INSTANCE
         for ((block, food) in listOf(Blocks.CARROTS to Items.CARROT, Blocks.POTATOES to Items.POTATO,
-            Blocks.BEETROOTS to Items.BEETROOT) + Garden.CROPS.map { it.crop().get() to it.produce().get() }) {
+            Blocks.BEETROOTS to Items.BEETROOT, Garden.PUMPKIN.get() to Items.PUMPKIN) + Garden.CROPS.map { it.crop().get() to it.produce().get() }) {
             val crop = block as CropBlock
             val seed = CropQuality.seedFor(block.defaultBlockState())
             val root = food == Items.CARROT || food == Items.POTATO

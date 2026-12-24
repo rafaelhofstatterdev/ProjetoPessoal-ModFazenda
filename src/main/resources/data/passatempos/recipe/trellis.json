@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "SLS",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "L": "minecraft:string"
+  },
+  "result": {
+    "id": "passatempos:trellis",
+    "count": 4
+  }
+}

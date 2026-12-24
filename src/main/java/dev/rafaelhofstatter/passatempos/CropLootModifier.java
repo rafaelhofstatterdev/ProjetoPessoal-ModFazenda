@@ -24,7 +24,26 @@ public final class CropLootModifier extends LootModifier {
     private static final MapCodec<CropLootModifier> CODEC =
         RecordCodecBuilder.mapCodec(instance -> codecStart(instance).apply(instance, CropLootModifier::new));
 
+    private record Regrowth(net.minecraft.server.level.ServerLevel level, net.minecraft.core.BlockPos pos,
+                            net.minecraft.world.level.block.state.BlockState flower) {}
+    private static final java.util.List<Regrowth> pending = new java.util.ArrayList<>();
+
+    // Some harvesters collect loot before removing the plant. Wait for the end of that tick.
+    private static void reflower(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) {
+        for (var entry : pending) {
+            var level = entry.level();
+            var pos = entry.pos();
+            if (level.isEmptyBlock(pos) && entry.flower().canSurvive(level, pos)
+                    && (!(entry.flower().getBlock() instanceof CornBlock) || level.isEmptyBlock(pos.above()))) {
+                level.setBlockAndUpdate(pos, entry.flower());
+                if (entry.flower().getBlock() instanceof CornBlock tall) tall.finish(level, pos);
+            }
+        }
+        pending.clear();
+    }
+
     public static void register(IEventBus bus) {
+        NeoForge.EVENT_BUS.addListener(CropLootModifier::reflower);
         var modifiers = DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, PassatemposKt.MOD_ID);
         modifiers.register("wheat_quality", () -> CODEC);
         modifiers.register(bus);
@@ -37,6 +56,8 @@ public final class CropLootModifier extends LootModifier {
         if (!crop.hasProperty(CropQuality.PROPERTY) || !((CropBlock) crop.getBlock()).isMaxAge(crop)) return;
         if (event.getBreaker() instanceof Player player && player.isCreative()) return;
         var level = event.getLevel();
+        if (Garden.recurring(crop) && level instanceof net.minecraft.server.level.ServerLevel server)
+            pending.add(new Regrowth(server, event.getPos().immutable(), crop.setValue(CropBlock.AGE, 4)));
         var pos = event.getPos().below();
         var soil = level.getBlockState(pos);
         if (soil.getValueOrElse(Dressing.SOIL, Dressing.NONE) != Dressing.NONE) {

@@ -14,6 +14,8 @@ abstract class HarvestFarmlandMixin {
     @ModifyExpressionValue(method = "tick", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/block/Block;defaultBlockState()Lnet/minecraft/world/level/block/state/BlockState;"))
     private BlockState passatempos$replant(BlockState state, @Local ItemStack seed) {
+        if (state.is(net.minecraft.world.level.block.Blocks.PUMPKIN_STEM))
+            state = dev.rafaelhofstatter.passatempos.Garden.PUMPKIN.get().defaultBlockState();
         return state.hasProperty(CropQuality.PROPERTY) ? CropQuality.plant(state, seed) : state;
     }
 }

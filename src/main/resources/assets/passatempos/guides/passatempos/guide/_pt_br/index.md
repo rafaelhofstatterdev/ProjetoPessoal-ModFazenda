@@ -16,6 +16,16 @@ item_ids:
   - passatempos:onion_seeds
   - passatempos:lettuce_seeds
   - passatempos:bell_pepper_seeds
+  - passatempos:rice_seeds
+  - passatempos:soybean_seeds
+  - passatempos:bean_seeds
+  - passatempos:cucumber_seeds
+  - passatempos:strawberry_seeds
+  - passatempos:eggplant_seeds
+  - passatempos:cabbage_seeds
+  - minecraft:pumpkin_seeds
+  - passatempos:trellis
+  - passatempos:rice_bed
   - passatempos:roasted_corn
   - passatempos:vegetable_salad
 ---
@@ -39,6 +49,16 @@ No Criativo, pesquise por sementes. Coloque as três variedades lado a lado na b
 Procure milho, tomate, cebola, alface e pimentão silvestres sobre blocos de grama em regiões novas da superfície. Quebre a planta para obter uma semente cinza ou compre uma na banca por uma esmeralda.
 
 Plante na terra arada e deixe dois blocos livres para o milho. Quando amadurecer, quebre a parte de cima ou a de baixo para colher. Replante as sementes após cada colheita das cinco espécies.
+
+## Arroz, trepadeiras e colheitas recorrentes
+
+A segunda página da banca vende sementes de arroz, soja, feijão, pepino, morango, berinjela, repolho e abóbora. Procure também as versões silvestres em áreas novas do mundo. A bolsa aceita as sementes das 17 culturas e conserva as estrelas.
+
+- Para três canteiros alagados, coloque um balde de água entre duas tábuas e três blocos de terra na linha de baixo. Plante o arroz nesse canteiro. Ele mantém a água e aceita adubo.
+- Para quatro treliças, cerque uma linha com oito gravetos. Coloque uma treliça ao lado da muda de feijão ou pepino, no mesmo nível da planta. Deixe espaço para o segundo bloco acima.
+- Use as sementes de abóbora do Minecraft na terra arada. Deixe um bloco livre ao lado do caule com chão firme ou arado. A colheita do fruto ou do caule encerra o ciclo e rende abóboras comuns.
+- No modo sobrevivência, colha morango, pepino e berinjela maduros com o botão direito ou quebrando a planta. Eles voltam à floração com a estrela original se o solo e o suporte continuarem disponíveis. O adubo dura uma colheita. Quebre a planta antes da maturidade para removê-la.
+- Arroz, soja, feijão, repolho e abóbora exigem replantio. As sementes evoluem individualmente. A produção das oito culturas pode ser vendida ou compostada.
 
 ## Na cozinha
 
@@ -112,7 +132,7 @@ As sobras ficam na caixa. Quando o pagamento atingir 64 esmeraldas, retire algum
 
 ## Composteira agrícola e adubos
 
-Coloque uma composteira comum no centro da bancada e preencha com tábuas os sete espaços das laterais e da linha inferior. Clique na composteira agrícola quatro vezes com sobras das nove culturas, sementes cinzas, batatas venenosas, milho assado ou salada. As barras mostram o progresso. Finalize com um ingrediente para receber quatro doses.
+Coloque uma composteira comum no centro da bancada e preencha com tábuas os sete espaços das laterais e da linha inferior. Clique na composteira agrícola quatro vezes com sobras das 17 culturas, sementes cinzas, batatas venenosas, milho assado ou salada. As barras mostram o progresso. Finalize com um ingrediente para receber quatro doses.
 
 - Farinha de osso produz adubo de crescimento. Ele aumenta em 50% as tentativas naturais de crescimento e o avanço com farinha de osso.
 - Açúcar produz adubo de produção. Ele aumenta em 50% a quantidade de alimentos, sem multiplicar sementes.
@@ -144,6 +164,6 @@ Com a planta na mão, a projeção verde indica espaço livre. A vermelha destac
 
 No modo sobrevivência, a confirmação consome a planta e reserva todas as peças de uma vez. O controlador aparece primeiro e a montagem segue da base ao telhado em 15 segundos. Mantenha a área carregada. Se algo bloquear a obra, clique no controlador para localizar o obstáculo. Retire-o para continuar. Quebrar o controlador interrompe a construção e devolve as peças reservadas ainda não instaladas.
 
-A porta abre ao se aproximar por qualquer lado. A luz verde indica 25% a mais de tentativas de crescimento natural nas nove culturas plantadas no piso. Uma planta roxa com adubo de crescimento recebe em média 9,375× as tentativas normais. O bônus não afeta a farinha de osso nem dispensa luz.
+A porta abre ao se aproximar por qualquer lado. A luz verde indica 25% a mais de tentativas de crescimento natural nas 17 culturas plantadas no piso. Uma planta roxa com adubo de crescimento recebe em média 9,375× as tentativas normais. O bônus não afeta a farinha de osso nem dispensa luz.
 
 Se a luz ficar vermelha, clique no controlador à esquerda da entrada. Ele indica a primeira peça ausente e verifica a estrutura a cada segundo. Se faltar o controlador, recoloque-o primeiro, olhando para dentro. Use vidro quadriculado nas paredes e no telhado. A inclinação se ajusta à posição. Cada folha da porta usa dois painéis de correr, um sobre o outro.

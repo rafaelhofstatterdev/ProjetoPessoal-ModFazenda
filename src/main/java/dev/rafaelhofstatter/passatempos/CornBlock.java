@@ -12,18 +12,45 @@ import net.minecraft.world.level.block.state.BlockState;
 public final class CornBlock extends Garden.Vegetable {
     final boolean upper;
 
-    CornBlock(Properties properties, boolean upper) {
+    final String species;
+
+    CornBlock(Properties properties, boolean upper, String species) {
         super(properties);
         this.upper = upper;
+        this.species = species;
+    }
+
+    Garden.Vegetable base() {
+        return Garden.CROPS.stream().map(v -> v.crop().get())
+            .filter(b -> b instanceof CornBlock c && c.species.equals(species)).findFirst().orElseThrow();
+    }
+
+    private CornBlock top() {
+        return switch (species) {
+            case "bean" -> Garden.BEAN_TOP.get();
+            case "cucumber" -> Garden.CUCUMBER_TOP.get();
+            default -> Garden.TOP.get();
+        };
+    }
+
+    private boolean supported(LevelReader level, BlockPos pos) {
+        if (species.equals("corn")) return true;
+        for (var dir : Direction.Plane.HORIZONTAL)
+            if (level.getBlockState(pos.relative(dir)).is(Garden.TRELLIS.get())) return true;
+        return false;
+    }
+
+    private boolean tall(BlockState state) {
+        return getAge(state) >= (species.equals("corn") ? MAX_AGE : 4);
     }
 
     private boolean room(Level level, BlockPos pos) {
-        return !upper && level.isInWorldBounds(pos.above()) && level.isEmptyBlock(pos.above());
+        return !upper && level.isInWorldBounds(pos.above()) && (level.isEmptyBlock(pos.above()) || level.getBlockState(pos.above()).is(top()));
     }
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-        return !upper && level.isEmptyBlock(pos.above()) && super.isValidBonemealTarget(level, pos, state);
+        return !upper && (level.isEmptyBlock(pos.above()) || level.getBlockState(pos.above()).is(top())) && super.isValidBonemealTarget(level, pos, state);
     }
 
     @Override
@@ -40,26 +67,26 @@ public final class CornBlock extends Garden.Vegetable {
         finish(level, pos);
     }
 
-    private void finish(Level level, BlockPos pos) {
+    void finish(Level level, BlockPos pos) {
         var base = level.getBlockState(pos);
-        if (base.is(this) && isMaxAge(base) && room(level, pos)) {
-            level.setBlockAndUpdate(pos.above(), Garden.TOP.get().getStateForAge(MAX_AGE)
+        if (base.is(this) && tall(base) && room(level, pos)) {
+            level.setBlockAndUpdate(pos.above(), top().getStateForAge(getAge(base))
                 .setValue(CropQuality.PROPERTY, base.getValue(CropQuality.PROPERTY)));
         }
     }
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        if (!upper) return super.canSurvive(state, level, pos);
+        if (!upper) return supported(level, pos) && super.canSurvive(state, level, pos);
         var base = level.getBlockState(pos.below());
-        return base.is(Garden.CROPS.getFirst().crop().get()) && isMaxAge(base);
+        return base.is(base()) && tall(base);
     }
 
     // Only the base owns the loot table. Removing the top breaks that base once.
     @Override
     protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
             Direction side, BlockPos other, BlockState neighbor, RandomSource random) {
-        if (!upper && side == Direction.UP && isMaxAge(state) && !neighbor.is(Garden.TOP.get()))
+        if (!upper && side == Direction.UP && tall(state) && !neighbor.is(top()))
             return Blocks.AIR.defaultBlockState();
         return super.updateShape(state, level, ticks, pos, side, other, neighbor, random);
     }

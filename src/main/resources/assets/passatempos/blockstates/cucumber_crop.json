@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "passatempos:block/cucumber_0"
+    },
+    "age=1": {
+      "model": "passatempos:block/cucumber_1"
+    },
+    "age=2": {
+      "model": "passatempos:block/cucumber_2"
+    },
+    "age=3": {
+      "model": "passatempos:block/cucumber_3"
+    },
+    "age=4": {
+      "model": "passatempos:block/cucumber_4"
+    },
+    "age=5": {
+      "model": "passatempos:block/cucumber_5"
+    },
+    "age=6": {
+      "model": "passatempos:block/cucumber_6"
+    },
+    "age=7": {
+      "model": "passatempos:block/cucumber_7"
+    }
+  }
+}

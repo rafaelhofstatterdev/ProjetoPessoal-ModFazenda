@@ -100,17 +100,22 @@ public final class SeedScreens {
     }
 
     private static final class Stall extends Panel<StallMenu> {
+        private int page;
         Stall(StallMenu menu, Inventory inv, Component title) { super(menu, inv, title, 292, 221); }
 
         @Override
         protected void init() {
             super.init();
-            for (int i = 0; i < SeedShop.seeds().size(); i++) {
+            addRenderableWidget(Button.builder(Component.literal(page == 0 ? "1/2 >" : "< 2/2"), b -> {
+                page = 1 - page;
+                rebuildWidgets();
+            }).bounds(leftPos + 225, topPos + 113, 55, 16).build());
+            for (int i = page * 9; i < Math.min((page + 1) * 9, SeedShop.seeds().size()); i++) {
                 int offer = i;
                 var seed = new ItemStack(SeedShop.seeds().get(i));
                 var name = Component.translatable("passatempos.stall." + i);
                 int x = leftPos + 9 + (i % 3) * 92;
-                int y = topPos + 39 + (i / 3) * 25;
+                int y = topPos + 39 + (i % 9 / 3) * 25;
                 addRenderableWidget(new Button(Button.builder(seed.getHoverName(), b ->
                     minecraft.gameMode.handleInventoryButtonClick(menu.containerId, offer)).bounds(x, y, 90, 23)) {
                     @Override

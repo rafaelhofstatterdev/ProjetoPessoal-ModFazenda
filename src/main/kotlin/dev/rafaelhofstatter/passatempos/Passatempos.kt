@@ -36,7 +36,7 @@ class Passatempos(bus: IEventBus) {
         }
         val carrotSeeds = seed("carrot_seeds", Blocks.CARROTS)
         val potatoSeeds = seed("potato_seeds", Blocks.POTATOES)
-        val seeds by lazy { listOf(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, carrotSeeds.get(), potatoSeeds.get()) + Garden.CROPS.map { it.seed().get() } }
+        val seeds by lazy { listOf(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, carrotSeeds.get(), potatoSeeds.get()) + Garden.CROPS.map { it.seed().get() } + Items.PUMPKIN_SEEDS }
 
         private val components = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MOD_ID)
         val seedQuality = components.registerComponentType<SeedQuality>("seed_quality") {
@@ -64,6 +64,8 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(CompostBin.BIN.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(Greenhouse.PLAN.get())
+            event.accept(Garden.TRELLIS.get())
+            event.accept(Garden.PADDY.get())
             event.accept(Greenhouse.GABLED.get())
             event.accept(Greenhouse.BEAM.get())
             event.accept(Greenhouse.PANEL.get())
@@ -84,7 +86,7 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey != CreativeModeTabs.NATURAL_BLOCKS) return
 
         for (item in seeds) {
-            if (item != Items.WHEAT_SEEDS && item != Items.BEETROOT_SEEDS) event.accept(item)
+            if (item != Items.WHEAT_SEEDS && item != Items.BEETROOT_SEEDS && item != Items.PUMPKIN_SEEDS) event.accept(item)
             for (quality in listOf(SeedQuality.YELLOW, SeedQuality.PURPLE)) {
                 event.accept(ItemStack(item).apply { set(seedQuality.get(), quality) })
             }

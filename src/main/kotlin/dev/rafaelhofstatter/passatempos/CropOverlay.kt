@@ -23,6 +23,11 @@ object CropOverlay {
     }
 
     fun details(state: BlockState, level: net.minecraft.world.level.BlockGetter, pos: net.minecraft.core.BlockPos): List<Component> {
+        if (state.block is PumpkinVine.Fruit) {
+            val root = pos.relative(state.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING))
+            val vine = level.getBlockState(root)
+            return if (vine.block == Garden.PUMPKIN.get()) details(vine, level, root) else emptyList()
+        }
         val lines = details(state)
         if (lines.isEmpty() && !state.hasProperty(Dressing.SOIL)) return lines
         val kind = Dressing.at(level, Dressing.soilPos(state, pos))
