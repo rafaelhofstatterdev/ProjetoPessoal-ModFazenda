@@ -7,8 +7,6 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.common.Mod
-import net.neoforged.neoforge.common.NeoForge
-import net.neoforged.neoforge.event.level.BlockDropsEvent
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
 import net.neoforged.neoforge.registries.DeferredRegister
 
@@ -33,11 +31,7 @@ class Passatempos(bus: IEventBus) {
 
     init {
         components.register(bus)
-        NeoForge.EVENT_BUS.addListener(BlockDropsEvent::class.java) { event ->
-            if (event.state.hasProperty(WheatQuality.PROPERTY)) {
-                event.drops.forEach { WheatQuality.harvest(event.state, it.item) }
-            }
-        }
+        WheatLootModifier.register(bus)
         bus.addListener(BuildCreativeModeTabContentsEvent::class.java, ::addSeeds)
     }
 

@@ -40,8 +40,7 @@ class SeedQualityTest {
                 val crop = loaded.setValue(CropBlock.AGE, age)
                 val seeds = ItemStack(Items.WHEAT_SEEDS, 3)
                 val grain = ItemStack(Items.WHEAT)
-                WheatQuality.harvest(crop, seeds)
-                WheatQuality.harvest(crop, grain)
+                WheatQuality.harvest(crop, mutableListOf(seeds, grain), false) { 99 }
                 assertEquals(3, seeds.count)
                 assertTrue(ItemStack.isSameItemSameComponents(seed, seeds))
                 assertTrue(ItemStack.isSameItemSameComponents(ItemStack(Items.WHEAT), grain))
@@ -66,6 +65,44 @@ class SeedQualityTest {
             assertEquals(8, loaded.count)
             assertTrue(ItemStack.isSameItemSameComponents(stack, loaded))
             assertEquals(1, stacks.count { ItemStack.isSameItemSameComponents(it, loaded) })
+        }
+    }
+
+    @Test
+    fun oneRollPerSeedWithExactThresholdsAndNoDoublePromotion() {
+        val component = Passatempos.seedQuality.get()
+        for ((quality, expected) in listOf(SeedQuality.GRAY to 10, SeedQuality.YELLOW to 3)) {
+            val state = Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7)
+                .setValue(WheatQuality.PROPERTY, quality)
+            val grain = ItemStack(Items.WHEAT)
+            val drops = mutableListOf(ItemStack(Items.WHEAT_SEEDS, 1), grain,
+                ItemStack(Items.WHEAT_SEEDS, 50), ItemStack(Items.WHEAT_SEEDS, 49))
+            var rolls = 0
+            WheatQuality.harvest(state, drops, false) { rolls++ }
+            assertEquals(100, rolls)
+            assertTrue(drops.none { it.isEmpty })
+            assertTrue(ItemStack.isSameItemSameComponents(ItemStack(Items.WHEAT), grain))
+            val totals = drops.filter { it.item == Items.WHEAT_SEEDS }
+                .groupBy { it.get(component) ?: SeedQuality.GRAY }
+                .mapValues { (_, stacks) -> stacks.sumOf { it.count } }
+            assertEquals(mapOf(quality to 100 - expected, SeedQuality.entries[quality.ordinal + 1] to expected), totals)
+        }
+    }
+
+    @Test
+    fun noRollForCreativeImmatureOrPurpleCrops() {
+        for (quality in SeedQuality.entries) {
+            for (age in 0..7) {
+                val state = Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, age)
+                    .setValue(WheatQuality.PROPERTY, quality)
+                for (creative in listOf(false, true)) {
+                    if (age == 7 && quality != SeedQuality.PURPLE && !creative) continue
+                    val seeds = ItemStack(Items.WHEAT_SEEDS, 4)
+                    WheatQuality.harvest(state, mutableListOf(seeds), creative) { error("Unexpected roll") }
+                    assertEquals(quality, seeds.get(Passatempos.seedQuality.get()) ?: SeedQuality.GRAY)
+                    assertEquals(4, seeds.count)
+                }
+            }
         }
     }
 }
