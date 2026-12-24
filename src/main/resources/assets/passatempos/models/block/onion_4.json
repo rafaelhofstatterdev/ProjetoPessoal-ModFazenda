@@ -1,6 +1,14 @@
 {
-  "parent": "minecraft:block/cross",
+  "ambientocclusion": false,
   "textures": {
-    "cross": "passatempos:block/onion_4"
-  }
+    "particle": "#plant",
+    "plant": "passatempos:block/onion_4",
+    "detail": "passatempos:block/garden_detail"
+  },
+  "elements": [
+    {"from": [0.0, 0, 8], "to": [16.0, 16, 8.005], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": 45}, "shade": false, "faces": {"north": {"texture": "#plant", "uv": [0, 0, 16, 16]}, "south": {"texture": "#plant", "uv": [0, 0, 16, 16]}}},
+    {"from": [0.0, 0, 8], "to": [16.0, 16, 8.005], "rotation": {"origin": [8, 8, 8], "axis": "y", "angle": -45}, "shade": false, "faces": {"north": {"texture": "#plant", "uv": [16, 0, 0, 16]}, "south": {"texture": "#plant", "uv": [16, 0, 0, 16]}}},
+    {"from": [6.5, 0, 6.5], "to": [9.5, 1.98, 9.5], "faces": {"up": {"texture": "#detail", "uv": [10, 0, 15, 5]}, "down": {"texture": "#detail", "uv": [10, 0, 15, 5]}, "north": {"texture": "#detail", "uv": [10, 0, 15, 5]}, "south": {"texture": "#detail", "uv": [10, 0, 15, 5]}, "east": {"texture": "#detail", "uv": [10, 0, 15, 5]}, "west": {"texture": "#detail", "uv": [10, 0, 15, 5]}}},
+    {"from": [7.025, 1.98, 7.025], "to": [8.975, 3.28, 8.975], "faces": {"up": {"texture": "#detail", "uv": [10, 0, 15, 5]}, "down": {"texture": "#detail", "uv": [10, 0, 15, 5]}, "north": {"texture": "#detail", "uv": [10, 0, 15, 5]}, "south": {"texture": "#detail", "uv": [10, 0, 15, 5]}, "east": {"texture": "#detail", "uv": [10, 0, 15, 5]}, "west": {"texture": "#detail", "uv": [10, 0, 15, 5]}}}
+  ]
 }
