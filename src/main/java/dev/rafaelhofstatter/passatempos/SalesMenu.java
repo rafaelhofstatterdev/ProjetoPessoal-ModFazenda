@@ -19,7 +19,7 @@ final class SalesMenu extends AbstractContainerMenu {
         addSlot(new Slot(box, SalesBoxEntity.PAY, 206, 51) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
         });
-        addStandardInventorySlots(inv, 50, 139);
+        addStandardInventorySlots(inv, 50, 99);
     }
 
     @Override public boolean stillValid(Player player) { return box.stillValid(player); }

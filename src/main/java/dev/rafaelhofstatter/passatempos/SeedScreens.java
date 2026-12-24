@@ -78,17 +78,13 @@ public final class SeedScreens {
     }
 
     private static final class Sales extends Panel<SalesMenu> {
-        Sales(SalesMenu menu, Inventory inv, Component title) { super(menu, inv, title, 260, 224); }
+        Sales(SalesMenu menu, Inventory inv, Component title) { super(menu, inv, title, 260, 184); }
 
         @Override
         protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
             super.extractLabels(g, mx, my);
-            centered(g, Component.translatable("sales.passatempos.rate"), 85, LEAF);
             var payment = Component.translatable("sales.passatempos.payment");
             g.text(font, payment, 214 - font.width(payment)/2, 34, LEAF, false);
-            centered(g, Component.translatable("sales.passatempos.raw"), 96, INK);
-            centered(g, Component.translatable("sales.passatempos.food"), 107, INK);
-            centered(g, Component.translatable("sales.passatempos.seeds"), 118, INK);
         }
     }
 

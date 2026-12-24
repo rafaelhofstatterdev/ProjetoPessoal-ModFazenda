@@ -37,3 +37,9 @@ Plant and harvest in any season. Out of season, crops retain their stage and sta
 ## Winter
 
 [Beetroot](beetroot.md), [Potato](potato.md), [Lettuce](lettuce.md), [Cabbage](cabbage.md).
+
+## Colors and particles
+
+Temperate Overworld biomes get light greens and petals in spring, deeper greens and fireflies in summer, golden foliage and falling leaves in autumn, and pale vegetation and snowflakes in winter. These effects never place blocks or change harvests.
+
+Open Mods → Passatempos → Configure and select the client configuration. Seasonal visuals default to SOFT. Choose STRONG for more pronounced effects or OFF to disable them. This only changes your view. The calendar and crop rules remain active.

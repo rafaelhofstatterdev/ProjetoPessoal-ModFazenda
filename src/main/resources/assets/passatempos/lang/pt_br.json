@@ -93,7 +93,7 @@
   "compost.passatempos.fill": "Sobras agrícolas • %s/4",
   "compost.passatempos.ready": "Farinha de osso • Crescimento | Açúcar • Produção | Ametista • Evolução",
   "compost.passatempos.hint": "Use 4 sobras e finalize com farinha de osso, açúcar ou ametista.",
-  "sales.passatempos.rate": "Cada lote vale 1 esmeralda",
+  "sales.passatempos.rate": "Caixa de vendas • 1 esmeralda por lote.",
   "block.passatempos.sales_box": "Caixa de vendas",
   "sales.passatempos.payment": "Pagamento",
   "sales.passatempos.raw": "16 crus • Cenoura e batata exigem 32",
@@ -164,5 +164,7 @@
   "passatempos.season.3": "Inverno",
   "block.passatempos.wall_calendar": "Calendário agrícola",
   "passatempos.date": "%s  •  Dia %s/14",
-  "passatempos.shelter": "Estufa completa • Todas as estações • +25%"
+  "passatempos.configuration.intensity": "Ambientação sazonal",
+  "passatempos.configuration.intensity.tooltip": "Intensidade das cores e partículas locais. OFF desliga, SOFT suaviza e STRONG intensifica.",
+  "sales.passatempos.lot": "Caixa de vendas • %s unidades por 1 esmeralda."
 }

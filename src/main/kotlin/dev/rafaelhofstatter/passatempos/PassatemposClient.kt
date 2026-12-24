@@ -18,7 +18,7 @@ import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent
 
 @Mod(value = MOD_ID, dist = [Dist.CLIENT])
-class PassatemposClient(bus: IEventBus) {
+class PassatemposClient(bus: IEventBus, container: net.neoforged.fml.ModContainer) {
     private val star = listOf(
         "   #   ",
         "  #*#  ",
@@ -30,6 +30,7 @@ class PassatemposClient(bus: IEventBus) {
     )
 
     init {
+        SeasonalVisuals.register(container)
         bus.addListener(net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent::class.java, GreenhouseRenderer::register)
         bus.addListener(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent::class.java, SeedScreens::register)
         bus.addListener(RegisterItemDecorationsEvent::class.java, ::registerStar)

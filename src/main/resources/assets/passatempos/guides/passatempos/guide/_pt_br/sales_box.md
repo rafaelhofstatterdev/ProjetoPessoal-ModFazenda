@@ -17,6 +17,8 @@ Coloque um baú no centro da bancada, uma esmeralda logo abaixo e tábuas nos ou
 
 As sobras ficam na caixa. Quando o pagamento atingir 64 esmeraldas, retire algumas para retomar as vendas. Use funis em cima ou nas laterais para abastecer e um funil embaixo para recolher as esmeraldas.
 
+No JEI, consulte as receitas da caixa de vendas e abra a aba de informações para ver os lotes. A mesma aba nos produtos mostra a quantidade por esmeralda. Para sementes, confira a cor da estrela antes de vender. O espaço Pagamento guarda as esmeraldas.
+
 <Recipe id="passatempos:sales_box" />
 
 ## Veja também

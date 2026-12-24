@@ -17,6 +17,8 @@ Place a chest in the center of the crafting table, an emerald directly below it 
 
 Leftovers stay in the box. At 64 emeralds, collect some to resume sales. Feed products through hoppers above or on the sides and collect emeralds through a hopper underneath.
 
+In JEI, look up the Sales Box recipes and open the information tab for batch sizes. The same tab on each product shows units per emerald. Check seed star colors before selling. Collect emeralds from the Payment slot.
+
 <Recipe id="passatempos:sales_box" />
 
 ## See also
