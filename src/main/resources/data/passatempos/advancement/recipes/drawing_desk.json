@@ -14,7 +14,7 @@
     "known": {
       "trigger": "minecraft:recipe_unlocked",
       "conditions": {
-        "recipe": "passatempos:greenhouse_plan"
+        "recipe": "passatempos:drawing_desk"
       }
     }
   },
@@ -26,7 +26,7 @@
   ],
   "rewards": {
     "recipes": [
-      "passatempos:greenhouse_plan"
+      "passatempos:drawing_desk"
     ]
   }
 }

@@ -38,6 +38,12 @@ public final class SeedShop {
     static final DeferredHolder<MenuType<?>, MenuType<SalesMenu>> SALES_MENU = MENUS.register("sales_box",
         () -> new MenuType<>((id, inv) -> new SalesMenu(id, inv, new SimpleContainer(28)), FeatureFlags.DEFAULT_FLAGS));
 
+    public static final DeferredBlock<DrawingDesk> DESK = BLOCKS.registerBlock("drawing_desk", DrawingDesk::new);
+    static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DrawingDeskEntity>> DESK_TYPE =
+        TYPES.register("drawing_desk", () -> new BlockEntityType<>(DrawingDeskEntity::new, DESK.get()));
+    static final DeferredHolder<MenuType<?>, MenuType<DeskMenu>> DESK_MENU = MENUS.register("drawing_desk",
+        () -> new MenuType<>((id, inv) -> new DeskMenu(id, inv, new SimpleContainer(DeskMenu.SIZE)), FeatureFlags.DEFAULT_FLAGS));
+
     public static List<Item> seeds() {
         return Passatempos.Companion.getSeeds();
     }
@@ -45,6 +51,7 @@ public final class SeedShop {
     public static void register(IEventBus bus) {
         ITEMS.registerSimpleBlockItem(STALL);
         ITEMS.registerSimpleBlockItem(BOX);
+        ITEMS.registerSimpleBlockItem(DESK);
         BLOCKS.register(bus);
         TYPES.register(bus);
         ITEMS.register(bus);

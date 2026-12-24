@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPL",
+    "WWW",
+    "W W"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "W": "#minecraft:planks",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "passatempos:drawing_desk"
+  }
+}
