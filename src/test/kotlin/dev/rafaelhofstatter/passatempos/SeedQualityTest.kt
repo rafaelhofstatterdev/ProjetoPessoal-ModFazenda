@@ -18,7 +18,7 @@ class SeedQualityTest {
     @org.junit.jupiter.api.BeforeAll
     fun prepareItems() {
         val items = BuiltInRegistries.ITEM
-        for (item in listOf(Items.WHEAT_SEEDS, Items.WHEAT)) {
+        for (item in Passatempos.seeds + listOf(Items.WHEAT, Items.POTATO, Items.CARROT, Items.BEETROOT, Items.POISONOUS_POTATO)) {
             items.getOrThrow(items.getResourceKey(item).orElseThrow()).bindComponents(DataComponents.COMMON_ITEM_COMPONENTS)
         }
     }
@@ -26,21 +26,21 @@ class SeedQualityTest {
     @Test
     fun onlySeedsInheritQualityAfterWorldReload() {
         val wheat = Blocks.WHEAT.defaultBlockState()
-        assertEquals(SeedQuality.GRAY, wheat.getValue(WheatQuality.PROPERTY))
-        assertTrue(!Blocks.CARROTS.defaultBlockState().hasProperty(WheatQuality.PROPERTY))
+        assertEquals(SeedQuality.GRAY, wheat.getValue(CropQuality.PROPERTY))
+        assertTrue(!Blocks.TORCHFLOWER_CROP.defaultBlockState().hasProperty(CropQuality.PROPERTY))
         for (quality in SeedQuality.entries) {
             val component = Passatempos.seedQuality.get()
             val seed = ItemStack(Items.WHEAT_SEEDS)
             if (quality != SeedQuality.GRAY) seed.set(component, quality)
-            val planted = WheatQuality.plant(wheat, seed)
+            val planted = CropQuality.plant(wheat, seed)
             val saved = BlockState.CODEC.encodeStart(JsonOps.INSTANCE, planted).orThrow
             val loaded = BlockState.CODEC.parse(JsonOps.INSTANCE, saved).orThrow
-            assertEquals(quality, loaded.getValue(WheatQuality.PROPERTY))
+            assertEquals(quality, loaded.getValue(CropQuality.PROPERTY))
             for (age in 0..7) {
                 val crop = loaded.setValue(CropBlock.AGE, age)
                 val seeds = ItemStack(Items.WHEAT_SEEDS, 3)
                 val grain = ItemStack(Items.WHEAT)
-                WheatQuality.harvest(crop, mutableListOf(seeds, grain), false) { 99 }
+                CropQuality.harvest(crop, mutableListOf(seeds, grain), false) { 99 }
                 assertEquals(3, seeds.count)
                 assertTrue(ItemStack.isSameItemSameComponents(seed, seeds))
                 assertTrue(ItemStack.isSameItemSameComponents(ItemStack(Items.WHEAT), grain))
@@ -73,13 +73,13 @@ class SeedQualityTest {
         val component = Passatempos.seedQuality.get()
         for ((quality, expected) in listOf(SeedQuality.GRAY to 10, SeedQuality.YELLOW to 1)) {
             val state = Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7)
-                .setValue(WheatQuality.PROPERTY, quality)
+                .setValue(CropQuality.PROPERTY, quality)
             val grain = ItemStack(Items.WHEAT)
             val drops = mutableListOf(ItemStack(Items.WHEAT_SEEDS, 1), grain,
                 ItemStack(Items.WHEAT_SEEDS, 50), ItemStack(Items.WHEAT_SEEDS, 49),
                 ItemStack(Items.WHEAT_SEEDS, 50), ItemStack(Items.WHEAT_SEEDS, 50))
             var rolls = 0
-            WheatQuality.harvest(state, drops, false) { rolls++ }
+            CropQuality.harvest(state, drops, false) { rolls++ }
             assertEquals(200, rolls)
             assertTrue(drops.none { it.isEmpty })
             assertTrue(ItemStack.isSameItemSameComponents(ItemStack(Items.WHEAT), grain))
@@ -92,13 +92,13 @@ class SeedQualityTest {
 
     @Test
     fun onlyMatureNonCreativeWheatGetsExtraGrain() {
-        assertEquals(200, WheatQuality.ROLL_BOUND)
+        assertEquals(200, CropQuality.ROLL_BOUND)
         for ((quality, multiplier) in SeedQuality.entries.zip(listOf(1, 2, 5))) {
             for (age in 0..7) for (creative in listOf(false, true)) {
                 val crop = Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, age)
-                    .setValue(WheatQuality.PROPERTY, quality)
+                    .setValue(CropQuality.PROPERTY, quality)
                 val drops = mutableListOf(ItemStack(Items.WHEAT, 20), ItemStack(Items.WHEAT_SEEDS, 4))
-                WheatQuality.harvest(crop, drops, creative) { 199 }
+                CropQuality.harvest(crop, drops, creative) { 199 }
                 val grain = drops.filter { it.item == Items.WHEAT }
                 assertEquals(20 * (if (age == 7 && !creative) multiplier else 1), grain.sumOf { it.count })
                 assertTrue(grain.all { it.count <= it.maxStackSize && !it.has(Passatempos.seedQuality.get()) })
@@ -112,14 +112,58 @@ class SeedQualityTest {
         for (quality in SeedQuality.entries) {
             for (age in 0..7) {
                 val state = Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, age)
-                    .setValue(WheatQuality.PROPERTY, quality)
+                    .setValue(CropQuality.PROPERTY, quality)
                 for (creative in listOf(false, true)) {
                     if (age == 7 && quality != SeedQuality.PURPLE && !creative) continue
                     val seeds = ItemStack(Items.WHEAT_SEEDS, 4)
-                    WheatQuality.harvest(state, mutableListOf(seeds), creative) { error("Unexpected roll") }
+                    CropQuality.harvest(state, mutableListOf(seeds), creative) { error("Unexpected roll") }
                     assertEquals(quality, seeds.get(Passatempos.seedQuality.get()) ?: SeedQuality.GRAY)
                     assertEquals(4, seeds.count)
                 }
+            }
+        }
+    }
+
+    @Test
+    fun vegetablesSeparateFoodFromSeedsAndPreserveQuality() {
+        val component = Passatempos.seedQuality.get()
+        val ops = JsonOps.INSTANCE
+        for ((block, food) in listOf(Blocks.CARROTS to Items.CARROT, Blocks.POTATOES to Items.POTATO,
+            Blocks.BEETROOTS to Items.BEETROOT)) {
+            val crop = block as CropBlock
+            val seed = CropQuality.seedFor(block.defaultBlockState())
+            val root = food != Items.BEETROOT
+            for (quality in SeedQuality.entries) {
+                val stack = ItemStack(seed)
+                if (quality != SeedQuality.GRAY) stack.set(component, quality)
+                val planted = CropQuality.plant(block.defaultBlockState(), stack)
+                val saved = BlockState.CODEC.encodeStart(ops, planted).orThrow
+                val loaded = BlockState.CODEC.parse(ops, saved).orThrow
+                assertEquals(quality, loaded.getValue(CropQuality.PROPERTY))
+                val early = mutableListOf(ItemStack(if (root) food else seed))
+                CropQuality.harvest(loaded, early, false) { error("Immature crop") }
+                assertTrue(ItemStack.isSameItemSameComponents(stack, early.single()))
+
+                val mature = crop.getStateForAge(crop.maxAge).setValue(CropQuality.PROPERTY, quality)
+                val drops = mutableListOf(ItemStack(food))
+                if (food == Items.POTATO) drops.add(ItemStack(Items.POISONOUS_POTATO))
+                drops.add(ItemStack(if (root) food else seed, 3))
+                var rolls = 0
+                CropQuality.harvest(mature, drops, false) { if (rolls++ == 0) 0 else 199 }
+                val seeds = drops.filter { it.item == seed }
+                assertEquals(3, seeds.sumOf { it.count })
+                assertEquals(if (quality == SeedQuality.PURPLE) 0 else 3, rolls)
+                assertEquals(if (rolls == 0) 3 else 2, seeds.single {
+                    ItemStack.isSameItemSameComponents(it, stack)
+                }.count)
+                if (rolls > 0) assertEquals(1, seeds.single {
+                    it.get(component) == SeedQuality.entries[quality.ordinal + 1]
+                }.count)
+                assertEquals((if (root) 4 else 1) * quality.multiplier,
+                    drops.filter { it.item == food }.sumOf { it.count })
+                assertTrue(drops.filter { it.item != seed }.none { it.has(component) })
+                if (food == Items.POTATO) assertEquals(1, drops.single { it.item == Items.POISONOUS_POTATO }.count)
+                assertEquals(2, CropOverlay.details(mature).size)
             }
         }
     }

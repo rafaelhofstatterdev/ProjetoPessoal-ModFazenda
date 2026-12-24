@@ -1,0 +1,4 @@
+{
+  "values": ["passatempos:carrot_seeds", "passatempos:potato_seeds"],
+  "remove": ["minecraft:carrot", "minecraft:potato"]
+}

@@ -1,14 +1,23 @@
 ---
 navigation:
-  title: Wheat seeds
+  title: Garden seeds
   icon: minecraft:wheat_seeds
 item_ids:
   - minecraft:wheat_seeds
+  - minecraft:beetroot_seeds
+  - passatempos:carrot_seeds
+  - passatempos:potato_seeds
 ---
 
-# Wheat seed quality
+# Seed quality
 
-In Creative mode, search for wheat seeds. Place the three variants side by side on your hotbar. The star in the top left shows the seed quality. Hover over each stack to read its color.
+Plant wheat, beetroots, carrots and potatoes by using seeds on farmland. Carrots and potatoes are still edible, but can no longer be planted directly.
+
+## Finding seeds
+
+Break short or tall grass without shears. Each break has a 6.25% chance to drop carrot seeds and a 6.25% chance to drop potato seeds. You can also harvest existing crops. There is no recipe for turning food into seeds.
+
+In Creative mode, search for seeds. Place the three variants side by side on your hotbar. The star in the top left shows the seed quality. Hover over each stack to read its color.
 
 - Gray marks ordinary seeds, including seeds from existing worlds.
 - Yellow marks improved seeds.
@@ -20,9 +29,9 @@ Split a stack of yellow seeds. The two halves can merge again. Try combining yel
 
 ## Improving seeds
 
-Plant ordinary seeds and wait for the wheat to mature. You can also use bone meal. The crop remembers its quality even after you save and reopen the world.
+Plant ordinary seeds and wait for the crop to mature. You can also use bone meal. The crop remembers its quality even after you save and reopen the world.
 
-Each seed harvested from mature wheat has its own chance to improve.
+Each seed harvested from a mature crop has its own chance to improve.
 
 - Gray → yellow — 5% per seed.
 - Yellow → purple — 0.5% per seed.
@@ -32,14 +41,14 @@ One harvest can yield seeds of two colors. Replant yellow seeds to obtain purple
 
 ## Quality benefits
 
-- Gray — normal growth and 1 wheat per mature plant.
-- Yellow — 2× growth and 2 wheat per mature plant.
-- Purple — 5× growth and 5 wheat per mature plant.
+- Gray — normal growth and yield.
+- Yellow — 2× growth and food yield.
+- Purple — 5× growth and food yield.
 
-Plants get more natural growth attempts. Time to maturity depends on light, soil and luck. Bone meal also advances 2× or 5× as many stages, up to 100%. Harvested wheat stays ordinary.
+Plants get more natural growth attempts. Time to maturity depends on light, soil and luck. Bone meal also advances 2× or 5× as many stages, up to 100%. Only seeds have stars. Food stays ordinary and poisonous potatoes get no bonus. Harvesting early returns one seed of the same quality.
 
-Water and machines that use the wheat loot table also work. Harvesting early or breaking crops in Creative mode cannot improve seeds.
+Water and machines that use the crop loot table also work. Harvesting early or breaking crops in Creative mode cannot improve seeds.
 
-## Inspecting wheat
+## Inspecting crops
 
-Look at a wheat crop to see its name, quality star and growth percentage. Jade shows these details in its tooltip. Without Jade, they appear just below the crosshair. Wait for 100% growth for a chance to improve your seeds.
+Look at a crop to see its name, quality star and growth percentage. Jade shows these details in its tooltip. Without Jade, they appear just below the crosshair. Wait for 100% growth for a chance to improve your seeds.

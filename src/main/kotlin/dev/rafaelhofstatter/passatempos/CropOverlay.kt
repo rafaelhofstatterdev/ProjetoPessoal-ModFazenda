@@ -9,15 +9,16 @@ import net.minecraft.world.phys.HitResult
 import net.neoforged.neoforge.client.event.RenderGuiEvent
 import kotlin.math.roundToInt
 
-object WheatOverlay {
-    fun percent(age: Int) = (age * 100.0 / CropBlock.MAX_AGE).roundToInt()
+object CropOverlay {
+    fun percent(age: Int, maximum: Int) = (age * 100.0 / maximum).roundToInt()
 
     fun details(state: BlockState): List<Component> {
-        if (!state.hasProperty(WheatQuality.PROPERTY)) return emptyList()
-        val quality = state.getValue(WheatQuality.PROPERTY)
+        if (!state.hasProperty(CropQuality.PROPERTY)) return emptyList()
+        val crop = state.block as CropBlock
+        val quality = state.getValue(CropQuality.PROPERTY)
         return listOf(
             Component.translatable("passatempos.quality.${quality.serializedName}").withColor(quality.color),
-            Component.translatable("passatempos.growth", percent(state.getValue(CropBlock.AGE)))
+            Component.translatable("passatempos.growth", percent(crop.getAge(state), crop.maxAge))
         )
     }
 

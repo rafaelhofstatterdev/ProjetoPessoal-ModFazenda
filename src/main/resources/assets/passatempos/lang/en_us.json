@@ -3,5 +3,7 @@
   "passatempos.quality.yellow": "★ Yellow quality",
   "passatempos.quality.purple": "★ Purple quality",
   "passatempos.growth": "Growth: %s%%",
-  "config.jade.plugin_passatempos.wheat": "Wheat quality"
+  "config.jade.plugin_passatempos.wheat": "Crop quality",
+  "item.passatempos.carrot_seeds": "Carrot Seeds",
+  "item.passatempos.potato_seeds": "Potato Seeds"
 }
