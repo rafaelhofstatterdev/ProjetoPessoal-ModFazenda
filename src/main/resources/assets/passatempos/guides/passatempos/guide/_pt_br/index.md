@@ -124,6 +124,10 @@ Clique na terra arada ou na planta com o adubo. O solo aceita um tipo por vez at
 
 A nova estufa tem estrutura de carvalho reforçada com cobre, vidro quadriculado e telhado de duas águas.
 
+### Catálogo de cultivos
+
+Clique na miniatura da estufa para ampliar. Arraste na horizontal para girar ou na vertical para inclinar. A roda do mouse ajusta o zoom. Esses movimentos pausam o giro automático. Use Retomar giro para reativá-lo ou Restaurar vista para recuperar o ângulo e a distância iniciais. Voltar e Esc retornam à bancada.
+
 ### Como fabricar
 
 Monte a bancada de arquitetura com dois papéis e um couro na linha superior, três tábuas no meio e uma tábua em cada canto inferior. Guarde as 391 peças na bancada. Leve quatro papéis e uma bolsa de tinta no inventário e clique em Fabricar para retirar a planta junto com as peças. Deixe espaço para dez pilhas. Para as vigas, cerque uma barra de cobre com oito tábuas de carvalho. Para o vidro quadriculado, cerque uma tábua de carvalho com oito vidros comuns.

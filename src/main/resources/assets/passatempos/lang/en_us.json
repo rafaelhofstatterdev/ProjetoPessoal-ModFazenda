@@ -1,4 +1,11 @@
 {
+  "desk.passatempos.crops": "Crops",
+  "desk.passatempos.open": "Click to enlarge",
+  "desk.passatempos.reset": "Reset view",
+  "desk.passatempos.pause": "Pause rotation",
+  "desk.passatempos.resume": "Resume rotation",
+  "desk.passatempos.back": "Back",
+  "desk.passatempos.help": "Drag to orbit and tilt • Scroll to zoom",
   "block.passatempos.drawing_desk": "Architecture Desk",
   "desk.passatempos.craft": "Craft",
   "desk.passatempos.size": "13×13×8 • Crops 11×11",
