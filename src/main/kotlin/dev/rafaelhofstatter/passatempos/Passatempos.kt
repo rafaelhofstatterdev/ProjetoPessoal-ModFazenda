@@ -60,6 +60,7 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(SeedShop.BAG.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.STALL.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.BOX.get())
+        if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.DESK.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(CompostBin.BIN.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(Greenhouse.PLAN.get())

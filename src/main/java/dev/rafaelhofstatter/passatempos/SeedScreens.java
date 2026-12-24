@@ -12,12 +12,13 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 public final class SeedScreens {
     public static void register(RegisterMenuScreensEvent event) {
+        event.register(SeedShop.DESK_MENU.get(), DeskScreen::new);
         event.register(SeedShop.SALES_MENU.get(), Sales::new);
         event.register(SeedShop.BAG_MENU.get(), Bag::new);
         event.register(SeedShop.STALL_MENU.get(), Stall::new);
     }
 
-    private abstract static class Panel<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
+    abstract static class Panel<T extends AbstractContainerMenu> extends AbstractContainerScreen<T> {
         static final int INK = 0xff493122;
         static final int LEAF = 0xff345739;
         static final int CREAM = 0xffffefc7;

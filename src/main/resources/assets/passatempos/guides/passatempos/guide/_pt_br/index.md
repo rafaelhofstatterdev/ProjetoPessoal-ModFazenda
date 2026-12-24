@@ -126,7 +126,7 @@ A nova estufa tem estrutura de carvalho reforçada com cobre, vidro quadriculado
 
 ### Como fabricar
 
-Coloque quatro papéis em um quadrado de 2×2 para fazer a planta da estufa. Para as vigas, cerque uma barra de cobre com oito tábuas de carvalho. Para o vidro quadriculado, cerque uma tábua de carvalho com oito vidros comuns.
+Monte a bancada de arquitetura com dois papéis e um couro na linha superior, três tábuas no meio e uma tábua em cada canto inferior. Guarde as 391 peças na bancada. Leve quatro papéis e uma bolsa de tinta no inventário e clique em Fabricar para retirar a planta junto com as peças. Deixe espaço para dez pilhas. Para as vigas, cerque uma barra de cobre com oito tábuas de carvalho. Para o vidro quadriculado, cerque uma tábua de carvalho com oito vidros comuns.
 
 Para os painéis da porta, coloque um vidro quadriculado entre duas vigas e, logo abaixo, uma barra de cobre entre dois vidros quadriculados. Para o controlador de carvalho, coloque uma lâmpada de redstone no centro, redstone dos dois lados, barras de cobre acima e abaixo e vigas nos cantos.
 
