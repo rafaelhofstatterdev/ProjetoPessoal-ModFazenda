@@ -1,5 +1,11 @@
 package dev.rafaelhofstatter.passatempos
 
+import net.minecraft.client.Minecraft
+import net.minecraft.core.particles.DustParticleOptions
+import net.minecraft.world.item.Item
+import net.minecraft.world.level.ClipContext
+import net.minecraft.world.phys.HitResult
+import net.neoforged.neoforge.client.event.ClientTickEvent
 import net.minecraft.network.chat.Component
 import net.minecraft.world.item.ItemStack
 import net.neoforged.api.distmarker.Dist
@@ -27,6 +33,7 @@ class PassatemposClient(bus: IEventBus) {
         bus.addListener(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent::class.java, SeedScreens::register)
         bus.addListener(RegisterItemDecorationsEvent::class.java, ::registerStar)
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent::class.java, ::showQuality)
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post::class.java, ::previewIrrigation)
         if (!ModList.get().isLoaded("jade")) {
             NeoForge.EVENT_BUS.addListener(RenderGuiEvent.Post::class.java, CropOverlay::render)
         }
@@ -49,7 +56,35 @@ class PassatemposClient(bus: IEventBus) {
         }
     }
 
+    private fun previewIrrigation(event: ClientTickEvent.Post) {
+        val game = Minecraft.getInstance()
+        val player = game.player ?: return
+        val level = game.level ?: return
+        if (game.screen != null || game.isPaused || level.gameTime % 6 != 0L ||
+            !player.isHolding(Irrigation.SPRINKLER.get().asItem())) return
+        val hit = Item.getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY)
+        val center = hit.blockPos
+        if (hit.type != HitResult.Type.BLOCK || !Irrigation.isSource(level.getBlockState(center)) ||
+            !level.getBlockState(center.above()).isAir) return
+        val radius = Irrigation.SPRINKLER_RADIUS
+        val marker = DustParticleOptions(0x55DFFF, 0.8f)
+        for (pos in Irrigation.area(center, radius)) {
+            if (maxOf(kotlin.math.abs(pos.x - center.x), kotlin.math.abs(pos.z - center.z)) == radius) {
+                level.addParticle(marker, pos.x + 0.5, pos.y + 1.15, pos.z + 0.5, 0.0, 0.0, 0.0)
+            }
+        }
+    }
+
     private fun showQuality(event: ItemTooltipEvent) {
+        if (event.itemStack.item == Irrigation.CAN.get()) {
+            event.toolTip.add(WateringCan.status(event.itemStack).copy().withColor(0x55DFFF))
+            event.toolTip.add(Component.translatable("passatempos.can.hint"))
+            return
+        }
+        if (event.itemStack.item == Irrigation.SPRINKLER.get().asItem()) {
+            event.toolTip.add(Component.translatable("passatempos.sprinkler.hint").withColor(0x55DFFF))
+            return
+        }
         if (event.itemStack.item == SeedShop.BAG.get()) {
             val selected = SeedBag.selected(event.itemStack)
             if (selected in 0 until SeedBag.SIZE) {
