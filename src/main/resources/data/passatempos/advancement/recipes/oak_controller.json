@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "passatempos:copper_oak_beam"
+          }
+        ]
+      }
+    },
+    "known": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "passatempos:oak_controller"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "material",
+      "known"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "passatempos:oak_controller"
+    ]
+  }
+}

@@ -2,16 +2,18 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "LGL",
+    "BGB",
     "GCG",
-    "LGL"
+    "DGD"
   ],
   "key": {
-    "L": "#minecraft:logs",
+    "B": "passatempos:copper_oak_beam",
+    "C": "passatempos:oak_controller",
     "G": "passatempos:glass_crate",
-    "C": "passatempos:greenhouse_controller"
+    "D": "passatempos:sliding_door"
   },
   "result": {
-    "id": "passatempos:greenhouse_kit"
+    "id": "passatempos:greenhouse_kit",
+    "count": 1
   }
 }

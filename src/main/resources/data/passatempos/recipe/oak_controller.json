@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BCB",
+    "RLR",
+    "BCB"
+  ],
+  "key": {
+    "B": "passatempos:copper_oak_beam",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone",
+    "L": "minecraft:redstone_lamp"
+  },
+  "result": {
+    "id": "passatempos:oak_controller",
+    "count": 1
+  }
+}

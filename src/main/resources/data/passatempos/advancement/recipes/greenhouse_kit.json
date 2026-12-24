@@ -6,7 +6,7 @@
       "conditions": {
         "items": [
           {
-            "items": "passatempos:greenhouse_controller"
+            "items": "passatempos:oak_controller"
           }
         ]
       }

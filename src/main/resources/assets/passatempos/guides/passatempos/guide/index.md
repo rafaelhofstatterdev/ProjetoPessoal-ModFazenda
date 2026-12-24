@@ -122,10 +122,20 @@ Use fertilizer on farmland or the crop. One type lasts until the next mature har
 
 ## Greenhouse
 
-Make four glass crates. Each takes nine bundles of nine plain glass blocks, for 324 glass in total. Craft the controller with three logs across the top, copper ingots on either side of redstone in the middle, and an oak door between two logs below. Place the controller in the center of the grid, logs in the corners and crates in the remaining slots to craft the kit.
+The new greenhouse has copper-braced oak beams, lattice glass and a gable roof. Existing flat-roof greenhouses still use their original components and controller.
 
-Stand outside, face into the garden and use the kit on the top of the ground at the middle of the front wall. The controller appears above that spot. The door needs solid ground one block to the right. Allow six blocks to either side and twelve ahead. The exterior measures 13×13 and five blocks high. Keep the walls and roof clear. The 11×11 interior has four blocks of headroom and fits one central sprinkler. Existing plants stay in place. The kit does not build a floor.
+### Crafting
 
-A green light adds 25% more natural growth attempts to all nine crops at floor level. Purple crops with Growth Fertilizer average 9.375× normal attempts. The greenhouse still requires light and does not increase bone meal effects.
+Make four glass crates, each using nine bundles of nine plain glass blocks. Surround a copper ingot with eight oak planks for beams. Surround an oak plank with eight glass blocks for lattice glass.
 
-If the light turns red, click the controller to locate the first missing part. Repair with plain or stained glass, planks or a two-block door. Open doors work. The controller checks once per second. Face inward when replacing it.
+For door panels, place lattice glass between two beams, then a copper ingot between two lattice glass blocks below. For the oak controller, place a redstone lamp in the center, redstone dust on both sides, copper ingots above and below, and beams in the corners.
+
+Craft the kit with the oak controller in the center, four glass crates around it, two beams in the top corners and two sliding door panels in the bottom corners.
+
+### Installation and repairs
+
+Stand outside facing the garden and click the ground at the middle of the front wall. The door requires solid footing there and one block to the right. Allow six blocks on each side and twelve ahead. The exterior measures 13×13 and reaches eight blocks high. Leave the walls and roof clear. The 11×11 interior has at least four blocks of headroom and fits a central sprinkler. The kit preserves crops and does not build a floor.
+
+Approach from either side to open the door. A green light adds 25% more natural growth attempts to all nine crops at floor level. Purple crops with Growth Fertilizer average 9.375× normal attempts. The greenhouse still requires light and does not increase bone meal effects.
+
+If the light turns red, click the controller to the left of the entrance to locate the first missing piece. It checks once per second. Replace a missing controller first, facing inward. Lattice glass automatically adjusts to walls and roof slopes. Each sliding leaf takes two door panels stacked vertically.

@@ -23,6 +23,12 @@ public final class Greenhouse extends Block {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(PassatemposKt.MOD_ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PassatemposKt.MOD_ID);
     public static final DeferredBlock<Greenhouse> CONTROLLER = BLOCKS.registerBlock("greenhouse_controller", Greenhouse::new);
+    public static final DeferredBlock<Greenhouse> GABLED = BLOCKS.registerBlock("oak_controller", p -> new Greenhouse(p, true));
+    public static final DeferredBlock<Block> BEAM = BLOCKS.registerBlock("copper_oak_beam",
+        p -> new Block(p.strength(2).sound(SoundType.WOOD)));
+    public static final DeferredBlock<RoofPanel> PANEL = BLOCKS.registerBlock("lattice_glass", RoofPanel::new);
+    public static final DeferredBlock<SlidingDoor> DOOR = BLOCKS.registerBlock("sliding_door", SlidingDoor::new);
+    private final boolean gabled;
     public static final DeferredItem<GreenhouseKit> KIT = ITEMS.registerItem("greenhouse_kit", GreenhouseKit::new);
     public static final DeferredItem<Item> BUNDLE = ITEMS.registerSimpleItem("glass_bundle");
     public static final DeferredItem<Item> CRATE = ITEMS.registerSimpleItem("glass_crate");
@@ -34,13 +40,20 @@ public final class Greenhouse extends Block {
 
     public static void register(IEventBus bus) {
         ITEMS.registerSimpleBlockItem(CONTROLLER);
+        ITEMS.registerSimpleBlockItem(GABLED);
+        ITEMS.registerSimpleBlockItem(BEAM);
+        ITEMS.registerSimpleBlockItem(PANEL);
+        ITEMS.registerSimpleBlockItem(DOOR);
         BLOCKS.register(bus);
         ITEMS.register(bus);
     }
 
-    Greenhouse(Properties properties) {
+    Greenhouse(Properties properties) { this(properties, false); }
+
+    private Greenhouse(Properties properties, boolean gabled) {
         super(properties.strength(2).sound(SoundType.COPPER).pushReaction(PushReaction.BLOCK)
             .lightLevel(s -> s.getValue(LIT) ? 7 : 0));
+        this.gabled = gabled;
         registerDefaultState(defaultBlockState().setValue(LIT, false));
     }
 
@@ -52,7 +65,7 @@ public final class Greenhouse extends Block {
         return defaultBlockState().setValue(INWARD, ctx.getHorizontalDirection());
     }
 
-    enum Part { GLASS, FRAME, LOWER, UPPER, CONTROL }
+    enum Part { GLASS, FRAME, LOWER, UPPER, CONTROL, OAK_CONTROL, BEAM, SLIDER, WINDOW, ROOF }
     record Cell(int x, int y, int z, Part part) {
         BlockPos at(BlockPos origin, Direction inward) {
             return origin.relative(inward, z).relative(inward.getClockWise(), x).above(y);
@@ -60,6 +73,12 @@ public final class Greenhouse extends Block {
 
         BlockState state(Direction inward) {
             return switch (part) {
+                case OAK_CONTROL -> GABLED.get().defaultBlockState().setValue(INWARD, inward);
+                case BEAM -> BEAM.get().defaultBlockState();
+                case SLIDER -> DOOR.get().defaultBlockState().setValue(INWARD, inward)
+                    .setValue(SlidingDoor.RIGHT, x == 1).setValue(SlidingDoor.TOP, y == 1);
+                case WINDOW -> PANEL.get().defaultBlockState();
+                case ROOF -> RoofPanel.roof(x, z, inward);
                 case GLASS -> Blocks.GLASS.defaultBlockState();
                 case FRAME -> Blocks.OAK_PLANKS.defaultBlockState();
                 case CONTROL -> CONTROLLER.get().defaultBlockState().setValue(INWARD, inward);
@@ -70,6 +89,9 @@ public final class Greenhouse extends Block {
 
         boolean matches(BlockState actual, Direction inward) {
             return switch (part) {
+                case SLIDER -> actual.is(DOOR.get()) && actual.setValue(SlidingDoor.SLIDE, 0) == state(inward);
+                case OAK_CONTROL -> actual.is(GABLED.get()) && actual.getValue(INWARD) == inward;
+                case BEAM, WINDOW, ROOF -> actual == state(inward);
                 case LOWER, UPPER -> actual.getBlock() instanceof DoorBlock &&
                     actual.getValue(DoorBlock.HALF) == (part == Part.LOWER ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER);
                 case CONTROL -> actual.is(CONTROLLER.get()) && actual.getValue(INWARD) == inward;
@@ -98,6 +120,53 @@ public final class Greenhouse extends Block {
         return List.copyOf(cells);
     }
 
+    // Keep the indicator clear of the track when both leaves slide out.
+    static BlockPos controllerAt(BlockPos front, Direction inward) {
+        return front.relative(inward.getCounterClockWise(), 2).above();
+    }
+
+    static final List<Cell> OAK_SHELL = oakPlan();
+
+    private static List<Cell> oakPlan() {
+        var cells = new ArrayList<Cell>();
+        for (int z = 0; z <= 12; z++) for (int x = -6; x <= 6; x++) {
+            boolean end = z == 0 || z == 12;
+            int top = 4 + (6 - Math.abs(x)) / 2;
+            if (end || Math.abs(x) == 6) for (int y = 0; y < top; y++) {
+                boolean post = Math.abs(x) == 6 && z % 4 == 0 || end && Math.abs(x) == 4;
+                Part part = post || y == 0 || y == 3 ? Part.BEAM : Part.WINDOW;
+                if (z == 0 && y < 3 && x >= -1 && x <= 2) part = Part.BEAM;
+                if (z == 0 && y < 2 && (x == 0 || x == 1)) part = Part.SLIDER;
+                if (z == 0 && y == 1 && x == -2) part = Part.OAK_CONTROL;
+                cells.add(new Cell(x, y, z, part));
+            }
+            cells.add(new Cell(x, top, z, Part.ROOF));
+        }
+        return List.copyOf(cells);
+    }
+
+    // Infer the correct panel or leaf geometry even with several missing components.
+    static BlockState replacement(BlockPlaceContext ctx, Block block) {
+        var level = ctx.getLevel();
+        var pos = ctx.getClickedPos();
+        for (var cell : OAK_SHELL) {
+            if (block == DOOR.get() ? cell.part != Part.SLIDER : cell.part != Part.ROOF && cell.part != Part.WINDOW) continue;
+            for (var dir : Direction.Plane.HORIZONTAL) {
+                var front = pos.below(cell.y).relative(dir, -cell.z).relative(dir.getClockWise(), -cell.x);
+                var controller = controllerAt(front, dir);
+                if (!level.hasChunkAt(controller)) continue;
+                var state = level.getBlockState(controller);
+                if (state.is(GABLED.get()) && state.getValue(INWARD) == dir) return cell.state(dir);
+            }
+        }
+        return block == DOOR.get() ? null : block.defaultBlockState();
+    }
+
+    private static BlockPos facade(BlockPos controller, BlockState state) {
+        return ((Greenhouse)state.getBlock()).gabled
+            ? controller.below().relative(state.getValue(INWARD).getClockWise(), 2) : controller;
+    }
+
     @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
         if (!level.isClientSide() && !previous.is(this)) level.scheduleTick(pos, this, 1);
     }
@@ -115,10 +184,11 @@ public final class Greenhouse extends Block {
 
     static void inspect(ServerLevel level, BlockPos origin, BlockState state, Player player) {
         var inward = state.getValue(INWARD);
-        var center = origin.relative(inward, RADIUS);
+        var front = facade(origin, state);
+        var center = front.relative(inward, RADIUS);
         Component problem = null;
-        for (var cell : SHELL) {
-            var pos = cell.at(origin, inward);
+        for (var cell : ((Greenhouse)state.getBlock()).gabled ? OAK_SHELL : SHELL) {
+            var pos = cell.at(front, inward);
             if (!level.hasChunkAt(pos)) {
                 problem = Component.translatable("greenhouse.passatempos.unloaded");
                 break;
@@ -140,7 +210,7 @@ public final class Greenhouse extends Block {
 
     @Override protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean moved) {
         var active = ACTIVE.get(level);
-        if (active != null) active.remove(pos.relative(state.getValue(INWARD), RADIUS));
+        if (active != null) active.remove(facade(pos, state).relative(state.getValue(INWARD), RADIUS));
         super.affectNeighborsAfterRemoval(state, level, pos, moved);
     }
 

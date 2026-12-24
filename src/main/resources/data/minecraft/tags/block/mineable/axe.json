@@ -3,6 +3,9 @@
     "passatempos:seed_stall",
     "passatempos:sales_box",
     "passatempos:compost_bin",
-    "passatempos:greenhouse_controller"
+    "passatempos:greenhouse_controller",
+    "passatempos:oak_controller",
+    "passatempos:copper_oak_beam",
+    "passatempos:sliding_door"
   ]
 }

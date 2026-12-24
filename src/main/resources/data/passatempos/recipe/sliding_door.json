@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BGB",
+    "GCG"
+  ],
+  "key": {
+    "B": "passatempos:copper_oak_beam",
+    "G": "passatempos:lattice_glass",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "passatempos:sliding_door",
+    "count": 4
+  }
+}

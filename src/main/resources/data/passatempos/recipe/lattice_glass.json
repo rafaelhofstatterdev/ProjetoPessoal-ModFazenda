@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GGG",
+    "GPG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:glass",
+    "P": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "passatempos:lattice_glass",
+    "count": 8
+  }
+}
