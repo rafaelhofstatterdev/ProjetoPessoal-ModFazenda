@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PCP",
+    "PEP"
+  ],
+  "key": {
+    "C": "minecraft:chest",
+    "P": "#minecraft:planks",
+    "E": "minecraft:emerald"
+  },
+  "result": {
+    "id": "passatempos:sales_box"
+  }
+}

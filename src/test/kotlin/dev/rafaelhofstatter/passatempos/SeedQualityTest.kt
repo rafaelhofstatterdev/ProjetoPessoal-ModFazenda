@@ -18,9 +18,34 @@ class SeedQualityTest {
     @org.junit.jupiter.api.BeforeAll
     fun prepareItems() {
         val items = BuiltInRegistries.ITEM
-        for (item in Passatempos.seeds + Garden.CROPS.map { it.produce().get() } + listOf(Items.WHEAT, Items.POTATO, Items.CARROT, Items.BEETROOT, Items.POISONOUS_POTATO)) {
+        for (item in Passatempos.seeds + Garden.CROPS.map { it.produce().get() } + listOf(Items.WHEAT, Items.POTATO, Items.CARROT, Items.BEETROOT, Items.POISONOUS_POTATO, Items.EMERALD, Garden.ROASTED.get(), Garden.SALAD.get())) {
             items.getOrThrow(items.getResourceKey(item).orElseThrow()).bindComponents(DataComponents.COMMON_ITEM_COMPONENTS)
         }
+    }
+
+    @Test
+    fun salesKeepQualitiesSeparateAndWaitForPaymentSpace() {
+        val box = SalesBoxEntity(net.minecraft.core.BlockPos.ZERO, SeedShop.BOX.get().defaultBlockState())
+        fun seed(count: Int, quality: SeedQuality) = ItemStack(Items.WHEAT_SEEDS, count).apply {
+            set(Passatempos.seedQuality.get(), quality)
+        }
+        box.setItem(0, seed(31, SeedQuality.GRAY))
+        box.setItem(1, seed(7, SeedQuality.YELLOW))
+        box.setItem(2, seed(1, SeedQuality.PURPLE))
+        box.sell()
+        assertTrue(box.getItem(27).isEmpty)
+        box.setItem(27, ItemStack(Items.EMERALD, 63))
+        SeedQuality.entries.forEachIndexed { i, quality -> box.setItem(i + 3, seed(1, quality)) }
+        box.sell()
+        assertEquals(64, box.getItem(27).count)
+        assertEquals(7, box.getItem(1).count)
+        box.removeItem(27, 64)
+        box.sell()
+        assertEquals(2, box.getItem(27).count)
+        assertTrue((0..5).all { box.getItem(it).isEmpty })
+        assertEquals(0, SalesBoxEntity.price(ItemStack(Items.POISONOUS_POTATO)))
+        assertEquals(2, SalesBoxEntity.price(ItemStack(Garden.SALAD.get())))
+        assertEquals(8, SalesBoxEntity.price(ItemStack(Garden.ROASTED.get())))
     }
 
     @Test

@@ -12,6 +12,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 public final class SeedScreens {
     public static void register(RegisterMenuScreensEvent event) {
+        event.register(SeedShop.SALES_MENU.get(), Sales::new);
         event.register(SeedShop.BAG_MENU.get(), Bag::new);
         event.register(SeedShop.STALL_MENU.get(), Stall::new);
     }
@@ -53,6 +54,21 @@ public final class SeedScreens {
 
         void centered(GuiGraphicsExtractor g, Component text, int y, int color) {
             g.text(font, text, (imageWidth - font.width(text))/2, y, color, false);
+        }
+    }
+
+    private static final class Sales extends Panel<SalesMenu> {
+        Sales(SalesMenu menu, Inventory inv, Component title) { super(menu, inv, title, 260, 224); }
+
+        @Override
+        protected void extractLabels(GuiGraphicsExtractor g, int mx, int my) {
+            super.extractLabels(g, mx, my);
+            centered(g, Component.translatable("sales.passatempos.rate"), 85, LEAF);
+            var payment = Component.translatable("sales.passatempos.payment");
+            g.text(font, payment, 214 - font.width(payment)/2, 34, LEAF, false);
+            centered(g, Component.translatable("sales.passatempos.raw"), 96, INK);
+            centered(g, Component.translatable("sales.passatempos.food"), 107, INK);
+            centered(g, Component.translatable("sales.passatempos.seeds"), 118, INK);
         }
     }
 

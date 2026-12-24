@@ -2,6 +2,8 @@ package dev.rafaelhofstatter.passatempos;
 
 import com.mojang.serialization.Codec;
 import java.util.List;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -29,13 +31,22 @@ public final class SeedShop {
     public static final DeferredHolder<MenuType<?>, MenuType<StallMenu>> STALL_MENU = MENUS.register("seed_stall",
         () -> new MenuType<>((id, inv) -> new StallMenu(id, inv, ContainerLevelAccess.NULL), FeatureFlags.DEFAULT_FLAGS));
 
+    private static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    public static final DeferredBlock<SalesBox> BOX = BLOCKS.registerBlock("sales_box", SalesBox::new);
+    static final DeferredHolder<BlockEntityType<?>, BlockEntityType<SalesBoxEntity>> BOX_TYPE =
+        TYPES.register("sales_box", () -> new BlockEntityType<>(SalesBoxEntity::new, BOX.get()));
+    static final DeferredHolder<MenuType<?>, MenuType<SalesMenu>> SALES_MENU = MENUS.register("sales_box",
+        () -> new MenuType<>((id, inv) -> new SalesMenu(id, inv, new SimpleContainer(28)), FeatureFlags.DEFAULT_FLAGS));
+
     public static List<Item> seeds() {
         return Passatempos.Companion.getSeeds();
     }
 
     public static void register(IEventBus bus) {
         ITEMS.registerSimpleBlockItem(STALL);
+        ITEMS.registerSimpleBlockItem(BOX);
         BLOCKS.register(bus);
+        TYPES.register(bus);
         ITEMS.register(bus);
         DATA.register(bus);
         MENUS.register(bus);

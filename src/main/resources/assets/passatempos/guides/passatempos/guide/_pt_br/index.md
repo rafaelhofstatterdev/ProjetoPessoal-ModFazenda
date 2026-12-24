@@ -99,3 +99,13 @@ A evolução também funciona com água e máquinas que usam a tabela de saque d
 ## Como identificar a plantação
 
 Mire na planta para ver o nome, a estrela da qualidade e a porcentagem de crescimento. Com o Jade instalado, essas informações aparecem no painel dele. Sem o Jade, aparecem logo abaixo da mira. Espere chegar a 100% para ter a chance de melhorar as sementes.
+
+## Caixa de vendas
+
+Coloque um baú no centro da bancada, uma esmeralda logo abaixo e tábuas nos outros sete espaços. A caixa vende automaticamente cada lote completo da mesma espécie e qualidade por uma esmeralda.
+
+- 16 produtos crus da mesma cultura, ou 32 para cenoura e batata.
+- 8 milhos assados ou 2 saladas de hortaliças.
+- 32 sementes cinzas, 8 amarelas ou 2 roxas.
+
+As sobras ficam na caixa. Quando o pagamento atingir 64 esmeraldas, retire algumas para retomar as vendas. Use funis em cima ou nas laterais para abastecer e um funil embaixo para recolher as esmeraldas.

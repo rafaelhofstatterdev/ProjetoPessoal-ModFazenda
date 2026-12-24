@@ -1,4 +1,10 @@
 {
+  "sales.passatempos.rate": "Each batch pays 1 emerald",
+  "block.passatempos.sales_box": "Sales Box",
+  "sales.passatempos.payment": "Payment",
+  "sales.passatempos.raw": "16 crops • Carrots and potatoes require 32",
+  "sales.passatempos.food": "8 roasted corn or 2 salads",
+  "sales.passatempos.seeds": "Seeds • 32 gray, 8 yellow or 2 purple",
   "passatempos.quality.gray": "★ Gray quality",
   "passatempos.quality.yellow": "★ Yellow quality",
   "passatempos.quality.purple": "★ Purple quality",
