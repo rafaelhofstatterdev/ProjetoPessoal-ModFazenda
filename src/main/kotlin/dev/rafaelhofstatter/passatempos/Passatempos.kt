@@ -12,10 +12,10 @@ import net.neoforged.neoforge.registries.DeferredRegister
 
 const val MOD_ID = "passatempos"
 
-enum class SeedQuality(private val id: String, val color: Int) : StringRepresentable {
-    GRAY("gray", 0xC2C6CE),
-    YELLOW("yellow", 0xFFD23C),
-    PURPLE("purple", 0xC282FF);
+enum class SeedQuality(private val id: String, val color: Int, val multiplier: Int, val upgradeTickets: Int) : StringRepresentable {
+    GRAY("gray", 0xC2C6CE, 1, 10),
+    YELLOW("yellow", 0xFFD23C, 2, 1),
+    PURPLE("purple", 0xC282FF, 5, 0);
 
     override fun getSerializedName() = id
 }

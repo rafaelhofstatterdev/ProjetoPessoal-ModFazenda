@@ -24,11 +24,19 @@ Plante sementes comuns e espere o trigo amadurecer. Você também pode usar fari
 
 Cada semente colhida de trigo maduro tem sua própria chance de melhorar.
 
-- Cinza → amarela — 10% por semente.
-- Amarela → roxa — 3% por semente.
+- Cinza → amarela — 5% por semente.
+- Amarela → roxa — 0,5% por semente.
 - Roxa já é a qualidade máxima.
 
-Uma mesma colheita pode render sementes de duas cores. Replante as amarelas para obter roxas. O trigo continua comum e a quantidade de itens não muda.
+Uma mesma colheita pode render sementes de duas cores. Replante as amarelas para obter roxas. A qualidade não altera a quantidade de sementes.
+
+## Benefícios da qualidade
+
+- Cinza — crescimento normal e 1 trigo por planta madura.
+- Amarela — crescimento 2× e 2 trigos por planta madura.
+- Roxa — crescimento 5× e 5 trigos por planta madura.
+
+A planta recebe mais tentativas de crescimento natural. O tempo até amadurecer varia com a luz, o solo e a sorte. A farinha de osso também avança 2× ou 5× mais estágios, até 100%. O trigo colhido continua comum.
 
 A evolução também funciona com água e máquinas que usam a tabela de saque do trigo. Colher antes da maturidade ou quebrar a planta no Criativo não melhora as sementes.
 
