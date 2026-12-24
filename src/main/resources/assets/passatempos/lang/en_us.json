@@ -1,5 +1,7 @@
 {
   "passatempos.quality.gray": "★ Gray quality",
   "passatempos.quality.yellow": "★ Yellow quality",
-  "passatempos.quality.purple": "★ Purple quality"
+  "passatempos.quality.purple": "★ Purple quality",
+  "passatempos.growth": "Growth: %s%%",
+  "config.jade.plugin_passatempos.wheat": "Wheat quality"
 }

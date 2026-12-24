@@ -1,5 +1,7 @@
 {
   "passatempos.quality.gray": "★ Qualidade cinza",
   "passatempos.quality.yellow": "★ Qualidade amarela",
-  "passatempos.quality.purple": "★ Qualidade roxa"
+  "passatempos.quality.purple": "★ Qualidade roxa",
+  "passatempos.growth": "Crescimento: %s%%",
+  "config.jade.plugin_passatempos.wheat": "Qualidade do trigo"
 }

@@ -31,3 +31,7 @@ Cada semente colhida de trigo maduro tem sua própria chance de melhorar.
 Uma mesma colheita pode render sementes de duas cores. Replante as amarelas para obter roxas. O trigo continua comum e a quantidade de itens não muda.
 
 A evolução também funciona com água e máquinas que usam a tabela de saque do trigo. Colher antes da maturidade ou quebrar a planta no Criativo não melhora as sementes.
+
+## Como identificar a plantação
+
+Mire no trigo para ver o nome, a estrela da qualidade e a porcentagem de crescimento. Com o Jade instalado, essas informações aparecem no painel dele. Sem o Jade, aparecem logo abaixo da mira. Espere chegar a 100% para ter a chance de melhorar as sementes.
