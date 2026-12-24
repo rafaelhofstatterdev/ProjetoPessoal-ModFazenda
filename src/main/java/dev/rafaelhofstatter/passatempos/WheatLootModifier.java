@@ -38,7 +38,7 @@ public final class WheatLootModifier extends LootModifier {
         if (state != null && state.hasProperty(WheatQuality.PROPERTY)) {
             var breaker = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
             boolean creative = breaker instanceof Player player && player.isCreative();
-            WheatQuality.harvest(state, loot, creative, () -> context.getRandom().nextInt(100));
+            WheatQuality.harvest(state, loot, creative, () -> context.getRandom().nextInt(WheatQuality.ROLL_BOUND));
         }
         return loot;
     }

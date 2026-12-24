@@ -71,21 +71,39 @@ class SeedQualityTest {
     @Test
     fun oneRollPerSeedWithExactThresholdsAndNoDoublePromotion() {
         val component = Passatempos.seedQuality.get()
-        for ((quality, expected) in listOf(SeedQuality.GRAY to 10, SeedQuality.YELLOW to 3)) {
+        for ((quality, expected) in listOf(SeedQuality.GRAY to 10, SeedQuality.YELLOW to 1)) {
             val state = Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, 7)
                 .setValue(WheatQuality.PROPERTY, quality)
             val grain = ItemStack(Items.WHEAT)
             val drops = mutableListOf(ItemStack(Items.WHEAT_SEEDS, 1), grain,
-                ItemStack(Items.WHEAT_SEEDS, 50), ItemStack(Items.WHEAT_SEEDS, 49))
+                ItemStack(Items.WHEAT_SEEDS, 50), ItemStack(Items.WHEAT_SEEDS, 49),
+                ItemStack(Items.WHEAT_SEEDS, 50), ItemStack(Items.WHEAT_SEEDS, 50))
             var rolls = 0
             WheatQuality.harvest(state, drops, false) { rolls++ }
-            assertEquals(100, rolls)
+            assertEquals(200, rolls)
             assertTrue(drops.none { it.isEmpty })
             assertTrue(ItemStack.isSameItemSameComponents(ItemStack(Items.WHEAT), grain))
             val totals = drops.filter { it.item == Items.WHEAT_SEEDS }
                 .groupBy { it.get(component) ?: SeedQuality.GRAY }
                 .mapValues { (_, stacks) -> stacks.sumOf { it.count } }
-            assertEquals(mapOf(quality to 100 - expected, SeedQuality.entries[quality.ordinal + 1] to expected), totals)
+            assertEquals(mapOf(quality to 200 - expected, SeedQuality.entries[quality.ordinal + 1] to expected), totals)
+        }
+    }
+
+    @Test
+    fun onlyMatureNonCreativeWheatGetsExtraGrain() {
+        assertEquals(200, WheatQuality.ROLL_BOUND)
+        for ((quality, multiplier) in SeedQuality.entries.zip(listOf(1, 2, 5))) {
+            for (age in 0..7) for (creative in listOf(false, true)) {
+                val crop = Blocks.WHEAT.defaultBlockState().setValue(CropBlock.AGE, age)
+                    .setValue(WheatQuality.PROPERTY, quality)
+                val drops = mutableListOf(ItemStack(Items.WHEAT, 20), ItemStack(Items.WHEAT_SEEDS, 4))
+                WheatQuality.harvest(crop, drops, creative) { 199 }
+                val grain = drops.filter { it.item == Items.WHEAT }
+                assertEquals(20 * (if (age == 7 && !creative) multiplier else 1), grain.sumOf { it.count })
+                assertTrue(grain.all { it.count <= it.maxStackSize && !it.has(Passatempos.seedQuality.get()) })
+                assertEquals(4, drops.filter { it.item == Items.WHEAT_SEEDS }.sumOf { it.count })
+            }
         }
     }
 
