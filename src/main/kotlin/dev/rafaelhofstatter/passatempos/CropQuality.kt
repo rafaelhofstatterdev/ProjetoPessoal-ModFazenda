@@ -21,6 +21,7 @@ object CropQuality {
         Blocks.POTATOES -> Passatempos.potatoSeeds.get()
         Blocks.BEETROOTS -> Items.BEETROOT_SEEDS
         Blocks.WHEAT -> Items.WHEAT_SEEDS
+        Garden.PUMPKIN.get() -> Items.PUMPKIN_SEEDS
         else -> Garden.variety(state.block).seed().get()
     }
 
@@ -35,6 +36,7 @@ object CropQuality {
             Blocks.POTATOES -> Items.POTATO
             Blocks.BEETROOTS -> Items.BEETROOT
             Blocks.WHEAT -> Items.WHEAT
+            Garden.PUMPKIN.get() -> Items.PUMPKIN
             else -> Garden.variety(state.block).produce().get()
         }
         if (food == Items.CARROT || food == Items.POTATO) {

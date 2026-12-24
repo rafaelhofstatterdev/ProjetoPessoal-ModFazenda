@@ -24,7 +24,7 @@ public final class SalesBoxEntity extends BaseContainerBlockEntity implements Wo
     static int price(ItemStack stack) {
         if (stack.isEmpty()) return 0;
         if (stack.is(Items.CARROT) || stack.is(Items.POTATO)) return 32;
-        if (stack.is(Items.WHEAT) || stack.is(Items.BEETROOT)) return 16;
+        if (stack.is(Items.PUMPKIN) || stack.is(Items.WHEAT) || stack.is(Items.BEETROOT)) return 16;
         for (var crop : Garden.CROPS) if (stack.is(crop.produce().get())) return 16;
         if (stack.is(Garden.ROASTED.get())) return 8;
         if (stack.is(Garden.SALAD.get())) return 2;

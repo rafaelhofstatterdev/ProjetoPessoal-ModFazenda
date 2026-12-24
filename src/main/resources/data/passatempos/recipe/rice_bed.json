@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PWP",
+    "DDD"
+  ],
+  "key": {
+    "D": "minecraft:dirt",
+    "W": "minecraft:water_bucket",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "passatempos:rice_bed",
+    "count": 3
+  }
+}

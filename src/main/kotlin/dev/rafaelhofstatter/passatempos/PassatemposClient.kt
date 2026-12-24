@@ -111,6 +111,15 @@ class PassatemposClient(bus: IEventBus) {
             return
         }
         if (event.itemStack.item !in Passatempos.seeds) return
+        val hint = when (event.itemStack.item) {
+            net.minecraft.world.item.Items.PUMPKIN_SEEDS -> "pumpkin"
+            else -> when (val plant = (event.itemStack.item as? net.minecraft.world.item.BlockItem)?.block) {
+                is RiceCrop -> "rice"
+                is CornBlock -> if (plant.species == "corn") null else "trellis"
+                else -> null
+            }
+        }
+        if (hint != null) event.toolTip.add(Component.translatable("passatempos.plant.$hint").withColor(0x95ddae))
         val quality = event.itemStack.quality()
         event.toolTip.add(Component.translatable("passatempos.quality.${quality.serializedName}").withColor(quality.color))
     }

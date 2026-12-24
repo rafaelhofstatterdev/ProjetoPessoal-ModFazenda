@@ -6,7 +6,15 @@
     "passatempos:wild_tomato",
     "passatempos:wild_onion",
     "passatempos:wild_lettuce",
-    "passatempos:wild_bell_pepper"
+    "passatempos:wild_bell_pepper",
+    "passatempos:wild_rice",
+    "passatempos:wild_soybean",
+    "passatempos:wild_bean",
+    "passatempos:wild_cucumber",
+    "passatempos:wild_strawberry",
+    "passatempos:wild_eggplant",
+    "passatempos:wild_cabbage",
+    "passatempos:wild_pumpkin"
   ],
   "step": "vegetal_decoration"
 }

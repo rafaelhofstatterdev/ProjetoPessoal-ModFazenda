@@ -9,6 +9,8 @@ import snownee.jade.api.config.IPluginConfig
 class PassatemposJade : IWailaPlugin {
     override fun registerClient(registration: IWailaClientRegistration) {
         registration.registerBlockComponent(CropProvider, CropBlock::class.java)
+        registration.registerBlockComponent(CropProvider, PumpkinVine.Fruit::class.java)
+        registration.registerBlockComponent(CropProvider, RiceCrop.Bed::class.java)
         registration.registerBlockComponent(CropProvider, net.minecraft.world.level.block.FarmlandBlock::class.java)
     }
 

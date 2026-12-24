@@ -16,6 +16,16 @@ item_ids:
   - passatempos:onion_seeds
   - passatempos:lettuce_seeds
   - passatempos:bell_pepper_seeds
+  - passatempos:rice_seeds
+  - passatempos:soybean_seeds
+  - passatempos:bean_seeds
+  - passatempos:cucumber_seeds
+  - passatempos:strawberry_seeds
+  - passatempos:eggplant_seeds
+  - passatempos:cabbage_seeds
+  - minecraft:pumpkin_seeds
+  - passatempos:trellis
+  - passatempos:rice_bed
   - passatempos:roasted_corn
   - passatempos:vegetable_salad
 ---
@@ -39,6 +49,16 @@ In Creative mode, search for seeds. Place the three variants side by side on you
 Look for wild corn, tomatoes, onions, lettuce and bell peppers on grass blocks in newly generated areas of the Overworld. Break a wild plant for a gray seed or buy one at the stall for one emerald.
 
 Plant on farmland and leave two blocks of space for corn. Once ripe, break either half to harvest. Replant all five crops after each harvest.
+
+## Rice, climbing plants and repeat harvests
+
+The second stall page sells rice, soybean, bean, cucumber, strawberry, eggplant, cabbage and pumpkin seeds. Look for wild plants in new chunks. The seed bag accepts all 17 crops and preserves seed quality.
+
+- Place a water bucket between two planks above three dirt blocks to make three flooded rice beds. Rice requires this bed, which retains water and accepts fertilizer.
+- Surround string with eight sticks for four trellises. Place a trellis beside the bean or cucumber plant at its level. Leave one block clear above the plant.
+- Plant Minecraft pumpkin seeds on farmland with space beside the vine over solid ground or farmland. Harvest the fruit or vine to end the cycle and collect regular pumpkins.
+- In survival, right-click or break mature strawberries, cucumbers and eggplants. They return to flowering with the original quality if the soil and supports remain available. Fertilizer lasts one harvest. Break an immature plant to remove it.
+- Replant rice, soybeans, beans, cabbage and pumpkins. Each seed evolves independently. All eight crops can be sold or composted.
 
 ## In the kitchen
 
@@ -112,7 +132,7 @@ Leftovers stay in the box. At 64 emeralds, collect some to resume sales. Feed pr
 
 ## Farm Composter and fertilizers
 
-Place a regular composter in the center of the crafting grid with planks down both sides and across the bottom. Add four scraps from the nine crops, gray seeds, poisonous potatoes, roasted corn or vegetable salad. The bars show progress. Finish with one ingredient for four doses.
+Place a regular composter in the center of the crafting grid with planks down both sides and across the bottom. Add four scraps from the 17 crops, gray seeds, poisonous potatoes, roasted corn or vegetable salad. The bars show progress. Finish with one ingredient for four doses.
 
 - Bone meal makes Growth Fertilizer. It increases natural growth attempts and bone meal advancement by 50%.
 - Sugar makes Yield Fertilizer. It increases food output by 50% without multiplying seeds.
@@ -144,6 +164,6 @@ Hold the blueprint to preview the greenhouse. Green means the site is clear. Red
 
 In survival, confirmation consumes the blueprint and reserves all parts at once. The controller appears first and the greenhouse builds from base to roof in 15 seconds. Keep the site loaded. If blocked, click the controller to locate the obstruction and remove it to resume. Breaking the controller cancels construction and returns unused parts.
 
-Approach from either side to open the door. A green light adds 25% more natural growth attempts to all nine crops at floor level. Purple crops with Growth Fertilizer average 9.375× normal attempts. The greenhouse still requires light and does not increase bone meal effects.
+Approach from either side to open the door. A green light adds 25% more natural growth attempts to all 17 crops at floor level. Purple crops with Growth Fertilizer average 9.375× normal attempts. The greenhouse still requires light and does not increase bone meal effects.
 
 If the light turns red, click the controller to the left of the entrance to locate the first missing piece. It checks once per second. Replace a missing controller first, facing inward. Lattice glass automatically adjusts to walls and roof slopes. Each sliding leaf takes two door panels stacked vertically.

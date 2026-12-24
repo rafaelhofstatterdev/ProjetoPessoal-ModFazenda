@@ -74,7 +74,7 @@ public final class SeedBag extends Item {
         var bag = ctx.getItemInHand();
         int index = selected(bag);
         if (ctx.isSecondaryUseActive() || index < 0 || index >= SIZE || ctx.getClickedFace() != Direction.UP
-                || level.getBlockState(pos).getBlock() != Blocks.FARMLAND) {
+                || (!level.getBlockState(pos).is(Blocks.FARMLAND) && !level.getBlockState(pos).is(Garden.PADDY.get()))) {
             return use(level, player, ctx.getHand());
         }
         var contents = read(bag);
