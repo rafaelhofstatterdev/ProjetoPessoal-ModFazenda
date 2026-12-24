@@ -2,14 +2,13 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "GGG",
-    "GGG",
-    "GGG"
+    "PP",
+    "PP"
   ],
   "key": {
-    "G": "passatempos:glass_bundle"
+    "P": "minecraft:paper"
   },
   "result": {
-    "id": "passatempos:glass_crate"
+    "id": "passatempos:greenhouse_plan"
   }
 }

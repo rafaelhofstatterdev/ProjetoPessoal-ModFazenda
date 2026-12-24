@@ -122,19 +122,23 @@ Clique na terra arada ou na planta com o adubo. O solo aceita um tipo por vez at
 
 ## Estufa agrícola
 
-A nova estufa tem estrutura de carvalho reforçada com cobre, vidro quadriculado e telhado de duas águas. Estufas de teto plano continuam usando as peças e o controlador originais.
+A nova estufa tem estrutura de carvalho reforçada com cobre, vidro quadriculado e telhado de duas águas.
 
 ### Como fabricar
 
-Faça quatro caixas de vidro. Cada caixa usa nove pacotes de nove vidros comuns. Para as vigas, cerque uma barra de cobre com oito tábuas de carvalho. Para o vidro quadriculado, cerque uma tábua de carvalho com oito vidros comuns.
+Coloque quatro papéis em um quadrado de 2×2 para fazer a planta da estufa. Para as vigas, cerque uma barra de cobre com oito tábuas de carvalho. Para o vidro quadriculado, cerque uma tábua de carvalho com oito vidros comuns.
 
 Para os painéis da porta, coloque um vidro quadriculado entre duas vigas e, logo abaixo, uma barra de cobre entre dois vidros quadriculados. Para o controlador de carvalho, coloque uma lâmpada de redstone no centro, redstone dos dois lados, barras de cobre acima e abaixo e vigas nos cantos.
 
-Monte o kit com o controlador de carvalho no centro, quatro caixas de vidro ao redor, duas vigas nos cantos superiores e dois painéis da porta nos cantos inferiores.
+Separe 128 vigas reforçadas, 258 vidros quadriculados, 4 painéis de porta de correr e 1 controlador de estufa de carvalho. Essas quantidades são as peças prontas que ficam na estrutura.
 
-### Montagem e reparo
+### Construção e reparos
 
-De fora, olhe para dentro da horta. Clique no chão no centro da fachada. Esse bloco e o da direita precisam de superfície firme para a porta dupla. Reserve seis blocos de cada lado e doze à frente. O exterior ocupa 13×13 e chega a oito blocos de altura. Deixe livres as paredes e o telhado. Os 11×11 internos têm pelo menos quatro blocos livres e comportam um aspersor central. O kit preserva as plantas e não cria o piso.
+Fique do lado de fora, olhe para dentro da horta e mire no chão no centro da fachada. A porta precisa de apoio firme nesse bloco e no da direita. Reserve seis blocos de cada lado e doze à frente. A estufa mede 13×13 por fora e chega a oito blocos de altura. A área interna de 11×11 comporta um aspersor central. A obra preserva as plantas e não cria o piso.
+
+Com a planta na mão, a projeção verde indica espaço livre. A vermelha destaca os obstáculos. O painel mostra o estoque e a quantidade necessária. Clique com o botão direito para fixar a posição. Afaste-se para conferir a projeção. Agache e clique para desfazer a marcação ou clique novamente sem agachar para construir.
+
+No modo sobrevivência, a confirmação consome a planta e reserva todas as peças de uma vez. O controlador aparece primeiro e a montagem segue da base ao telhado em 15 segundos. Mantenha a área carregada. Se algo bloquear a obra, clique no controlador para localizar o obstáculo. Retire-o para continuar. Quebrar o controlador interrompe a construção e devolve as peças reservadas ainda não instaladas.
 
 A porta abre ao se aproximar por qualquer lado. A luz verde indica 25% a mais de tentativas de crescimento natural nas nove culturas plantadas no piso. Uma planta roxa com adubo de crescimento recebe em média 9,375× as tentativas normais. O bônus não afeta a farinha de osso nem dispensa luz.
 

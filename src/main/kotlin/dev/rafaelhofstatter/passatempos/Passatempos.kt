@@ -62,14 +62,11 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.BOX.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(CompostBin.BIN.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
-            event.accept(Greenhouse.KIT.get())
+            event.accept(Greenhouse.PLAN.get())
             event.accept(Greenhouse.GABLED.get())
             event.accept(Greenhouse.BEAM.get())
             event.accept(Greenhouse.PANEL.get())
             event.accept(Greenhouse.DOOR.get())
-            event.accept(Greenhouse.CONTROLLER.get())
-            event.accept(Greenhouse.BUNDLE.get())
-            event.accept(Greenhouse.CRATE.get())
         }
         if (event.tabKey == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(CompostBin.GROWTH.get())

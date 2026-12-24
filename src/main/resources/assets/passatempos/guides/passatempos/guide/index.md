@@ -122,19 +122,23 @@ Use fertilizer on farmland or the crop. One type lasts until the next mature har
 
 ## Greenhouse
 
-The new greenhouse has copper-braced oak beams, lattice glass and a gable roof. Existing flat-roof greenhouses still use their original components and controller.
+The new greenhouse has copper-braced oak beams, lattice glass and a gable roof.
 
 ### Crafting
 
-Make four glass crates, each using nine bundles of nine plain glass blocks. Surround a copper ingot with eight oak planks for beams. Surround an oak plank with eight glass blocks for lattice glass.
+Arrange four sheets of paper in a 2×2 square to craft a greenhouse blueprint. Surround a copper ingot with eight oak planks for beams. Surround an oak plank with eight glass blocks for lattice glass.
 
 For door panels, place lattice glass between two beams, then a copper ingot between two lattice glass blocks below. For the oak controller, place a redstone lamp in the center, redstone dust on both sides, copper ingots above and below, and beams in the corners.
 
-Craft the kit with the oak controller in the center, four glass crates around it, two beams in the top corners and two sliding door panels in the bottom corners.
+Bring 128 copper-braced oak beams, 258 lattice glass, 4 sliding door panels and 1 oak greenhouse controller. These are the finished parts installed in the structure.
 
-### Installation and repairs
+### Construction and repairs
 
-Stand outside facing the garden and click the ground at the middle of the front wall. The door requires solid footing there and one block to the right. Allow six blocks on each side and twelve ahead. The exterior measures 13×13 and reaches eight blocks high. Leave the walls and roof clear. The 11×11 interior has at least four blocks of headroom and fits a central sprinkler. The kit preserves crops and does not build a floor.
+Stand outside facing the garden. Aim at the top of the ground in the middle of the front wall. The door needs solid support there and one block to the right. Leave six blocks on each side and twelve ahead. The exterior measures 13×13 and reaches eight blocks high. The 11×11 interior fits a central sprinkler. Construction preserves crops and does not create a floor.
+
+Hold the blueprint to preview the greenhouse. Green means the site is clear. Red highlights obstacles. The panel compares your inventory with the required parts. Right-click to pin the preview. Step back to inspect it. Sneak and click to unpin or right-click again without sneaking to build.
+
+In survival, confirmation consumes the blueprint and reserves all parts at once. The controller appears first and the greenhouse builds from base to roof in 15 seconds. Keep the site loaded. If blocked, click the controller to locate the obstruction and remove it to resume. Breaking the controller cancels construction and returns unused parts.
 
 Approach from either side to open the door. A green light adds 25% more natural growth attempts to all nine crops at floor level. Purple crops with Growth Fertilizer average 9.375× normal attempts. The greenhouse still requires light and does not increase bone meal effects.
 

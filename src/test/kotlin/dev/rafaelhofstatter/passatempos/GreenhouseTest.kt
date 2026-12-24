@@ -4,11 +4,34 @@ import net.minecraft.core.BlockPos
 import net.minecraft.core.Direction
 import net.minecraft.util.RandomSource
 import net.minecraft.world.level.block.Blocks
-import net.minecraft.world.level.block.DoorBlock
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 
 class GreenhouseTest {
+    @Test
+    fun billMatchesAll391PositionsIncludingController() {
+        val bill = Blueprint.required()
+        assertEquals(128, bill[Greenhouse.BEAM.get().asItem()])
+        assertEquals(258, bill[Greenhouse.PANEL.get().asItem()])
+        assertEquals(4, bill[Greenhouse.DOOR.get().asItem()])
+        assertEquals(1, bill[Greenhouse.GABLED.get().asItem()])
+        assertEquals(Greenhouse.OAK_SHELL.size, bill.values.sum())
+    }
+
+    @Test
+    fun constructionRunsFor300TicksFromBaseToRidge() {
+        val order = GreenhouseBuild.ORDER
+        assertTrue(order.zipWithNext().all { (a, b) -> a.y() <= b.y() })
+        assertEquals(0, GreenhouseBuild.target(0))
+        assertEquals(300, GreenhouseBuild.DURATION)
+        for (tick in 1..300) {
+            val placed = GreenhouseBuild.target(tick)
+            assertTrue(placed - GreenhouseBuild.target(tick - 1) in 1..2)
+            assertEquals(order.size - placed, GreenhouseBuild.materials(placed).values.sum())
+            assertEquals(tick == 300, placed == order.size)
+        }
+    }
+
     @Test
     fun oakShellClosesEveryColumnAndKeepsFourClearLayers() {
         for (dir in Direction.Plane.HORIZONTAL) {
@@ -34,34 +57,6 @@ class GreenhouseTest {
                 }
             }
         }
-    }
-
-    @Test
-    fun shellLeavesFourClearLayersInEveryOrientation() {
-        for (dir in Direction.Plane.HORIZONTAL) {
-            val center = BlockPos.ZERO.relative(dir, 6)
-            val plan = Greenhouse.SHELL.associateBy { it.at(BlockPos.ZERO, dir) }
-            assertEquals(361, plan.size)
-            assertEquals(361, Greenhouse.SHELL.size)
-            assertEquals(Greenhouse.Part.CONTROL, plan.getValue(BlockPos.ZERO).part())
-            for (y in 0..4) for (x in -6..6) for (z in -6..6) {
-                val pos = center.offset(x, y, z)
-                val interior = x in -5..5 && z in -5..5
-                assertEquals(!interior || y == 4, pos in plan)
-                assertEquals(interior && y == 0, Greenhouse.inside(center, pos))
-            }
-        }
-    }
-
-    @Test
-    fun openDoorsAreValidButGapsAndWrongHalvesAreNot() {
-        val dir = Direction.WEST
-        val lower = Greenhouse.SHELL.single { it.part() == Greenhouse.Part.LOWER }
-        val upper = Greenhouse.SHELL.single { it.part() == Greenhouse.Part.UPPER }
-        assertTrue(lower.matches(lower.state(dir).setValue(DoorBlock.OPEN, true), dir))
-        assertTrue(upper.matches(upper.state(dir).setValue(DoorBlock.OPEN, true), dir))
-        assertFalse(upper.matches(lower.state(dir), dir))
-        assertFalse(lower.matches(Blocks.AIR.defaultBlockState(), dir))
     }
 
     @Test
