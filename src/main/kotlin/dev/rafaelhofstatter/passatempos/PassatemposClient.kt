@@ -2,7 +2,6 @@ package dev.rafaelhofstatter.passatempos
 
 import net.minecraft.network.chat.Component
 import net.minecraft.world.item.ItemStack
-import net.minecraft.world.item.Items
 import net.neoforged.api.distmarker.Dist
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.common.Mod
@@ -28,14 +27,14 @@ class PassatemposClient(bus: IEventBus) {
         bus.addListener(RegisterItemDecorationsEvent::class.java, ::registerStar)
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent::class.java, ::showQuality)
         if (!ModList.get().isLoaded("jade")) {
-            NeoForge.EVENT_BUS.addListener(RenderGuiEvent.Post::class.java, WheatOverlay::render)
+            NeoForge.EVENT_BUS.addListener(RenderGuiEvent.Post::class.java, CropOverlay::render)
         }
     }
 
     private fun ItemStack.quality() = get(Passatempos.seedQuality.get()) ?: SeedQuality.GRAY
 
     private fun registerStar(event: RegisterItemDecorationsEvent) {
-        event.register(Items.WHEAT_SEEDS) { graphics, _, stack, x, y ->
+        for (item in Passatempos.seeds) event.register(item) { graphics, _, stack, x, y ->
             val color = stack.quality().color or 0xFF000000.toInt()
             star.forEachIndexed { row, line ->
                 line.forEachIndexed { column, pixel ->
@@ -50,7 +49,7 @@ class PassatemposClient(bus: IEventBus) {
     }
 
     private fun showQuality(event: ItemTooltipEvent) {
-        if (event.itemStack.item != Items.WHEAT_SEEDS) return
+        if (event.itemStack.item !in Passatempos.seeds) return
         val quality = event.itemStack.quality()
         event.toolTip.add(Component.translatable("passatempos.quality.${quality.serializedName}").withColor(quality.color))
     }

@@ -5,6 +5,10 @@ import net.minecraft.util.StringRepresentable
 import net.minecraft.world.item.CreativeModeTabs
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
+import net.minecraft.world.item.BlockItem
+import net.minecraft.world.item.Item
+import net.minecraft.world.level.block.Block
+import net.minecraft.world.level.block.Blocks
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.common.Mod
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent
@@ -23,6 +27,17 @@ enum class SeedQuality(private val id: String, val color: Int, val multiplier: I
 @Mod(MOD_ID)
 class Passatempos(bus: IEventBus) {
     companion object {
+        private val items = DeferredRegister.createItems(MOD_ID)
+        private fun seed(name: String, crop: Block) = items.registerItem(name) { properties ->
+            object : BlockItem(crop, properties.useItemDescriptionPrefix()) {
+                // Keep the original block-item mapping for other mods.
+                override fun registerBlocks(map: MutableMap<Block, Item>, item: Item) = Unit
+            }
+        }
+        val carrotSeeds = seed("carrot_seeds", Blocks.CARROTS)
+        val potatoSeeds = seed("potato_seeds", Blocks.POTATOES)
+        val seeds by lazy { listOf(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, carrotSeeds.get(), potatoSeeds.get()) }
+
         private val components = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MOD_ID)
         val seedQuality = components.registerComponentType<SeedQuality>("seed_quality") {
             it.persistent(StringRepresentable.fromEnum(SeedQuality::values))
@@ -30,19 +45,20 @@ class Passatempos(bus: IEventBus) {
     }
 
     init {
+        items.register(bus)
         components.register(bus)
-        WheatLootModifier.register(bus)
+        CropLootModifier.register(bus)
         bus.addListener(BuildCreativeModeTabContentsEvent::class.java, ::addSeeds)
     }
 
     private fun addSeeds(event: BuildCreativeModeTabContentsEvent) {
         if (event.tabKey != CreativeModeTabs.NATURAL_BLOCKS) return
 
-        // Ordinary wheat seeds already represent gray quality, including in existing worlds.
-        for (quality in listOf(SeedQuality.YELLOW, SeedQuality.PURPLE)) {
-            val seeds = ItemStack(Items.WHEAT_SEEDS)
-            seeds.set(seedQuality.get(), quality)
-            event.accept(seeds)
+        for (item in seeds) {
+            if (item == carrotSeeds.get() || item == potatoSeeds.get()) event.accept(item)
+            for (quality in listOf(SeedQuality.YELLOW, SeedQuality.PURPLE)) {
+                event.accept(ItemStack(item).apply { set(seedQuality.get(), quality) })
+            }
         }
     }
 }

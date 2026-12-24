@@ -3,5 +3,7 @@
   "passatempos.quality.yellow": "★ Qualidade amarela",
   "passatempos.quality.purple": "★ Qualidade roxa",
   "passatempos.growth": "Crescimento: %s%%",
-  "config.jade.plugin_passatempos.wheat": "Qualidade do trigo"
+  "config.jade.plugin_passatempos.wheat": "Qualidade das plantações",
+  "item.passatempos.carrot_seeds": "Sementes de cenoura",
+  "item.passatempos.potato_seeds": "Sementes de batata"
 }
