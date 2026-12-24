@@ -1,4 +1,10 @@
 {
+  "sales.passatempos.rate": "Cada lote vale 1 esmeralda",
+  "block.passatempos.sales_box": "Caixa de vendas",
+  "sales.passatempos.payment": "Pagamento",
+  "sales.passatempos.raw": "16 crus • Cenoura e batata exigem 32",
+  "sales.passatempos.food": "8 milhos assados ou 2 saladas",
+  "sales.passatempos.seeds": "Sementes • 32 cinzas, 8 amarelas ou 2 roxas",
   "passatempos.quality.gray": "★ Qualidade cinza",
   "passatempos.quality.yellow": "★ Qualidade amarela",
   "passatempos.quality.purple": "★ Qualidade roxa",
