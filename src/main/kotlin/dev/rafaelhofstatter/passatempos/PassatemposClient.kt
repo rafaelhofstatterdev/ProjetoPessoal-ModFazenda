@@ -6,6 +6,8 @@ import net.minecraft.world.item.Items
 import net.neoforged.api.distmarker.Dist
 import net.neoforged.bus.api.IEventBus
 import net.neoforged.fml.common.Mod
+import net.neoforged.fml.ModList
+import net.neoforged.neoforge.client.event.RenderGuiEvent
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent
 import net.neoforged.neoforge.common.NeoForge
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent
@@ -25,6 +27,9 @@ class PassatemposClient(bus: IEventBus) {
     init {
         bus.addListener(RegisterItemDecorationsEvent::class.java, ::registerStar)
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent::class.java, ::showQuality)
+        if (!ModList.get().isLoaded("jade")) {
+            NeoForge.EVENT_BUS.addListener(RenderGuiEvent.Post::class.java, WheatOverlay::render)
+        }
     }
 
     private fun ItemStack.quality() = get(Passatempos.seedQuality.get()) ?: SeedQuality.GRAY
