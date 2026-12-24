@@ -11,7 +11,7 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public final class SalesBox extends Block implements net.minecraft.world.level.block.EntityBlock {
     SalesBox(Properties properties) {
-        super(properties.strength(2.0F).sound(SoundType.WOOD));
+        super(properties.strength(2.0F).sound(SoundType.WOOD).noOcclusion());
     }
 
     @Override

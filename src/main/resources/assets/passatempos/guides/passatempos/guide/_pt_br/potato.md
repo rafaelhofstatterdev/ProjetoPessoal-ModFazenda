@@ -10,6 +10,10 @@ item_ids:
 
 # Batata
 
+**Primavera / Inverno** · [Calendário agrícola](wall_calendar.md)
+
+Fora dessas épocas, o crescimento pausa ao ar livre. Uma estufa completa permite cultivar o ano inteiro.
+
 Compre uma semente cinza por uma esmeralda na banca. Quebre grama baixa ou alta sem tesoura. Cada vez, há 6,25% de chance de encontrar sementes de cenoura e 6,25% de encontrar sementes de batata. Você também pode colher plantações existentes. Não há receita para transformar alimentos em sementes.
 
 Use a semente na terra arada.

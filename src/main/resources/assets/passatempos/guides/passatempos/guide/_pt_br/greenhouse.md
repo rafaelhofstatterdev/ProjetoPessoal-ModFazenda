@@ -7,6 +7,8 @@ navigation:
 
 # Estufa
 
+Com a luz verde, as 17 culturas crescem o ano inteiro e recebem 25% a mais de tentativas naturais. Se a estrutura estiver incompleta, consulte o [Calendário agrícola](wall_calendar.md).
+
 A nova estufa tem estrutura de carvalho reforçada com cobre, vidro quadriculado e telhado de duas águas.
 
 - [Bancada de arquitetura](drawing_desk.md)

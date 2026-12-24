@@ -1,0 +1,39 @@
+---
+navigation:
+  title: Calendário agrícola
+  icon: passatempos:wall_calendar
+  parent: passatempos:tools.md
+item_ids:
+  - passatempos:wall_calendar
+---
+
+# Calendário agrícola
+
+O ano começa na primavera e dura 56 dias. Cada estação dura 14 dias. O indicador no alto à esquerda acompanha o relógio do mundo. Dormir até a manhã seguinte avança o dia. Em mundos existentes, a data segue os dias já transcorridos.
+
+Na bancada, coloque uma barra de cobre entre duas tábuas de carvalho no alto, três papéis no meio e uma tábua de carvalho em cada canto de baixo. Fixe o calendário na lateral de um bloco sólido. Clique com o botão direito para consultar as quatro colunas e o dia destacado.
+
+<Recipe id="passatempos:wall_calendar" />
+
+<GameScene zoom="3">
+  <Block id="minecraft:oak_planks" x="0" y="0" z="1" />
+  <Block id="passatempos:wall_calendar" p:facing="north" x="0" y="0" z="0" />
+</GameScene>
+
+Você pode plantar e colher em qualquer época. Fora da estação, a planta conserva o estágio e a estrela, mas não cresce, mesmo com farinha de osso. Confira a época na dica da semente ou procure os cartões verdes na [banca](seed_stall.md). Uma [estufa](greenhouse.md) completa libera o crescimento o ano inteiro e mantém o bônus natural de 25%.
+
+## Primavera
+
+[Trigo](wheat.md), [Cenoura](carrot.md), [Batata](potato.md), [Cebola](onion.md), [Alface](lettuce.md), [Feijão](bean.md), [Morango](strawberry.md).
+
+## Verão
+
+[Milho](corn.md), [Tomate](tomato.md), [Pimentão](bell_pepper.md), [Arroz](rice.md), [Soja](soybean.md), [Feijão](bean.md), [Pepino](cucumber.md), [Berinjela](eggplant.md).
+
+## Outono
+
+[Trigo](wheat.md), [Beterraba](beetroot.md), [Cenoura](carrot.md), [Milho](corn.md), [Cebola](onion.md), [Alface](lettuce.md), [Soja](soybean.md), [Berinjela](eggplant.md), [Repolho](cabbage.md), [Abóbora](pumpkin.md).
+
+## Inverno
+
+[Beterraba](beetroot.md), [Batata](potato.md), [Alface](lettuce.md), [Repolho](cabbage.md).

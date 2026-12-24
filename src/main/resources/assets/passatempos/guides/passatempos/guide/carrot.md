@@ -10,6 +10,10 @@ item_ids:
 
 # Carrot
 
+**Spring / Autumn** · [Farm Calendar](wall_calendar.md)
+
+Outdoor growth pauses outside this window. A complete greenhouse allows year-round growth.
+
 Buy a gray seed for one emerald at the stall. Break short or tall grass without shears. Each break has a 6.25% chance to drop carrot seeds and a 6.25% chance to drop potato seeds. You can also harvest existing crops. There is no recipe for turning food into seeds.
 
 Use seeds on farmland.

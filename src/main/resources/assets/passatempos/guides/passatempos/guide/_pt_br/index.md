@@ -6,7 +6,7 @@ navigation:
 
 # Primeiros passos
 
-1. Quebre grama para conseguir sementes de trigo. Use uma enxada na terra perto da água.
+1. Na primavera ou no outono, quebre grama para conseguir sementes de trigo. Use uma enxada na terra perto da água.
 2. Plante com o botão direito. Garanta luz e mire na muda até ver 100%.
 3. Quebre o trigo maduro. Guarde as melhores sementes para replantar e venda 16 trigos por uma esmeralda.
 
@@ -19,6 +19,7 @@ navigation:
   <Block id="minecraft:wheat" p:age="7" x="2" y="1" z="0" />
 </GameScene>
 
+- [Calendário agrícola](wall_calendar.md)
 - [Cultivos](crops.md)
 - [Estrelas e evolução](quality.md)
 - [Equipamentos e comércio](tools.md)

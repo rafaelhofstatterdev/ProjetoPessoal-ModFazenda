@@ -7,6 +7,7 @@ navigation:
 
 # Equipamentos e comércio
 
+- [Calendário agrícola](wall_calendar.md)
 - [Banca de sementes](seed_stall.md)
 - [Bolsa de sementes](seed_bag.md)
 - [Regador de cobre](watering_can.md)

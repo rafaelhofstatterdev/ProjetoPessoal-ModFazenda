@@ -38,6 +38,7 @@ class PassatemposClient(bus: IEventBus) {
         NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.InputEvent.InteractionKeyMappingTriggered::class.java, BlueprintPreview::input)
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post::class.java, BlueprintPreview::tick)
         NeoForge.EVENT_BUS.addListener(RenderGuiEvent.Post::class.java, BlueprintPreview::hud)
+        NeoForge.EVENT_BUS.addListener(RenderGuiEvent.Post::class.java, CalendarScreen::hud)
         if (!ModList.get().isLoaded("jade")) {
             NeoForge.EVENT_BUS.addListener(RenderGuiEvent.Post::class.java, CropOverlay::render)
         }
@@ -111,6 +112,7 @@ class PassatemposClient(bus: IEventBus) {
             return
         }
         if (event.itemStack.item !in Passatempos.seeds) return
+        event.toolTip.add(Seasons.schedule(Passatempos.seeds.indexOf(event.itemStack.item)).copy().withColor(0xe8be86))
         val hint = when (event.itemStack.item) {
             net.minecraft.world.item.Items.PUMPKIN_SEEDS -> "pumpkin"
             else -> when (val plant = (event.itemStack.item as? net.minecraft.world.item.BlockItem)?.block) {

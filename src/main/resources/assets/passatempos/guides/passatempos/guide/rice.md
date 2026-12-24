@@ -10,6 +10,10 @@ item_ids:
 
 # Rice
 
+**Summer** · [Farm Calendar](wall_calendar.md)
+
+Outdoor growth pauses outside this window. A complete greenhouse allows year-round growth.
+
 Buy a gray seed for one emerald at the stall. Alternatively, break the wild plant on grass in newly generated areas.
 
 Place a water bucket between two planks above three dirt blocks to make three flooded rice beds. Rice requires this bed, which retains water and accepts fertilizer.

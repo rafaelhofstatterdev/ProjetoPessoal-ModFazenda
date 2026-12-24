@@ -201,15 +201,19 @@ public final class Greenhouse extends Block implements EntityBlock {
     }
 
     public static int growth(ServerLevel level, BlockPos crop, int attempts, RandomSource random) {
+        return sheltered(level, crop) ? boosted(attempts, random) : attempts;
+    }
+
+    static boolean sheltered(ServerLevel level, BlockPos crop) {
         var active = ACTIVE.get(level);
-        if (active == null || active.isEmpty()) return attempts;
+        if (active == null || active.isEmpty()) return false;
         var it = active.entrySet().iterator();
         while (it.hasNext()) {
             var entry = it.next();
             if (entry.getValue() < level.getGameTime()) it.remove();
-            else if (inside(entry.getKey(), crop)) return boosted(attempts, random);
+            else if (inside(entry.getKey(), crop)) return true;
         }
-        return attempts;
+        return false;
     }
 
     static int boosted(int attempts, RandomSource random) {

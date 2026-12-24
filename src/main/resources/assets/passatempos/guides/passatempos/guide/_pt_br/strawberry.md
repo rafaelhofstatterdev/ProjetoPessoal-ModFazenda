@@ -10,6 +10,10 @@ item_ids:
 
 # Morango
 
+**Primavera** · [Calendário agrícola](wall_calendar.md)
+
+Fora dessas épocas, o crescimento pausa ao ar livre. Uma estufa completa permite cultivar o ano inteiro.
+
 Compre uma semente cinza por uma esmeralda na banca. Outra opção é quebrar a versão silvestre sobre a grama em regiões novas.
 
 Use a semente na terra arada.

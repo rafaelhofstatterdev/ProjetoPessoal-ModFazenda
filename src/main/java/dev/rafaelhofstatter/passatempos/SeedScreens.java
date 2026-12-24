@@ -12,6 +12,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 public final class SeedScreens {
     public static void register(RegisterMenuScreensEvent event) {
+        event.register(SeedShop.CALENDAR_MENU.get(), CalendarScreen::new);
         event.register(SeedShop.DESK_MENU.get(), DeskScreen::new);
         event.register(SeedShop.SALES_MENU.get(), Sales::new);
         event.register(SeedShop.BAG_MENU.get(), Bag::new);
@@ -38,7 +39,25 @@ public final class SeedScreens {
             g.fill(x+4, y+4, x+w-4, y+h-5, 0xffecd3a2);
             g.fill(x+4, y+4, x+w-4, y+22, LEAF);
             g.fill(x+4, y+22, x+w-4, y+23, 0xffb3864e);
-            for (int i : new int[]{x+8, x+w-11}) g.fill(i, y+11, i+3, y+14, 0xffffca68);
+            // Oak rails, gingham bindings and hammered copper pins.
+            for (int row = 0; row < 4; row++) {
+                for (int col = 0; col < 4; col++) {
+                    int tint = (row + col) % 2 == 1 ? 0xffcf8061 : row % 2 == 0 ? 0xff993f32 : CREAM;
+                    for (int edge : new int[]{x+5, x+w-21}) {
+                        int u = edge + col*4, v = y+5 + row*4;
+                        g.fill(u, v, u+4, v+4, tint);
+                    }
+                }
+            }
+            for (int edge : new int[]{x+1, x+w-4}) {
+                g.fill(edge, y+3, edge+1, y+h-3, 0xffdc9b56);
+                for (int v : new int[]{y+6, y+h-12}) {
+                    g.fill(edge, v, edge+3, v+6, 0xffbc603c);
+                    g.fill(edge, v, edge+3, v+1, 0xffffca86);
+                    g.fill(edge+1, v+3, edge+2, v+4, INK);
+                }
+            }
+            g.fill(x+6, y+h-5, x+w-6, y+h-4, 0xff83482c);
             for (var slot : menu.slots) {
                 int sx = x + slot.x, sy = y + slot.y;
                 g.fill(sx-1, sy-1, sx+17, sy+17, 0xff946d48);
@@ -122,8 +141,9 @@ public final class SeedScreens {
                     protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float delta) {
                         int bx = getX(), by = getY();
                         boolean hover = isHoveredOrFocused();
-                        g.fill(bx, by, bx+90, by+23, hover ? LEAF : 0xff98673c);
-                        g.fill(bx+1, by+1, bx+89, by+21, hover ? 0xffdce9ac : CREAM);
+                        boolean inSeason = Seasons.favorable(offer, Seasons.day(minecraft.level.getOverworldClockTime()) / Seasons.DAYS);
+                        g.fill(bx, by, bx+90, by+23, hover || inSeason ? LEAF : 0xff98673c);
+                        g.fill(bx+1, by+1, bx+89, by+21, hover ? 0xffdce9ac : inSeason ? 0xffe6ebc0 : CREAM);
                         g.item(seed, bx+3, by+3);
                         g.itemDecorations(font, seed, bx+3, by+3);
                         g.text(font, name, bx+21, by+7, INK, false);

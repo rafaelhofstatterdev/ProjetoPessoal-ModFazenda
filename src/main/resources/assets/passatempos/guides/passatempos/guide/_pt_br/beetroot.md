@@ -10,6 +10,10 @@ item_ids:
 
 # Beterraba
 
+**Outono / Inverno** · [Calendário agrícola](wall_calendar.md)
+
+Fora dessas épocas, o crescimento pausa ao ar livre. Uma estufa completa permite cultivar o ano inteiro.
+
 Compre uma semente cinza por uma esmeralda na banca. Você também pode colher plantações de aldeias.
 
 Use a semente na terra arada.
