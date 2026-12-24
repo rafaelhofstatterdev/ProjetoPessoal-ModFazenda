@@ -1,0 +1,18 @@
+---
+navigation:
+  title: Equipamentos e comércio
+  icon: passatempos:seed_bag
+  parent: passatempos:index.md
+---
+
+# Equipamentos e comércio
+
+- [Banca de sementes](seed_stall.md)
+- [Bolsa de sementes](seed_bag.md)
+- [Regador de cobre](watering_can.md)
+- [Aspersor de cobre](sprinkler.md)
+- [Caixa de vendas](sales_box.md)
+
+## Veja também
+
+- [Primeiros passos](index.md)

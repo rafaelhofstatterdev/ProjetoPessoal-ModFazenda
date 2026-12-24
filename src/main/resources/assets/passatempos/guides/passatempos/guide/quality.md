@@ -1,0 +1,54 @@
+---
+navigation:
+  title: Stars and evolution
+  icon: minecraft:wheat_seeds
+  parent: passatempos:index.md
+---
+
+# Stars and evolution
+
+## Inspecting crops
+
+Look at a crop to see its name, quality star and growth percentage. Jade shows these details in its tooltip. Without Jade, they appear just below the crosshair. Wait for 100% growth for a chance to improve your seeds.
+
+## Improving seeds
+
+Plant ordinary seeds and wait for the crop to mature. You can also use bone meal. The crop remembers its quality even after you save and reopen the world.
+
+Each seed harvested from a mature crop has its own chance to improve.
+
+- Gray → yellow — 5% per seed.
+- Yellow → purple — 0.5% per seed.
+- Purple is the highest quality.
+
+One harvest can yield seeds of two colors. Replant yellow seeds to obtain purple ones. Quality does not change the number of seeds.
+
+## Quality benefits
+
+- Gray — normal growth and yield.
+- Yellow — 2× growth and food yield.
+- Purple — 5× growth and food yield.
+
+Plants get more natural growth attempts. Time to maturity depends on light, soil and luck. Bone meal also advances 2× or 5× as many stages, up to 100%. Only seeds have stars. Food stays ordinary and poisonous potatoes get no bonus. Harvesting early returns one seed of the same quality.
+
+Water and machines that use the crop loot table also work. Harvesting early or breaking crops in Creative mode cannot improve seeds.
+
+## Finding seeds
+
+Break short or tall grass without shears. Each break has a 6.25% chance to drop carrot seeds and a 6.25% chance to drop potato seeds. You can also harvest existing crops. There is no recipe for turning food into seeds.
+
+In Creative mode, search for seeds. Place the three variants side by side on your hotbar. The star in the top left shows the seed quality. Hover over each stack to read its color.
+
+- Gray marks ordinary seeds, including seeds from existing worlds.
+- Yellow marks improved seeds.
+- Purple marks exceptional seeds.
+
+## Try it
+
+Split a stack of yellow seeds. The two halves can merge again. Try combining yellow and purple seeds and they will stay in separate stacks. Store them in a chest and reopen the world to check their stars.
+
+## See also
+
+- [Evolution Fertilizer](evolution_fertilizer.md)
+- [Seed Bag](seed_bag.md)
+- [Getting started](index.md)

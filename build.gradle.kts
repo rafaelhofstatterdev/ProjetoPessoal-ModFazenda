@@ -46,6 +46,10 @@ neoForge {
 }
 
 tasks.test {
+    systemProperty("passatempos.resources", file("src/main/resources").absolutePath)
+    inputs.dir("src/main/resources/assets/passatempos/items")
+    inputs.dir("src/main/resources/assets/passatempos/guides")
+    inputs.dir("src/main/resources/data/passatempos/recipe")
     useJUnitPlatform()
 }
 

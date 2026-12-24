@@ -1,0 +1,25 @@
+---
+navigation:
+  title: Strawberry
+  icon: passatempos:strawberry_seeds
+  parent: passatempos:crops.md
+item_ids:
+  - passatempos:strawberry_seeds
+  - passatempos:strawberry
+---
+
+# Strawberry
+
+Buy a gray seed for one emerald at the stall. Alternatively, break the wild plant on grass in newly generated areas.
+
+Use seeds on farmland.
+
+In survival, right-click or break mature strawberries, cucumbers and eggplants. They return to flowering with the original quality if the soil and supports remain available. Fertilizer lasts one harvest. Break an immature plant to remove it. Each raw item restores one hunger icon. Sell 16 units for one emerald or compost the leftovers.
+
+## See also
+
+- [Stars and evolution](quality.md)
+- [Seed Stall](seed_stall.md)
+- [Sales Box](sales_box.md)
+- [Farm Composter](compost_bin.md)
+- [Crops](crops.md)

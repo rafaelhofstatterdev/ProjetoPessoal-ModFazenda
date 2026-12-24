@@ -69,6 +69,9 @@ abstract class CropBlockMixin {
     @ModifyExpressionValue(method = {"randomTick", "growCrops"}, require = 2,
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/CropBlock;getStateForAge(I)Lnet/minecraft/world/level/block/state/BlockState;"))
     private BlockState passatempos$grow(BlockState next, @Local(argsOnly = true) BlockState previous) {
+        var facing = net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
+        if (previous.hasProperty(facing) && next.hasProperty(facing))
+            next = next.setValue(facing, previous.getValue(facing));
         return previous.hasProperty(CropQuality.PROPERTY)
             ? next.setValue(CropQuality.PROPERTY, previous.getValue(CropQuality.PROPERTY)) : next;
     }

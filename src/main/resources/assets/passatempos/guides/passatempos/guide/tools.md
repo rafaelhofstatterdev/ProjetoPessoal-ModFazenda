@@ -1,0 +1,18 @@
+---
+navigation:
+  title: Equipment and trade
+  icon: passatempos:seed_bag
+  parent: passatempos:index.md
+---
+
+# Equipment and trade
+
+- [Seed Stall](seed_stall.md)
+- [Seed Bag](seed_bag.md)
+- [Copper Watering Can](watering_can.md)
+- [Copper Sprinkler](sprinkler.md)
+- [Sales Box](sales_box.md)
+
+## See also
+
+- [Getting started](index.md)
