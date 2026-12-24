@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "food",
+  "ingredients": [
+    "minecraft:bowl",
+    "passatempos:tomato",
+    "passatempos:onion",
+    "passatempos:lettuce",
+    "passatempos:bell_pepper"
+  ],
+  "result": {
+    "id": "passatempos:vegetable_salad"
+  }
+}

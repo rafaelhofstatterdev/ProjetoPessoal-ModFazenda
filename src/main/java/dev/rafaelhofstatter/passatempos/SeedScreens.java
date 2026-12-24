@@ -83,7 +83,7 @@ public final class SeedScreens {
     }
 
     private static final class Stall extends Panel<StallMenu> {
-        Stall(StallMenu menu, Inventory inv, Component title) { super(menu, inv, title, 224, 208); }
+        Stall(StallMenu menu, Inventory inv, Component title) { super(menu, inv, title, 292, 221); }
 
         @Override
         protected void init() {
@@ -92,20 +92,20 @@ public final class SeedScreens {
                 int offer = i;
                 var seed = new ItemStack(SeedShop.seeds().get(i));
                 var name = Component.translatable("passatempos.stall." + i);
-                int x = leftPos + 10 + (i % 2) * 104;
-                int y = topPos + 39 + (i / 2) * 31;
+                int x = leftPos + 9 + (i % 3) * 92;
+                int y = topPos + 39 + (i / 3) * 25;
                 addRenderableWidget(new Button(Button.builder(seed.getHoverName(), b ->
-                    minecraft.gameMode.handleInventoryButtonClick(menu.containerId, offer)).bounds(x, y, 100, 28)) {
+                    minecraft.gameMode.handleInventoryButtonClick(menu.containerId, offer)).bounds(x, y, 90, 23)) {
                     @Override
                     protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float delta) {
                         int bx = getX(), by = getY();
                         boolean hover = isHoveredOrFocused();
-                        g.fill(bx, by, bx+100, by+28, hover ? LEAF : 0xff98673c);
-                        g.fill(bx+1, by+1, bx+99, by+26, hover ? 0xffdce9ac : CREAM);
-                        g.item(seed, bx+5, by+5);
-                        g.itemDecorations(font, seed, bx+5, by+5);
-                        g.text(font, name, bx+25, by+9, INK, false);
-                        g.item(new ItemStack(Items.EMERALD), bx+81, by+5);
+                        g.fill(bx, by, bx+90, by+23, hover ? LEAF : 0xff98673c);
+                        g.fill(bx+1, by+1, bx+89, by+21, hover ? 0xffdce9ac : CREAM);
+                        g.item(seed, bx+3, by+3);
+                        g.itemDecorations(font, seed, bx+3, by+3);
+                        g.text(font, name, bx+21, by+7, INK, false);
+                        g.item(new ItemStack(Items.EMERALD), bx+72, by+3);
                     }
                 });
             }
@@ -119,7 +119,7 @@ public final class SeedScreens {
                 .mapToInt(ItemStack::getCount).sum();
             var status = balance == 0 ? Component.translatable("passatempos.stall.no_emerald")
                 : Component.translatable("passatempos.stall.balance", balance);
-            centered(g, status, 101, balance == 0 ? 0xff933f2b : LEAF);
+            centered(g, status, 115, balance == 0 ? 0xff933f2b : LEAF);
         }
     }
 }

@@ -14,7 +14,7 @@ public final class StallMenu extends AbstractContainerMenu {
     StallMenu(int id, Inventory inventory, ContainerLevelAccess access) {
         super(SeedShop.STALL_MENU.get(), id);
         this.access = access;
-        addStandardInventorySlots(inventory, 32, 123);
+        addStandardInventorySlots(inventory, 66, 136);
     }
 
     @Override public boolean stillValid(Player player) {

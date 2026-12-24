@@ -1,0 +1,12 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "passatempos:wild_corn",
+    "passatempos:wild_tomato",
+    "passatempos:wild_onion",
+    "passatempos:wild_lettuce",
+    "passatempos:wild_bell_pepper"
+  ],
+  "step": "vegetal_decoration"
+}

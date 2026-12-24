@@ -18,7 +18,7 @@ class SeedQualityTest {
     @org.junit.jupiter.api.BeforeAll
     fun prepareItems() {
         val items = BuiltInRegistries.ITEM
-        for (item in Passatempos.seeds + listOf(Items.WHEAT, Items.POTATO, Items.CARROT, Items.BEETROOT, Items.POISONOUS_POTATO)) {
+        for (item in Passatempos.seeds + Garden.CROPS.map { it.produce().get() } + listOf(Items.WHEAT, Items.POTATO, Items.CARROT, Items.BEETROOT, Items.POISONOUS_POTATO)) {
             items.getOrThrow(items.getResourceKey(item).orElseThrow()).bindComponents(DataComponents.COMMON_ITEM_COMPONENTS)
         }
     }
@@ -129,10 +129,10 @@ class SeedQualityTest {
         val component = Passatempos.seedQuality.get()
         val ops = JsonOps.INSTANCE
         for ((block, food) in listOf(Blocks.CARROTS to Items.CARROT, Blocks.POTATOES to Items.POTATO,
-            Blocks.BEETROOTS to Items.BEETROOT)) {
+            Blocks.BEETROOTS to Items.BEETROOT) + Garden.CROPS.map { it.crop().get() to it.produce().get() }) {
             val crop = block as CropBlock
             val seed = CropQuality.seedFor(block.defaultBlockState())
-            val root = food != Items.BEETROOT
+            val root = food == Items.CARROT || food == Items.POTATO
             for (quality in SeedQuality.entries) {
                 val stack = ItemStack(seed)
                 if (quality != SeedQuality.GRAY) stack.set(component, quality)

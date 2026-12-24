@@ -11,6 +11,13 @@ item_ids:
   - passatempos:seed_stall
   - passatempos:watering_can
   - passatempos:sprinkler
+  - passatempos:corn_seeds
+  - passatempos:tomato_seeds
+  - passatempos:onion_seeds
+  - passatempos:lettuce_seeds
+  - passatempos:bell_pepper_seeds
+  - passatempos:roasted_corn
+  - passatempos:vegetable_salad
 ---
 
 # Qualidade das sementes
@@ -26,6 +33,16 @@ No Criativo, pesquise por sementes. Coloque as três variedades lado a lado na b
 - Cinza identifica as sementes comuns, inclusive as de mundos antigos.
 - Amarela identifica as sementes melhoradas.
 - Roxa identifica as sementes excepcionais.
+
+## Da natureza para a horta
+
+Procure milho, tomate, cebola, alface e pimentão silvestres sobre blocos de grama em regiões novas da superfície. Quebre a planta para obter uma semente cinza ou compre uma na banca por uma esmeralda.
+
+Plante na terra arada e deixe dois blocos livres para o milho. Quando amadurecer, quebre a parte de cima ou a de baixo para colher. Replante as sementes após cada colheita das cinco espécies.
+
+## Na cozinha
+
+Você pode comer os cinco alimentos crus. Asse uma espiga na fornalha, no defumador ou na fogueira. Para a salada, combine alface, tomate, cebola, pimentão e uma tigela em qualquer ordem na bancada. A tigela volta depois da refeição.
 
 ## Banca de sementes
 

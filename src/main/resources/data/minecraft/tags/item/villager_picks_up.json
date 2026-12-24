@@ -1,1 +1,11 @@
-{"values":["passatempos:carrot_seeds","passatempos:potato_seeds"]}
+{
+  "values": [
+    "passatempos:carrot_seeds",
+    "passatempos:potato_seeds",
+    "passatempos:corn_seeds",
+    "passatempos:tomato_seeds",
+    "passatempos:onion_seeds",
+    "passatempos:lettuce_seeds",
+    "passatempos:bell_pepper_seeds"
+  ]
+}
