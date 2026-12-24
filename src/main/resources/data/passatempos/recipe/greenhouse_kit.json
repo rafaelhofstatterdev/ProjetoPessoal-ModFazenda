@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LGL",
+    "GCG",
+    "LGL"
+  ],
+  "key": {
+    "L": "#minecraft:logs",
+    "G": "passatempos:glass_crate",
+    "C": "passatempos:greenhouse_controller"
+  },
+  "result": {
+    "id": "passatempos:greenhouse_kit"
+  }
+}

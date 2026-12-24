@@ -119,3 +119,13 @@ Place a regular composter in the center of the crafting grid with planks down bo
 - An amethyst shard makes Evolution Fertilizer. Each gray seed has a 10% chance to become yellow and each yellow seed has a 1% chance to become purple. Purple remains the highest quality.
 
 Use fertilizer on farmland or the crop. One type lasts until the next mature harvest. Irrigation preserves it. Aim at the soil or crop to check the active type. Growth or yield averages 1.5×, 3× or 7.5× depending on quality. Half units have a 50% chance to give one extra unit.
+
+## Greenhouse
+
+Make four glass crates. Each takes nine bundles of nine plain glass blocks, for 324 glass in total. Craft the controller with three logs across the top, copper ingots on either side of redstone in the middle, and an oak door between two logs below. Place the controller in the center of the grid, logs in the corners and crates in the remaining slots to craft the kit.
+
+Stand outside, face into the garden and use the kit on the top of the ground at the middle of the front wall. The controller appears above that spot. The door needs solid ground one block to the right. Allow six blocks to either side and twelve ahead. The exterior measures 13×13 and five blocks high. Keep the walls and roof clear. The 11×11 interior has four blocks of headroom and fits one central sprinkler. Existing plants stay in place. The kit does not build a floor.
+
+A green light adds 25% more natural growth attempts to all nine crops at floor level. Purple crops with Growth Fertilizer average 9.375× normal attempts. The greenhouse still requires light and does not increase bone meal effects.
+
+If the light turns red, click the controller to locate the first missing part. Repair with plain or stained glass, planks or a two-block door. Open doors work. The controller checks once per second. Face inward when replacing it.

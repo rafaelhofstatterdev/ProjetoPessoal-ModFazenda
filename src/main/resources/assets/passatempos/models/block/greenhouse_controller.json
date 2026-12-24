@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "passatempos:block/greenhouse_controller",
+    "end": "passatempos:block/greenhouse_cap"
+  }
+}

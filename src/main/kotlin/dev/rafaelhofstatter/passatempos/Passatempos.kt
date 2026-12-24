@@ -48,6 +48,7 @@ class Passatempos(bus: IEventBus) {
         items.register(bus)
         SeedShop.register(bus)
         CompostBin.register(bus)
+        Greenhouse.register(bus)
         Irrigation.register(bus)
         Garden.register(bus)
         components.register(bus)
@@ -60,6 +61,12 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.STALL.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.BOX.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(CompostBin.BIN.get())
+        if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(Greenhouse.KIT.get())
+            event.accept(Greenhouse.CONTROLLER.get())
+            event.accept(Greenhouse.BUNDLE.get())
+            event.accept(Greenhouse.CRATE.get())
+        }
         if (event.tabKey == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(CompostBin.GROWTH.get())
             event.accept(CompostBin.YIELD.get())

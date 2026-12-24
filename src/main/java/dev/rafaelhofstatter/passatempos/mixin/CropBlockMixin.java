@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import dev.rafaelhofstatter.passatempos.Dressing;
+import dev.rafaelhofstatter.passatempos.Greenhouse;
 import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -36,7 +37,10 @@ abstract class CropBlockMixin {
                                             RandomSource random, Operation<Void> original) {
         int attempts = state.hasProperty(CropQuality.PROPERTY)
             ? state.getValue(CropQuality.PROPERTY).getMultiplier() : 1;
-        if (state.hasProperty(CropQuality.PROPERTY)) attempts = Dressing.growth(attempts, level, pos, random);
+        if (state.hasProperty(CropQuality.PROPERTY)) {
+            attempts = Dressing.growth(attempts, level, pos, random);
+            attempts = Greenhouse.growth(level, pos, attempts, random);
+        }
         original.call(state, level, pos, random);
         for (int i = 1; i < attempts; i++) {
             BlockState current = level.getBlockState(pos);

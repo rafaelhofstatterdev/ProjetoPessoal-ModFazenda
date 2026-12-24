@@ -76,6 +76,11 @@ class PassatemposClient(bus: IEventBus) {
     }
 
     private fun showQuality(event: ItemTooltipEvent) {
+        if (event.itemStack.item == Greenhouse.KIT.get()) {
+            event.toolTip.add(Component.translatable("greenhouse.passatempos.hint"))
+            event.toolTip.add(Component.translatable("greenhouse.passatempos.size").withColor(0x95ddae))
+            return
+        }
         if (event.itemStack.item == CompostBin.BIN.get().asItem()) {
             event.toolTip.add(Component.translatable("compost.passatempos.hint"))
             return

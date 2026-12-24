@@ -119,3 +119,13 @@ Coloque uma composteira comum no centro da bancada e preencha com tábuas os set
 - Um fragmento de ametista produz adubo de evolução. Cada semente cinza tem 10% de chance de ficar amarela e cada amarela tem 1% de ficar roxa. A roxa permanece no nível máximo.
 
 Clique na terra arada ou na planta com o adubo. O solo aceita um tipo por vez até a próxima colheita madura. A irrigação preserva o adubo. Ao mirar no solo ou na planta, confira o tipo aplicado. O bônus de crescimento ou produção soma-se ao efeito da estrela, chegando em média a 1,5×, 3× ou 7,5×. Meias unidades têm 50% de chance de render uma unidade extra.
+
+## Estufa agrícola
+
+Faça quatro caixas de vidro. Cada caixa usa nove pacotes e cada pacote usa nove blocos de vidro comum, totalizando 324 vidros. Para o controlador, coloque três troncos na primeira linha, cobre, redstone e cobre na segunda e uma porta de carvalho entre dois troncos na última. Para montar o kit, coloque o controlador no centro, quatro troncos nos cantos e as caixas nos espaços restantes.
+
+Fique do lado de fora e olhe para onde a horta deve se estender. Clique na face superior do chão no meio da fachada. O controlador nasce sobre o bloco clicado e a porta fica um bloco à direita, sobre chão firme. Deixe seis blocos livres de cada lado e doze à frente para a construção. A estrutura mede 13×13 por fora e cinco blocos de altura. Só as paredes e o teto precisam estar livres. A área interna de 11×11 tem quatro blocos de altura e comporta um aspersor central. O kit preserva as plantas e não cria o piso.
+
+A luz verde indica 25% a mais de tentativas de crescimento natural nas nove culturas plantadas no piso. Estrelas e adubo de crescimento continuam valendo. Uma planta roxa com esse adubo recebe em média 9,375× as tentativas normais. A estufa não acelera o uso de farinha de osso nem dispensa luz.
+
+Se a luz ficar vermelha, clique no controlador para localizar a primeira peça ausente. Repare com vidro comum ou colorido, tábuas ou uma porta de dois blocos de altura. A porta pode ficar aberta. O controlador verifica a estrutura a cada segundo. Ao recolocá-lo, olhe para dentro da estufa.
