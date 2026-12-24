@@ -1,6 +1,10 @@
 package dev.rafaelhofstatter.passatempos
 
 import com.mojang.serialization.JsonOps
+import net.minecraft.core.BlockPos
+import net.minecraft.util.RandomSource
+import net.minecraft.world.level.BlockGetter
+import net.minecraft.world.level.EmptyBlockGetter
 import net.minecraft.core.RegistryAccess
 import net.minecraft.core.component.DataComponents
 import net.minecraft.core.registries.BuiltInRegistries
@@ -20,6 +24,61 @@ class SeedQualityTest {
         val items = BuiltInRegistries.ITEM
         for (item in Passatempos.seeds + Garden.CROPS.map { it.produce().get() } + listOf(Items.WHEAT, Items.POTATO, Items.CARROT, Items.BEETROOT, Items.POISONOUS_POTATO, Items.EMERALD, Garden.ROASTED.get(), Garden.SALAD.get())) {
             items.getOrThrow(items.getResourceKey(item).orElseThrow()).bindComponents(DataComponents.COMMON_ITEM_COMPONENTS)
+        }
+    }
+
+    @Test
+    fun growthAttemptsRespectQualityAndSoilPosition() {
+        val soil = Blocks.FARMLAND.defaultBlockState().setValue(Dressing.SOIL, Dressing.GROWTH)
+        val level = object : BlockGetter by EmptyBlockGetter.INSTANCE {
+            override fun getBlockState(pos: BlockPos) =
+                if (pos == BlockPos.ZERO) soil else Blocks.AIR.defaultBlockState()
+        }
+        val random = RandomSource.create(42L)
+        val crop = BlockPos.ZERO.above()
+        for (quality in SeedQuality.entries) {
+            val base = quality.multiplier
+            val total = (1..10000).sumOf { Dressing.growth(base, level, crop, random) }
+            assertEquals(base * 1.5, total / 10000.0, 0.025)
+            assertEquals(base, Dressing.growth(base, level, crop.east(), random))
+        }
+    }
+
+    @Test
+    fun fertilizerSurvivesSavingAndWatering() {
+        val soil = Blocks.FARMLAND.defaultBlockState()
+        assertEquals(Dressing.NONE, soil.getValue(Dressing.SOIL))
+        for (kind in Dressing.entries) {
+            val saved = BlockState.CODEC.encodeStart(JsonOps.INSTANCE, soil.setValue(Dressing.SOIL, kind)).orThrow
+            val loaded = BlockState.CODEC.parse(JsonOps.INSTANCE, saved).orThrow
+            assertEquals(kind, Irrigation.hydrate(loaded).getValue(Dressing.SOIL))
+        }
+    }
+
+    @Test
+    fun yieldBonusRoundsFairlyAndOnlyMultipliesFood() {
+        for (quality in SeedQuality.entries) {
+            val wheat = (Blocks.WHEAT as CropBlock).getStateForAge(7).setValue(CropQuality.PROPERTY, quality)
+            val total = listOf(99, 100).sumOf { ticket ->
+                val drops = mutableListOf(ItemStack(Items.WHEAT), ItemStack(Items.WHEAT_SEEDS, 3))
+                CropQuality.harvest(wheat, drops, false, Dressing.YIELD) { ticket }
+                assertEquals(3, drops[1].count)
+                drops.first().count
+            }
+            assertEquals(quality.multiplier * 3, total)
+        }
+    }
+
+    @Test
+    fun evolutionDoublesTicketsAndCompostingProtectsRareSeeds() {
+        for (quality in SeedQuality.entries) {
+            val wheat = (Blocks.WHEAT as CropBlock).getStateForAge(7).setValue(CropQuality.PROPERTY, quality)
+            var ticket = 0
+            val drops = mutableListOf(ItemStack(Items.WHEAT_SEEDS, 32))
+            CropQuality.harvest(wheat, drops, false, Dressing.EVOLUTION) { ticket++ }
+            assertEquals(32 - quality.upgradeTickets * 2, drops.first().count)
+            assertEquals(quality == SeedQuality.GRAY, CompostBin.accepts(drops.first()))
+            assertEquals(32, drops.sumOf { it.count })
         }
     }
 

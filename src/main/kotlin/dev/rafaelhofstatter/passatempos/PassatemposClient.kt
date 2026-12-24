@@ -76,6 +76,10 @@ class PassatemposClient(bus: IEventBus) {
     }
 
     private fun showQuality(event: ItemTooltipEvent) {
+        if (event.itemStack.item == CompostBin.BIN.get().asItem()) {
+            event.toolTip.add(Component.translatable("compost.passatempos.hint"))
+            return
+        }
         if (event.itemStack.item == Irrigation.CAN.get()) {
             event.toolTip.add(WateringCan.status(event.itemStack).copy().withColor(0x55DFFF))
             event.toolTip.add(Component.translatable("passatempos.can.hint"))

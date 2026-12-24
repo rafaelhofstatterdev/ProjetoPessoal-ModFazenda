@@ -7,6 +7,11 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.level.BlockDropsEvent;
+import net.neoforged.bus.api.EventPriority;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -23,6 +28,20 @@ public final class CropLootModifier extends LootModifier {
         var modifiers = DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, PassatemposKt.MOD_ID);
         modifiers.register("wheat_quality", () -> CODEC);
         modifiers.register(bus);
+        NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, CropLootModifier::afterHarvest);
+    }
+
+    // Loot queries can be previews. Only consume after the actual drops have been captured.
+    private static void afterHarvest(BlockDropsEvent event) {
+        var crop = event.getState();
+        if (!crop.hasProperty(CropQuality.PROPERTY) || !((CropBlock) crop.getBlock()).isMaxAge(crop)) return;
+        if (event.getBreaker() instanceof Player player && player.isCreative()) return;
+        var level = event.getLevel();
+        var pos = event.getPos().below();
+        var soil = level.getBlockState(pos);
+        if (soil.getValueOrElse(Dressing.SOIL, Dressing.NONE) != Dressing.NONE) {
+            level.setBlock(pos, soil.setValue(Dressing.SOIL, Dressing.NONE), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
     }
 
     private CropLootModifier(LootItemCondition[] conditions, int priority) {
@@ -50,7 +69,11 @@ public final class CropLootModifier extends LootModifier {
                 }
             }
         } else if (state.hasProperty(CropQuality.PROPERTY)) {
-            CropQuality.harvest(state, loot, creative, () -> context.getRandom().nextInt(CropQuality.ROLL_BOUND));
+            var origin = context.getOptionalParameter(LootContextParams.ORIGIN);
+            var soil = origin == null ? null : net.minecraft.core.BlockPos.containing(origin).below();
+            var level = context.getLevel();
+            var dressing = soil == null ? Dressing.NONE : Dressing.at(level, soil);
+            CropQuality.harvest(state, loot, creative, dressing, () -> context.getRandom().nextInt(CropQuality.ROLL_BOUND));
         }
         return loot;
     }
