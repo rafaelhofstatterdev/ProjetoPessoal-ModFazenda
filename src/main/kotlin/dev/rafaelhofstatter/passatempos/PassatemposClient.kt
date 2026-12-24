@@ -34,6 +34,9 @@ class PassatemposClient(bus: IEventBus) {
         bus.addListener(RegisterItemDecorationsEvent::class.java, ::registerStar)
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent::class.java, ::showQuality)
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post::class.java, ::previewIrrigation)
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.client.event.InputEvent.InteractionKeyMappingTriggered::class.java, BlueprintPreview::input)
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post::class.java, BlueprintPreview::tick)
+        NeoForge.EVENT_BUS.addListener(RenderGuiEvent.Post::class.java, BlueprintPreview::hud)
         if (!ModList.get().isLoaded("jade")) {
             NeoForge.EVENT_BUS.addListener(RenderGuiEvent.Post::class.java, CropOverlay::render)
         }
@@ -76,7 +79,7 @@ class PassatemposClient(bus: IEventBus) {
     }
 
     private fun showQuality(event: ItemTooltipEvent) {
-        if (event.itemStack.item == Greenhouse.KIT.get()) {
+        if (event.itemStack.item == Greenhouse.PLAN.get()) {
             event.toolTip.add(Component.translatable("greenhouse.passatempos.hint"))
             event.toolTip.add(Component.translatable("greenhouse.passatempos.size").withColor(0x95ddae))
             return

@@ -8,7 +8,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.*;
@@ -19,19 +20,19 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.*;
 
-public final class Greenhouse extends Block {
+public final class Greenhouse extends Block implements EntityBlock {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(PassatemposKt.MOD_ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(PassatemposKt.MOD_ID);
-    public static final DeferredBlock<Greenhouse> CONTROLLER = BLOCKS.registerBlock("greenhouse_controller", Greenhouse::new);
-    public static final DeferredBlock<Greenhouse> GABLED = BLOCKS.registerBlock("oak_controller", p -> new Greenhouse(p, true));
+    public static final DeferredBlock<Greenhouse> GABLED = BLOCKS.registerBlock("oak_controller", Greenhouse::new);
+    private static final DeferredRegister<BlockEntityType<?>> TYPES =
+        DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, PassatemposKt.MOD_ID);
+    static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GreenhouseBuild>> BUILD =
+        TYPES.register("oak_controller", () -> new BlockEntityType<>(GreenhouseBuild::new, GABLED.get()));
     public static final DeferredBlock<Block> BEAM = BLOCKS.registerBlock("copper_oak_beam",
         p -> new Block(p.strength(2).sound(SoundType.WOOD)));
     public static final DeferredBlock<RoofPanel> PANEL = BLOCKS.registerBlock("lattice_glass", RoofPanel::new);
     public static final DeferredBlock<SlidingDoor> DOOR = BLOCKS.registerBlock("sliding_door", SlidingDoor::new);
-    private final boolean gabled;
-    public static final DeferredItem<GreenhouseKit> KIT = ITEMS.registerItem("greenhouse_kit", GreenhouseKit::new);
-    public static final DeferredItem<Item> BUNDLE = ITEMS.registerSimpleItem("glass_bundle");
-    public static final DeferredItem<Item> CRATE = ITEMS.registerSimpleItem("glass_crate");
+    public static final DeferredItem<Blueprint> PLAN = ITEMS.registerItem("greenhouse_plan", Blueprint::new);
     static final EnumProperty<Direction> INWARD = BlockStateProperties.HORIZONTAL_FACING;
     static final BooleanProperty LIT = BlockStateProperties.LIT;
     static final int RADIUS = 6;
@@ -39,7 +40,7 @@ public final class Greenhouse extends Block {
     private static final Map<ServerLevel, Map<BlockPos, Long>> ACTIVE = new WeakHashMap<>();
 
     public static void register(IEventBus bus) {
-        ITEMS.registerSimpleBlockItem(CONTROLLER);
+        TYPES.register(bus);
         ITEMS.registerSimpleBlockItem(GABLED);
         ITEMS.registerSimpleBlockItem(BEAM);
         ITEMS.registerSimpleBlockItem(PANEL);
@@ -48,12 +49,13 @@ public final class Greenhouse extends Block {
         ITEMS.register(bus);
     }
 
-    Greenhouse(Properties properties) { this(properties, false); }
+    @Override public GreenhouseBuild newBlockEntity(BlockPos pos, BlockState state) {
+        return new GreenhouseBuild(pos, state);
+    }
 
-    private Greenhouse(Properties properties, boolean gabled) {
+    Greenhouse(Properties properties) {
         super(properties.strength(2).sound(SoundType.COPPER).pushReaction(PushReaction.BLOCK)
             .lightLevel(s -> s.getValue(LIT) ? 7 : 0));
-        this.gabled = gabled;
         registerDefaultState(defaultBlockState().setValue(LIT, false));
     }
 
@@ -65,7 +67,7 @@ public final class Greenhouse extends Block {
         return defaultBlockState().setValue(INWARD, ctx.getHorizontalDirection());
     }
 
-    enum Part { GLASS, FRAME, LOWER, UPPER, CONTROL, OAK_CONTROL, BEAM, SLIDER, WINDOW, ROOF }
+    enum Part { OAK_CONTROL, BEAM, SLIDER, WINDOW, ROOF }
     record Cell(int x, int y, int z, Part part) {
         BlockPos at(BlockPos origin, Direction inward) {
             return origin.relative(inward, z).relative(inward.getClockWise(), x).above(y);
@@ -79,11 +81,6 @@ public final class Greenhouse extends Block {
                     .setValue(SlidingDoor.RIGHT, x == 1).setValue(SlidingDoor.TOP, y == 1);
                 case WINDOW -> PANEL.get().defaultBlockState();
                 case ROOF -> RoofPanel.roof(x, z, inward);
-                case GLASS -> Blocks.GLASS.defaultBlockState();
-                case FRAME -> Blocks.OAK_PLANKS.defaultBlockState();
-                case CONTROL -> CONTROLLER.get().defaultBlockState().setValue(INWARD, inward);
-                case LOWER, UPPER -> Blocks.OAK_DOOR.defaultBlockState().setValue(DoorBlock.FACING, inward)
-                    .setValue(DoorBlock.HALF, part == Part.LOWER ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER);
             };
         }
 
@@ -92,32 +89,8 @@ public final class Greenhouse extends Block {
                 case SLIDER -> actual.is(DOOR.get()) && actual.setValue(SlidingDoor.SLIDE, 0) == state(inward);
                 case OAK_CONTROL -> actual.is(GABLED.get()) && actual.getValue(INWARD) == inward;
                 case BEAM, WINDOW, ROOF -> actual == state(inward);
-                case LOWER, UPPER -> actual.getBlock() instanceof DoorBlock &&
-                    actual.getValue(DoorBlock.HALF) == (part == Part.LOWER ? DoubleBlockHalf.LOWER : DoubleBlockHalf.UPPER);
-                case CONTROL -> actual.is(CONTROLLER.get()) && actual.getValue(INWARD) == inward;
-                case FRAME -> actual.is(net.minecraft.tags.BlockTags.PLANKS);
-                case GLASS -> actual.is(Blocks.GLASS) || actual.getBlock() instanceof StainedGlassBlock;
             };
         }
-    }
-
-    static final List<Cell> SHELL = plan();
-
-    private static List<Cell> plan() {
-        var cells = new ArrayList<Cell>();
-        for (int y = 0; y <= 4; y++) for (int z = 0; z <= 12; z++) for (int x = -6; x <= 6; x++) {
-            boolean side = Math.abs(x) == RADIUS, end = z == 0 || z == 12;
-            if (y < 4 && !side && !end) continue;
-            Part part = Part.GLASS;
-            if ((side && end) || (y == 4 && ((side && (z == 1 || z == 11)) || (end && Math.abs(x) == 5))))
-                part = Part.FRAME;
-            if (end && z == 0 && (x == 0 || x == 2) && y < 4) part = Part.FRAME;
-            if (z == 0 && x == 1 && y == 2) part = Part.FRAME;
-            if (z == 0 && x == 0 && y == 0) part = Part.CONTROL;
-            if (z == 0 && x == 1 && y < 2) part = y == 0 ? Part.LOWER : Part.UPPER;
-            cells.add(new Cell(x, y, z, part));
-        }
-        return List.copyOf(cells);
     }
 
     // Keep the indicator clear of the track when both leaves slide out.
@@ -142,6 +115,7 @@ public final class Greenhouse extends Block {
             }
             cells.add(new Cell(x, top, z, Part.ROOF));
         }
+        cells.sort(Comparator.comparingInt(Cell::y).thenComparingInt(Cell::z).thenComparingInt(Cell::x));
         return List.copyOf(cells);
     }
 
@@ -162,9 +136,8 @@ public final class Greenhouse extends Block {
         return block == DOOR.get() ? null : block.defaultBlockState();
     }
 
-    private static BlockPos facade(BlockPos controller, BlockState state) {
-        return ((Greenhouse)state.getBlock()).gabled
-            ? controller.below().relative(state.getValue(INWARD).getClockWise(), 2) : controller;
+    static BlockPos facade(BlockPos controller, BlockState state) {
+        return controller.below().relative(state.getValue(INWARD).getClockWise(), 2);
     }
 
     @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {
@@ -172,13 +145,21 @@ public final class Greenhouse extends Block {
     }
 
     @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof GreenhouseBuild build && build.building() && !build.advance(level)) {
+            level.scheduleTick(pos, this, 1);
+            return;
+        }
         inspect(level, pos, state, null);
         level.scheduleTick(pos, this, PERIOD);
     }
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
             Player player, BlockHitResult hit) {
-        if (level instanceof ServerLevel server) inspect(server, pos, state, player);
+        if (level instanceof ServerLevel server) {
+            if (level.getBlockEntity(pos) instanceof GreenhouseBuild build && build.building())
+                player.sendOverlayMessage(build.status());
+            else inspect(server, pos, state, player);
+        }
         return InteractionResult.SUCCESS;
     }
 
@@ -187,7 +168,7 @@ public final class Greenhouse extends Block {
         var front = facade(origin, state);
         var center = front.relative(inward, RADIUS);
         Component problem = null;
-        for (var cell : ((Greenhouse)state.getBlock()).gabled ? OAK_SHELL : SHELL) {
+        for (var cell : OAK_SHELL) {
             var pos = cell.at(front, inward);
             if (!level.hasChunkAt(pos)) {
                 problem = Component.translatable("greenhouse.passatempos.unloaded");
