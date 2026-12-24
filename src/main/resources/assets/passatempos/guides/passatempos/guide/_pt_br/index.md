@@ -7,6 +7,8 @@ item_ids:
   - minecraft:beetroot_seeds
   - passatempos:carrot_seeds
   - passatempos:potato_seeds
+  - passatempos:seed_bag
+  - passatempos:seed_stall
 ---
 
 # Qualidade das sementes
@@ -22,6 +24,16 @@ No Criativo, pesquise por sementes. Coloque as três variedades lado a lado na b
 - Cinza identifica as sementes comuns, inclusive as de mundos antigos.
 - Amarela identifica as sementes melhoradas.
 - Roxa identifica as sementes excepcionais.
+
+## Banca de sementes
+
+Na bancada de trabalho, coloque três lãs na primeira linha, uma esmeralda entre duas tábuas na segunda e três tábuas na última. Coloque a banca no mundo e clique nela com o botão direito. Cada clique em uma cultura compra uma semente cinza por uma esmeralda.
+
+## Bolsa de sementes
+
+Coloque duas linhas nos cantos superiores da grade, dois couros nas laterais do meio e três couros na base. Use a bolsa no ar para abrir os 27 espaços. Clique com Shift para transferir sementes. A bolsa agrupa as pilhas por cultura e qualidade.
+
+Clique com o botão direito em uma pilha para selecioná-la. Com a bolsa na mão, use o botão direito na terra arada para plantar. Agache-se para abrir a bolsa sobre a terra. Se a variedade acabar, escolha outra antes de continuar.
 
 ## Experimente
 

@@ -24,6 +24,7 @@ class PassatemposClient(bus: IEventBus) {
     )
 
     init {
+        bus.addListener(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent::class.java, SeedScreens::register)
         bus.addListener(RegisterItemDecorationsEvent::class.java, ::registerStar)
         NeoForge.EVENT_BUS.addListener(ItemTooltipEvent::class.java, ::showQuality)
         if (!ModList.get().isLoaded("jade")) {
@@ -49,6 +50,18 @@ class PassatemposClient(bus: IEventBus) {
     }
 
     private fun showQuality(event: ItemTooltipEvent) {
+        if (event.itemStack.item == SeedShop.BAG.get()) {
+            val selected = SeedBag.selected(event.itemStack)
+            if (selected in 0 until SeedBag.SIZE) {
+                val seed = SeedBag.read(event.itemStack).getItem(selected)
+                if (!seed.isEmpty) {
+                    event.toolTip.add(Component.translatable("passatempos.bag.active", seed.hoverName)
+                        .withColor(seed.quality().color))
+                }
+            }
+            event.toolTip.add(Component.translatable("passatempos.bag.hint").withColor(0xA9BF95))
+            return
+        }
         if (event.itemStack.item !in Passatempos.seeds) return
         val quality = event.itemStack.quality()
         event.toolTip.add(Component.translatable("passatempos.quality.${quality.serializedName}").withColor(quality.color))

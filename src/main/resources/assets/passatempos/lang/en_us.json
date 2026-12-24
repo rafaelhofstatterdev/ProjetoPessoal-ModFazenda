@@ -5,5 +5,19 @@
   "passatempos.growth": "Growth: %s%%",
   "config.jade.plugin_passatempos.wheat": "Crop quality",
   "item.passatempos.carrot_seeds": "Carrot Seeds",
-  "item.passatempos.potato_seeds": "Potato Seeds"
+  "item.passatempos.potato_seeds": "Potato Seeds",
+  "item.passatempos.seed_bag": "Seed Bag",
+  "block.passatempos.seed_stall": "Seed Stall",
+  "passatempos.bag.select": "Right-click to select",
+  "passatempos.stall.price": "1 emerald per gray seed",
+  "passatempos.stall.full": "Inventory full",
+  "passatempos.stall.no_emerald": "You need an emerald",
+  "passatempos.bag.hint": "Use to open or plant on farmland",
+  "passatempos.bag.active": "Planting: %s",
+  "passatempos.stall.0": "Wheat",
+  "passatempos.stall.1": "Beetroot",
+  "passatempos.stall.2": "Carrot",
+  "passatempos.stall.3": "Potato",
+  "passatempos.bag.empty": "No seed selected",
+  "passatempos.stall.balance": "Available emeralds: %s"
 }
