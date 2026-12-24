@@ -1,4 +1,12 @@
 {
+  "block.passatempos.compost_bin": "Farm Composter",
+  "item.passatempos.growth_fertilizer": "Growth Fertilizer",
+  "item.passatempos.yield_fertilizer": "Yield Fertilizer",
+  "item.passatempos.evolution_fertilizer": "Evolution Fertilizer",
+  "fertilizer.passatempos.busy": "This soil is already fertilized",
+  "compost.passatempos.fill": "Farm scraps • %s/4",
+  "compost.passatempos.ready": "Bone meal • Growth | Sugar • Yield | Amethyst • Evolution",
+  "compost.passatempos.hint": "Add 4 scraps, then bone meal, sugar or amethyst.",
   "sales.passatempos.rate": "Each batch pays 1 emerald",
   "block.passatempos.sales_box": "Sales Box",
   "sales.passatempos.payment": "Payment",

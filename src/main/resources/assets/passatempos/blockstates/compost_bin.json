@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "fill=0": {
+      "model": "passatempos:block/compost_bin"
+    },
+    "fill=1": {
+      "model": "passatempos:block/compost_bin1"
+    },
+    "fill=2": {
+      "model": "passatempos:block/compost_bin2"
+    },
+    "fill=3": {
+      "model": "passatempos:block/compost_bin3"
+    },
+    "fill=4": {
+      "model": "passatempos:block/compost_bin4"
+    }
+  }
+}

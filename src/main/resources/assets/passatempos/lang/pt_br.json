@@ -1,4 +1,12 @@
 {
+  "block.passatempos.compost_bin": "Composteira agrícola",
+  "item.passatempos.growth_fertilizer": "Adubo de crescimento",
+  "item.passatempos.yield_fertilizer": "Adubo de produção",
+  "item.passatempos.evolution_fertilizer": "Adubo de evolução",
+  "fertilizer.passatempos.busy": "Esta terra já está adubada",
+  "compost.passatempos.fill": "Sobras agrícolas • %s/4",
+  "compost.passatempos.ready": "Farinha de osso • Crescimento | Açúcar • Produção | Ametista • Evolução",
+  "compost.passatempos.hint": "Use 4 sobras e finalize com farinha de osso, açúcar ou ametista.",
   "sales.passatempos.rate": "Cada lote vale 1 esmeralda",
   "block.passatempos.sales_box": "Caixa de vendas",
   "sales.passatempos.payment": "Pagamento",

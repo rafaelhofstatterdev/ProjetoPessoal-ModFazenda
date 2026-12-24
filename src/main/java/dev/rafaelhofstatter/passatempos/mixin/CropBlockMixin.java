@@ -5,6 +5,8 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
+import dev.rafaelhofstatter.passatempos.Dressing;
+import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import dev.rafaelhofstatter.passatempos.CropQuality;
@@ -34,6 +36,7 @@ abstract class CropBlockMixin {
                                             RandomSource random, Operation<Void> original) {
         int attempts = state.hasProperty(CropQuality.PROPERTY)
             ? state.getValue(CropQuality.PROPERTY).getMultiplier() : 1;
+        if (state.hasProperty(CropQuality.PROPERTY)) attempts = Dressing.growth(attempts, level, pos, random);
         original.call(state, level, pos, random);
         for (int i = 1; i < attempts; i++) {
             BlockState current = level.getBlockState(pos);
@@ -44,9 +47,11 @@ abstract class CropBlockMixin {
 
     @ModifyExpressionValue(method = "growCrops", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/world/level/block/CropBlock;getBonemealAgeIncrease(Lnet/minecraft/world/level/Level;)I"))
-    private int passatempos$boneMeal(int increase, @Local(argsOnly = true) BlockState state) {
+    private int passatempos$boneMeal(int increase, @Local(argsOnly = true) BlockState state,
+            @Local(argsOnly = true) Level level, @Local(argsOnly = true) BlockPos pos) {
         return state.hasProperty(CropQuality.PROPERTY)
-            ? increase * state.getValue(CropQuality.PROPERTY).getMultiplier() : increase;
+            ? Dressing.growth(increase * state.getValue(CropQuality.PROPERTY).getMultiplier(), level, pos, level.getRandom())
+            : increase;
     }
 
     @ModifyExpressionValue(method = "getCloneItemStack", at = @At(value = "INVOKE",

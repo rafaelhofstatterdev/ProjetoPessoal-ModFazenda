@@ -22,13 +22,21 @@ object CropOverlay {
         )
     }
 
+    fun details(state: BlockState, level: net.minecraft.world.level.BlockGetter, pos: net.minecraft.core.BlockPos): List<Component> {
+        val lines = details(state)
+        if (lines.isEmpty() && !state.hasProperty(Dressing.SOIL)) return lines
+        val kind = Dressing.at(level, Dressing.soilPos(state, pos))
+        return if (kind == Dressing.NONE) lines else lines + kind.label()
+    }
+
     fun render(event: RenderGuiEvent.Post) {
         val game = Minecraft.getInstance()
         if (game.options.hideGui || game.screen != null) return
         val hit = game.hitResult as? BlockHitResult ?: return
         if (hit.type != HitResult.Type.BLOCK) return
-        val state = game.level?.getBlockState(hit.blockPos) ?: return
-        val details = details(state)
+        val level = game.level ?: return
+        val state = level.getBlockState(hit.blockPos)
+        val details = details(state, level, hit.blockPos)
         if (details.isEmpty()) return
 
         val graphics = event.guiGraphics

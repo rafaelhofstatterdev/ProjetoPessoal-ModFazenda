@@ -1,6 +1,6 @@
 {
   "required": true,
   "package": "dev.rafaelhofstatter.passatempos.mixin",
-  "mixins": ["BlockItemMixin", "CropBlockMixin", "BeetrootBlockMixin", "HarvestFarmlandMixin"],
+  "mixins": ["FarmlandMixin", "BlockItemMixin", "CropBlockMixin", "BeetrootBlockMixin", "HarvestFarmlandMixin"],
   "injectors": { "defaultRequire": 1 }
 }

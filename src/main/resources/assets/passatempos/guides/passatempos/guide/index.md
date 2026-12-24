@@ -109,3 +109,13 @@ Place a chest in the center of the crafting table, an emerald directly below it 
 - 32 gray seeds, 8 yellow seeds or 2 purple seeds.
 
 Leftovers stay in the box. At 64 emeralds, collect some to resume sales. Feed products through hoppers above or on the sides and collect emeralds through a hopper underneath.
+
+## Farm Composter and fertilizers
+
+Place a regular composter in the center of the crafting grid with planks down both sides and across the bottom. Add four scraps from the nine crops, gray seeds, poisonous potatoes, roasted corn or vegetable salad. The bars show progress. Finish with one ingredient for four doses.
+
+- Bone meal makes Growth Fertilizer. It increases natural growth attempts and bone meal advancement by 50%.
+- Sugar makes Yield Fertilizer. It increases food output by 50% without multiplying seeds.
+- An amethyst shard makes Evolution Fertilizer. Each gray seed has a 10% chance to become yellow and each yellow seed has a 1% chance to become purple. Purple remains the highest quality.
+
+Use fertilizer on farmland or the crop. One type lasts until the next mature harvest. Irrigation preserves it. Aim at the soil or crop to check the active type. Growth or yield averages 1.5×, 3× or 7.5× depending on quality. Half units have a 50% chance to give one extra unit.

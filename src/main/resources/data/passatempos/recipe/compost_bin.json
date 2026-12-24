@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "P P",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "C": "minecraft:composter",
+    "P": "#minecraft:planks"
+  },
+  "result": {
+    "id": "passatempos:compost_bin"
+  }
+}

@@ -9,6 +9,7 @@ import snownee.jade.api.config.IPluginConfig
 class PassatemposJade : IWailaPlugin {
     override fun registerClient(registration: IWailaClientRegistration) {
         registration.registerBlockComponent(CropProvider, CropBlock::class.java)
+        registration.registerBlockComponent(CropProvider, net.minecraft.world.level.block.FarmlandBlock::class.java)
     }
 
     private object CropProvider : IBlockComponentProvider {
@@ -16,7 +17,7 @@ class PassatemposJade : IWailaPlugin {
         override fun getDefaultPriority() = 1000
 
         override fun appendTooltip(tooltip: ITooltip, accessor: BlockAccessor, config: IPluginConfig) {
-            val details = CropOverlay.details(accessor.blockState)
+            val details = CropOverlay.details(accessor.blockState, accessor.level, accessor.position)
             if (details.isEmpty()) return
             // Jade supplies the title. Replace its progress line even at maturity.
             tooltip.remove(JadeIds.MC_CROP_PROGRESS)

@@ -26,7 +26,7 @@ object CropQuality {
 
     // Keep the original stack for unchanged seeds and split only mixed results.
     @JvmStatic
-    fun harvest(state: BlockState, drops: MutableList<ItemStack>, creative: Boolean, roll: () -> Int) {
+    fun harvest(state: BlockState, drops: MutableList<ItemStack>, creative: Boolean, dressing: Dressing = Dressing.NONE, roll: () -> Int) {
         val quality = state.getValue(PROPERTY)
         val mature = (state.block as CropBlock).isMaxAge(state)
         val seed = seedFor(state)
@@ -44,13 +44,17 @@ object CropQuality {
             if (!mature) drops.removeIf { it.item == food }
             if (roots > 0) drops.add(ItemStack(seed, if (mature) (roots - 1).coerceAtLeast(1) else 1))
         }
-        val chance = quality.upgradeTickets
+        val chance = quality.upgradeTickets * (if (dressing == Dressing.EVOLUTION) 2 else 1)
         val component = Passatempos.seedQuality.get()
         // Newly split stacks must never participate in a second roll.
         for (index in drops.indices) {
             val stack = drops[index]
-            if (mature && !creative && stack.item == food && quality.multiplier > 1) {
+            if (mature && !creative && stack.item == food && (quality.multiplier > 1 || dressing == Dressing.YIELD)) {
                 var remaining = stack.count * quality.multiplier
+                if (dressing == Dressing.YIELD) {
+                    val extra = if (remaining % 2 == 1 && roll() < ROLL_BOUND / 2) 1 else 0
+                    remaining += remaining / 2 + extra
+                }
                 val limit = stack.maxStackSize.coerceAtLeast(1)
                 while (remaining > limit) {
                     drops.add(stack.copyWithCount(limit))
