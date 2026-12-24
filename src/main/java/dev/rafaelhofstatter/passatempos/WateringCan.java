@@ -63,6 +63,7 @@ public final class WateringCan extends Item {
         var stack = ctx.getItemInHand();
         var target = level.getBlockState(pos);
         if (Irrigation.isSource(target)) return refill(level, pos, player, stack);
+        if (target.getBlock() == Garden.TOP.get()) pos = pos.below();
         if (target.getBlock() instanceof CropBlock) pos = pos.below();
         if (!level.getBlockState(pos).is(Blocks.FARMLAND)) return InteractionResult.PASS;
         if (level instanceof ServerLevel server) {

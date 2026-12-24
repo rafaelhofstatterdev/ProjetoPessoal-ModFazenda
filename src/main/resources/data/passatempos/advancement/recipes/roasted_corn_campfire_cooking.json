@@ -1,0 +1,20 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "picked": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "passatempos:corn"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "passatempos:roasted_corn_campfire_cooking"
+    ]
+  }
+}

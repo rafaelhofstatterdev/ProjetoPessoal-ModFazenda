@@ -36,7 +36,7 @@ class Passatempos(bus: IEventBus) {
         }
         val carrotSeeds = seed("carrot_seeds", Blocks.CARROTS)
         val potatoSeeds = seed("potato_seeds", Blocks.POTATOES)
-        val seeds by lazy { listOf(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, carrotSeeds.get(), potatoSeeds.get()) }
+        val seeds by lazy { listOf(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, carrotSeeds.get(), potatoSeeds.get()) + Garden.CROPS.map { it.seed().get() } }
 
         private val components = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MOD_ID)
         val seedQuality = components.registerComponentType<SeedQuality>("seed_quality") {
@@ -48,6 +48,7 @@ class Passatempos(bus: IEventBus) {
         items.register(bus)
         SeedShop.register(bus)
         Irrigation.register(bus)
+        Garden.register(bus)
         components.register(bus)
         CropLootModifier.register(bus)
         bus.addListener(BuildCreativeModeTabContentsEvent::class.java, ::addSeeds)
@@ -58,10 +59,15 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.STALL.get())
         if (event.tabKey == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(Irrigation.CAN.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(Irrigation.SPRINKLER.get())
+        if (event.tabKey == CreativeModeTabs.FOOD_AND_DRINKS) {
+            Garden.CROPS.forEach { event.accept(it.produce().get()) }
+            event.accept(Garden.ROASTED.get())
+            event.accept(Garden.SALAD.get())
+        }
         if (event.tabKey != CreativeModeTabs.NATURAL_BLOCKS) return
 
         for (item in seeds) {
-            if (item == carrotSeeds.get() || item == potatoSeeds.get()) event.accept(item)
+            if (item != Items.WHEAT_SEEDS && item != Items.BEETROOT_SEEDS) event.accept(item)
             for (quality in listOf(SeedQuality.YELLOW, SeedQuality.PURPLE)) {
                 event.accept(ItemStack(item).apply { set(seedQuality.get(), quality) })
             }

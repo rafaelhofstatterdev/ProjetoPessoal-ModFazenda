@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "passatempos:block/lettuce_0"
+    },
+    "age=1": {
+      "model": "passatempos:block/lettuce_1"
+    },
+    "age=2": {
+      "model": "passatempos:block/lettuce_2"
+    },
+    "age=3": {
+      "model": "passatempos:block/lettuce_3"
+    },
+    "age=4": {
+      "model": "passatempos:block/lettuce_4"
+    },
+    "age=5": {
+      "model": "passatempos:block/lettuce_5"
+    },
+    "age=6": {
+      "model": "passatempos:block/lettuce_6"
+    },
+    "age=7": {
+      "model": "passatempos:block/lettuce_7"
+    }
+  }
+}

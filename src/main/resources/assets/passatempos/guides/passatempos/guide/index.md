@@ -11,6 +11,13 @@ item_ids:
   - passatempos:seed_stall
   - passatempos:watering_can
   - passatempos:sprinkler
+  - passatempos:corn_seeds
+  - passatempos:tomato_seeds
+  - passatempos:onion_seeds
+  - passatempos:lettuce_seeds
+  - passatempos:bell_pepper_seeds
+  - passatempos:roasted_corn
+  - passatempos:vegetable_salad
 ---
 
 # Seed quality
@@ -26,6 +33,16 @@ In Creative mode, search for seeds. Place the three variants side by side on you
 - Gray marks ordinary seeds, including seeds from existing worlds.
 - Yellow marks improved seeds.
 - Purple marks exceptional seeds.
+
+## From the wild to your garden
+
+Look for wild corn, tomatoes, onions, lettuce and bell peppers on grass blocks in newly generated areas of the Overworld. Break a wild plant for a gray seed or buy one at the stall for one emerald.
+
+Plant on farmland and leave two blocks of space for corn. Once ripe, break either half to harvest. Replant all five crops after each harvest.
+
+## In the kitchen
+
+Eat all five vegetables raw or roast corn in a furnace, smoker or campfire. Combine lettuce, tomato, onion, bell pepper and a bowl in any order at a crafting table to make a salad. You get the bowl back after eating.
 
 ## Seed stall
 

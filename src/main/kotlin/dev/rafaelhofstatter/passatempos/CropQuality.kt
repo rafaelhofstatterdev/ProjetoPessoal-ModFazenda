@@ -21,7 +21,7 @@ object CropQuality {
         Blocks.POTATOES -> Passatempos.potatoSeeds.get()
         Blocks.BEETROOTS -> Items.BEETROOT_SEEDS
         Blocks.WHEAT -> Items.WHEAT_SEEDS
-        else -> error("Unsupported crop")
+        else -> Garden.variety(state.block).seed().get()
     }
 
     // Keep the original stack for unchanged seeds and split only mixed results.
@@ -34,7 +34,8 @@ object CropQuality {
             Blocks.CARROTS -> Items.CARROT
             Blocks.POTATOES -> Items.POTATO
             Blocks.BEETROOTS -> Items.BEETROOT
-            else -> Items.WHEAT
+            Blocks.WHEAT -> Items.WHEAT
+            else -> Garden.variety(state.block).produce().get()
         }
         if (food == Items.CARROT || food == Items.POTATO) {
             // Vanilla roots yield one base item plus the same binomial pool as wheat seeds.
