@@ -18,4 +18,4 @@ No Criativo, pesquise por sementes de trigo. Coloque as três variedades lado a 
 
 Divida uma pilha de sementes amarelas. Você pode juntar as duas metades de novo. Tente juntar amarelas e roxas e elas ficarão em pilhas separadas. Guarde as sementes em um baú e reabra o mundo para conferir as estrelas.
 
-Nesta prévia, a qualidade acompanha a semente no inventário. O plantio consome a semente e a planta cresce como trigo comum. Guarde uma amostra de cada cor para comparar.
+Plante uma semente de cada cor e espere o trigo amadurecer. Você também pode usar farinha de osso. As sementes colhidas mantêm a estrela da semente plantada, mesmo se você sair e voltar ao mundo. O trigo continua comum.
