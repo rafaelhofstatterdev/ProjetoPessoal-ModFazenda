@@ -11,6 +11,7 @@ version = "0.1.0-alpha.1"
 
 repositories {
     mavenCentral()
+    maven("https://maven.blamejared.com") { content { includeGroup("mezz.jei") } }
     maven("https://api.modrinth.com/maven") { content { includeModule("maven.modrinth", "jade") } }
 }
 
@@ -19,6 +20,7 @@ kotlin {
 }
 
 dependencies {
+    compileOnly("mezz.jei:jei-26.1.2-common-api:29.47.0.111") { isTransitive = false }
     compileOnly("maven.modrinth:jade:Pr1h4azo") // Jade 26.1.12 for NeoForge
     testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

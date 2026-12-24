@@ -93,7 +93,7 @@
   "compost.passatempos.fill": "Farm scraps • %s/4",
   "compost.passatempos.ready": "Bone meal • Growth | Sugar • Yield | Amethyst • Evolution",
   "compost.passatempos.hint": "Add 4 scraps, then bone meal, sugar or amethyst.",
-  "sales.passatempos.rate": "Each batch pays 1 emerald",
+  "sales.passatempos.rate": "Sales Box • 1 emerald per batch.",
   "block.passatempos.sales_box": "Sales Box",
   "sales.passatempos.payment": "Payment",
   "sales.passatempos.raw": "16 crops • Carrots and potatoes require 32",
@@ -164,5 +164,7 @@
   "passatempos.season.3": "Winter",
   "block.passatempos.wall_calendar": "Farm Calendar",
   "passatempos.date": "%s  •  Day %s/14",
-  "passatempos.shelter": "Complete greenhouse • All seasons • +25%"
+  "passatempos.configuration.intensity": "Seasonal visuals",
+  "passatempos.configuration.intensity.tooltip": "Intensity of local vegetation colors and particles. OFF disables, SOFT softens and STRONG intensifies.",
+  "sales.passatempos.lot": "Sales Box • %s units per emerald."
 }

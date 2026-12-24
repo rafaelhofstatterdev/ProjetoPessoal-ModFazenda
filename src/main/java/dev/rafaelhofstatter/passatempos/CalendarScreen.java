@@ -12,7 +12,7 @@ public final class CalendarScreen extends SeedScreens.Panel<WallCalendar.Menu> {
     private static final int[] COLORS = {0xff487145, 0xff996020, 0xff984932, 0xff44647a};
 
     CalendarScreen(WallCalendar.Menu menu, Inventory inv, Component title) {
-        super(menu, inv, title, 312, 232);
+        super(menu, inv, title, 312, 215);
     }
 
     private static Component date(int day) {
@@ -72,6 +72,5 @@ public final class CalendarScreen extends SeedScreens.Panel<WallCalendar.Menu> {
                 y += spacing;
             }
         }
-        centered(g, Component.translatable("passatempos.shelter"), 215, LEAF);
     }
 }

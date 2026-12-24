@@ -29,6 +29,7 @@ class SeasonsTest {
         assertTrue(Seasons.WINDOWS.all { it in 1..14 })
         for (dir in listOf(root, root.resolve("_pt_br"))) {
             val sections = dir.resolve("wall_calendar.md").readText().split("\n## ").drop(1)
+                .filter { section -> crops.any { crop -> "($crop.md)" in section } }
             assertEquals(4, sections.size)
             for ((season, section) in sections.withIndex()) {
                 val active = crops.indices.filter { Seasons.favorable(it, season) }

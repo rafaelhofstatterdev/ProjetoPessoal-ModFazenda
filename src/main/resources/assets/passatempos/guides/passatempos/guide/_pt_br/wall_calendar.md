@@ -37,3 +37,9 @@ Você pode plantar e colher em qualquer época. Fora da estação, a planta cons
 ## Inverno
 
 [Beterraba](beetroot.md), [Batata](potato.md), [Alface](lettuce.md), [Repolho](cabbage.md).
+
+## Cores e partículas
+
+Nos biomas temperados da superfície, a primavera traz verdes claros e pétalas. O verão traz verdes vivos e vaga-lumes. No outono, as copas ficam douradas e soltam folhas. No inverno, a vegetação perde cor e aparecem flocos de neve. Esses efeitos não colocam blocos nem alteram colheitas.
+
+Abra Mods → Passatempos → Configurar e entre na configuração do cliente. Selecione a intensidade da ambientação sazonal. SOFT é suave e vem ativado por padrão. STRONG intensifica os efeitos e OFF os desliga. Essa escolha só afeta sua tela. O calendário e as regras agrícolas continuam funcionando.
