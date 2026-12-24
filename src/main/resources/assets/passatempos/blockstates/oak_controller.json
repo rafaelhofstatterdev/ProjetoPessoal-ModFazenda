@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "passatempos:block/greenhouse_controller"
+    },
+    "lit=true": {
+      "model": "passatempos:block/greenhouse_controller_on"
+    }
+  }
+}

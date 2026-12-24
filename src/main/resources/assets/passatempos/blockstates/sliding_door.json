@@ -1,0 +1,164 @@
+{
+  "variants": {
+    "facing=north,right=false,slide=0": {
+      "model": "passatempos:block/sliding_door_left_0",
+      "y": 0
+    },
+    "facing=east,right=false,slide=0": {
+      "model": "passatempos:block/sliding_door_left_0",
+      "y": 90
+    },
+    "facing=south,right=false,slide=0": {
+      "model": "passatempos:block/sliding_door_left_0",
+      "y": 180
+    },
+    "facing=west,right=false,slide=0": {
+      "model": "passatempos:block/sliding_door_left_0",
+      "y": 270
+    },
+    "facing=north,right=false,slide=1": {
+      "model": "passatempos:block/sliding_door_left_1",
+      "y": 0
+    },
+    "facing=east,right=false,slide=1": {
+      "model": "passatempos:block/sliding_door_left_1",
+      "y": 90
+    },
+    "facing=south,right=false,slide=1": {
+      "model": "passatempos:block/sliding_door_left_1",
+      "y": 180
+    },
+    "facing=west,right=false,slide=1": {
+      "model": "passatempos:block/sliding_door_left_1",
+      "y": 270
+    },
+    "facing=north,right=false,slide=2": {
+      "model": "passatempos:block/sliding_door_left_2",
+      "y": 0
+    },
+    "facing=east,right=false,slide=2": {
+      "model": "passatempos:block/sliding_door_left_2",
+      "y": 90
+    },
+    "facing=south,right=false,slide=2": {
+      "model": "passatempos:block/sliding_door_left_2",
+      "y": 180
+    },
+    "facing=west,right=false,slide=2": {
+      "model": "passatempos:block/sliding_door_left_2",
+      "y": 270
+    },
+    "facing=north,right=false,slide=3": {
+      "model": "passatempos:block/sliding_door_left_3",
+      "y": 0
+    },
+    "facing=east,right=false,slide=3": {
+      "model": "passatempos:block/sliding_door_left_3",
+      "y": 90
+    },
+    "facing=south,right=false,slide=3": {
+      "model": "passatempos:block/sliding_door_left_3",
+      "y": 180
+    },
+    "facing=west,right=false,slide=3": {
+      "model": "passatempos:block/sliding_door_left_3",
+      "y": 270
+    },
+    "facing=north,right=false,slide=4": {
+      "model": "passatempos:block/sliding_door_left_4",
+      "y": 0
+    },
+    "facing=east,right=false,slide=4": {
+      "model": "passatempos:block/sliding_door_left_4",
+      "y": 90
+    },
+    "facing=south,right=false,slide=4": {
+      "model": "passatempos:block/sliding_door_left_4",
+      "y": 180
+    },
+    "facing=west,right=false,slide=4": {
+      "model": "passatempos:block/sliding_door_left_4",
+      "y": 270
+    },
+    "facing=north,right=true,slide=0": {
+      "model": "passatempos:block/sliding_door_right_0",
+      "y": 0
+    },
+    "facing=east,right=true,slide=0": {
+      "model": "passatempos:block/sliding_door_right_0",
+      "y": 90
+    },
+    "facing=south,right=true,slide=0": {
+      "model": "passatempos:block/sliding_door_right_0",
+      "y": 180
+    },
+    "facing=west,right=true,slide=0": {
+      "model": "passatempos:block/sliding_door_right_0",
+      "y": 270
+    },
+    "facing=north,right=true,slide=1": {
+      "model": "passatempos:block/sliding_door_right_1",
+      "y": 0
+    },
+    "facing=east,right=true,slide=1": {
+      "model": "passatempos:block/sliding_door_right_1",
+      "y": 90
+    },
+    "facing=south,right=true,slide=1": {
+      "model": "passatempos:block/sliding_door_right_1",
+      "y": 180
+    },
+    "facing=west,right=true,slide=1": {
+      "model": "passatempos:block/sliding_door_right_1",
+      "y": 270
+    },
+    "facing=north,right=true,slide=2": {
+      "model": "passatempos:block/sliding_door_right_2",
+      "y": 0
+    },
+    "facing=east,right=true,slide=2": {
+      "model": "passatempos:block/sliding_door_right_2",
+      "y": 90
+    },
+    "facing=south,right=true,slide=2": {
+      "model": "passatempos:block/sliding_door_right_2",
+      "y": 180
+    },
+    "facing=west,right=true,slide=2": {
+      "model": "passatempos:block/sliding_door_right_2",
+      "y": 270
+    },
+    "facing=north,right=true,slide=3": {
+      "model": "passatempos:block/sliding_door_right_3",
+      "y": 0
+    },
+    "facing=east,right=true,slide=3": {
+      "model": "passatempos:block/sliding_door_right_3",
+      "y": 90
+    },
+    "facing=south,right=true,slide=3": {
+      "model": "passatempos:block/sliding_door_right_3",
+      "y": 180
+    },
+    "facing=west,right=true,slide=3": {
+      "model": "passatempos:block/sliding_door_right_3",
+      "y": 270
+    },
+    "facing=north,right=true,slide=4": {
+      "model": "passatempos:block/sliding_door_right_4",
+      "y": 0
+    },
+    "facing=east,right=true,slide=4": {
+      "model": "passatempos:block/sliding_door_right_4",
+      "y": 90
+    },
+    "facing=south,right=true,slide=4": {
+      "model": "passatempos:block/sliding_door_right_4",
+      "y": 180
+    },
+    "facing=west,right=true,slide=4": {
+      "model": "passatempos:block/sliding_door_right_4",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "variants": {
+    "facing=north,profile=window": {
+      "model": "passatempos:block/lattice_glass",
+      "y": 0
+    },
+    "facing=east,profile=window": {
+      "model": "passatempos:block/lattice_glass",
+      "y": 90
+    },
+    "facing=south,profile=window": {
+      "model": "passatempos:block/lattice_glass",
+      "y": 180
+    },
+    "facing=west,profile=window": {
+      "model": "passatempos:block/lattice_glass",
+      "y": 270
+    },
+    "facing=north,profile=low": {
+      "model": "passatempos:block/roof_low",
+      "y": 0
+    },
+    "facing=east,profile=low": {
+      "model": "passatempos:block/roof_low",
+      "y": 90
+    },
+    "facing=south,profile=low": {
+      "model": "passatempos:block/roof_low",
+      "y": 180
+    },
+    "facing=west,profile=low": {
+      "model": "passatempos:block/roof_low",
+      "y": 270
+    },
+    "facing=north,profile=high": {
+      "model": "passatempos:block/roof_high",
+      "y": 0
+    },
+    "facing=east,profile=high": {
+      "model": "passatempos:block/roof_high",
+      "y": 90
+    },
+    "facing=south,profile=high": {
+      "model": "passatempos:block/roof_high",
+      "y": 180
+    },
+    "facing=west,profile=high": {
+      "model": "passatempos:block/roof_high",
+      "y": 270
+    },
+    "facing=north,profile=ridge": {
+      "model": "passatempos:block/roof_ridge",
+      "y": 0
+    },
+    "facing=east,profile=ridge": {
+      "model": "passatempos:block/roof_ridge",
+      "y": 90
+    },
+    "facing=south,profile=ridge": {
+      "model": "passatempos:block/roof_ridge",
+      "y": 180
+    },
+    "facing=west,profile=ridge": {
+      "model": "passatempos:block/roof_ridge",
+      "y": 270
+    },
+    "facing=north,profile=low_end": {
+      "model": "passatempos:block/roof_low_end",
+      "y": 0
+    },
+    "facing=east,profile=low_end": {
+      "model": "passatempos:block/roof_low_end",
+      "y": 90
+    },
+    "facing=south,profile=low_end": {
+      "model": "passatempos:block/roof_low_end",
+      "y": 180
+    },
+    "facing=west,profile=low_end": {
+      "model": "passatempos:block/roof_low_end",
+      "y": 270
+    },
+    "facing=north,profile=high_end": {
+      "model": "passatempos:block/roof_high_end",
+      "y": 0
+    },
+    "facing=east,profile=high_end": {
+      "model": "passatempos:block/roof_high_end",
+      "y": 90
+    },
+    "facing=south,profile=high_end": {
+      "model": "passatempos:block/roof_high_end",
+      "y": 180
+    },
+    "facing=west,profile=high_end": {
+      "model": "passatempos:block/roof_high_end",
+      "y": 270
+    },
+    "facing=north,profile=ridge_end": {
+      "model": "passatempos:block/roof_ridge_end",
+      "y": 0
+    },
+    "facing=east,profile=ridge_end": {
+      "model": "passatempos:block/roof_ridge_end",
+      "y": 90
+    },
+    "facing=south,profile=ridge_end": {
+      "model": "passatempos:block/roof_ridge_end",
+      "y": 180
+    },
+    "facing=west,profile=ridge_end": {
+      "model": "passatempos:block/roof_ridge_end",
+      "y": 270
+    }
+  }
+}

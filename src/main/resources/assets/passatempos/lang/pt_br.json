@@ -1,4 +1,8 @@
 {
+  "block.passatempos.sliding_door": "Painel de porta de correr",
+  "block.passatempos.lattice_glass": "Vidro quadriculado",
+  "block.passatempos.copper_oak_beam": "Viga de carvalho reforçada",
+  "block.passatempos.oak_controller": "Controlador de estufa de carvalho",
   "item.passatempos.glass_bundle": "Pacote de vidro",
   "item.passatempos.glass_crate": "Caixa de vidro",
   "block.passatempos.greenhouse_controller": "Controlador da estufa",
@@ -8,7 +12,7 @@
   "greenhouse.passatempos.unloaded": "Aproxime-se para carregar toda a estufa",
   "greenhouse.passatempos.blocked": "Verifique o espaço e o apoio em %s",
   "greenhouse.passatempos.hint": "Clique no chão da fachada olhando para dentro.",
-  "greenhouse.passatempos.size": "Exterior 13×13×5 • Interior 11×11×4",
+  "greenhouse.passatempos.size": "Exterior 13×13×8 • Interior 11×11×4+",
   "block.passatempos.compost_bin": "Composteira agrícola",
   "item.passatempos.growth_fertilizer": "Adubo de crescimento",
   "item.passatempos.yield_fertilizer": "Adubo de produção",

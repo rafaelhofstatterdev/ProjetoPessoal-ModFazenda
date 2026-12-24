@@ -22,13 +22,13 @@ public final class GreenhouseKit extends Item {
         var origin = ctx.getClickedPos().above();
         var inward = ctx.getHorizontalDirection();
         var plan = new LinkedHashMap<BlockPos, BlockState>();
-        for (var cell : Greenhouse.SHELL) {
+        for (var cell : Greenhouse.OAK_SHELL) {
             var pos = cell.at(origin, inward);
             var state = cell.state(inward);
             if (!level.isInWorldBounds(pos) || !level.getWorldBorder().isWithinBounds(pos) || !level.hasChunkAt(pos)
                 || !level.mayInteract(player, pos) || !player.mayUseItemAt(pos, Direction.UP, ctx.getItemInHand())
                 || !level.isEmptyBlock(pos) || !level.isUnobstructed(null, net.minecraft.world.phys.shapes.Shapes.create(new AABB(pos)))
-                || (cell.part() == Greenhouse.Part.LOWER && !state.canSurvive(level, pos))) {
+                || (cell.part() == Greenhouse.Part.SLIDER && cell.y() == 0 && !level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP))) {
                 player.sendOverlayMessage(Component.translatable("greenhouse.passatempos.blocked", pos.toShortString()));
                 return InteractionResult.FAIL;
             }
@@ -45,7 +45,8 @@ public final class GreenhouseKit extends Item {
                 return InteractionResult.FAIL;
             }
         }
-        Greenhouse.inspect(level, origin, level.getBlockState(origin), player);
+        var controller = Greenhouse.controllerAt(origin, inward);
+        Greenhouse.inspect(level, controller, level.getBlockState(controller), player);
         ctx.getItemInHand().consume(1, player);
         return InteractionResult.SUCCESS;
     }

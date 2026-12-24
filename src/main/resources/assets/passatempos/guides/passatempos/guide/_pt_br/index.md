@@ -122,10 +122,20 @@ Clique na terra arada ou na planta com o adubo. O solo aceita um tipo por vez at
 
 ## Estufa agrícola
 
-Faça quatro caixas de vidro. Cada caixa usa nove pacotes e cada pacote usa nove blocos de vidro comum, totalizando 324 vidros. Para o controlador, coloque três troncos na primeira linha, cobre, redstone e cobre na segunda e uma porta de carvalho entre dois troncos na última. Para montar o kit, coloque o controlador no centro, quatro troncos nos cantos e as caixas nos espaços restantes.
+A nova estufa tem estrutura de carvalho reforçada com cobre, vidro quadriculado e telhado de duas águas. Estufas de teto plano continuam usando as peças e o controlador originais.
 
-Fique do lado de fora e olhe para onde a horta deve se estender. Clique na face superior do chão no meio da fachada. O controlador nasce sobre o bloco clicado e a porta fica um bloco à direita, sobre chão firme. Deixe seis blocos livres de cada lado e doze à frente para a construção. A estrutura mede 13×13 por fora e cinco blocos de altura. Só as paredes e o teto precisam estar livres. A área interna de 11×11 tem quatro blocos de altura e comporta um aspersor central. O kit preserva as plantas e não cria o piso.
+### Como fabricar
 
-A luz verde indica 25% a mais de tentativas de crescimento natural nas nove culturas plantadas no piso. Estrelas e adubo de crescimento continuam valendo. Uma planta roxa com esse adubo recebe em média 9,375× as tentativas normais. A estufa não acelera o uso de farinha de osso nem dispensa luz.
+Faça quatro caixas de vidro. Cada caixa usa nove pacotes de nove vidros comuns. Para as vigas, cerque uma barra de cobre com oito tábuas de carvalho. Para o vidro quadriculado, cerque uma tábua de carvalho com oito vidros comuns.
 
-Se a luz ficar vermelha, clique no controlador para localizar a primeira peça ausente. Repare com vidro comum ou colorido, tábuas ou uma porta de dois blocos de altura. A porta pode ficar aberta. O controlador verifica a estrutura a cada segundo. Ao recolocá-lo, olhe para dentro da estufa.
+Para os painéis da porta, coloque um vidro quadriculado entre duas vigas e, logo abaixo, uma barra de cobre entre dois vidros quadriculados. Para o controlador de carvalho, coloque uma lâmpada de redstone no centro, redstone dos dois lados, barras de cobre acima e abaixo e vigas nos cantos.
+
+Monte o kit com o controlador de carvalho no centro, quatro caixas de vidro ao redor, duas vigas nos cantos superiores e dois painéis da porta nos cantos inferiores.
+
+### Montagem e reparo
+
+De fora, olhe para dentro da horta. Clique no chão no centro da fachada. Esse bloco e o da direita precisam de superfície firme para a porta dupla. Reserve seis blocos de cada lado e doze à frente. O exterior ocupa 13×13 e chega a oito blocos de altura. Deixe livres as paredes e o telhado. Os 11×11 internos têm pelo menos quatro blocos livres e comportam um aspersor central. O kit preserva as plantas e não cria o piso.
+
+A porta abre ao se aproximar por qualquer lado. A luz verde indica 25% a mais de tentativas de crescimento natural nas nove culturas plantadas no piso. Uma planta roxa com adubo de crescimento recebe em média 9,375× as tentativas normais. O bônus não afeta a farinha de osso nem dispensa luz.
+
+Se a luz ficar vermelha, clique no controlador à esquerda da entrada. Ele indica a primeira peça ausente e verifica a estrutura a cada segundo. Se faltar o controlador, recoloque-o primeiro, olhando para dentro. Use vidro quadriculado nas paredes e no telhado. A inclinação se ajusta à posição. Cada folha da porta usa dois painéis de correr, um sobre o outro.
