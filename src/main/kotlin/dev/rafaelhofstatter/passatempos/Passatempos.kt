@@ -46,12 +46,15 @@ class Passatempos(bus: IEventBus) {
 
     init {
         items.register(bus)
+        SeedShop.register(bus)
         components.register(bus)
         CropLootModifier.register(bus)
         bus.addListener(BuildCreativeModeTabContentsEvent::class.java, ::addSeeds)
     }
 
     private fun addSeeds(event: BuildCreativeModeTabContentsEvent) {
+        if (event.tabKey == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(SeedShop.BAG.get())
+        if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.STALL.get())
         if (event.tabKey != CreativeModeTabs.NATURAL_BLOCKS) return
 
         for (item in seeds) {

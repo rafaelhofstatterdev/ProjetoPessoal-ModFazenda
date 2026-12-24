@@ -5,5 +5,19 @@
   "passatempos.growth": "Crescimento: %s%%",
   "config.jade.plugin_passatempos.wheat": "Qualidade das plantações",
   "item.passatempos.carrot_seeds": "Sementes de cenoura",
-  "item.passatempos.potato_seeds": "Sementes de batata"
+  "item.passatempos.potato_seeds": "Sementes de batata",
+  "item.passatempos.seed_bag": "Bolsa de sementes",
+  "block.passatempos.seed_stall": "Banca de sementes",
+  "passatempos.bag.select": "Botão direito para selecionar",
+  "passatempos.stall.price": "1 esmeralda por semente cinza",
+  "passatempos.stall.full": "Sem espaço no inventário",
+  "passatempos.stall.no_emerald": "Você precisa de uma esmeralda",
+  "passatempos.bag.hint": "Use para abrir ou plantar na terra arada",
+  "passatempos.bag.active": "Plantio: %s",
+  "passatempos.stall.0": "Trigo",
+  "passatempos.stall.1": "Beterraba",
+  "passatempos.stall.2": "Cenoura",
+  "passatempos.stall.3": "Batata",
+  "passatempos.bag.empty": "Nenhuma semente selecionada",
+  "passatempos.stall.balance": "Esmeraldas disponíveis: %s"
 }

@@ -7,6 +7,8 @@ item_ids:
   - minecraft:beetroot_seeds
   - passatempos:carrot_seeds
   - passatempos:potato_seeds
+  - passatempos:seed_bag
+  - passatempos:seed_stall
 ---
 
 # Seed quality
@@ -22,6 +24,16 @@ In Creative mode, search for seeds. Place the three variants side by side on you
 - Gray marks ordinary seeds, including seeds from existing worlds.
 - Yellow marks improved seeds.
 - Purple marks exceptional seeds.
+
+## Seed stall
+
+Place three wool blocks across the top of a crafting table, an emerald between two planks in the middle and three planks along the bottom. Place the stall and right-click it. Each click on a crop buys one gray seed for one emerald.
+
+## Seed bag
+
+Put string in both top corners, leather on both sides of the middle row and three leather across the bottom. Use the bag in the air to open its 27 slots. Shift-click to transfer seeds. The bag groups stacks by crop and quality.
+
+Right-click a stack to select it. Hold the bag and right-click farmland to plant. Sneak to open the bag on farmland. When the selected variety runs out, choose another to continue.
 
 ## Try it
 
