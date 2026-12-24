@@ -2,6 +2,7 @@
   "values": [
     "passatempos:seed_stall",
     "passatempos:sales_box",
-    "passatempos:compost_bin"
+    "passatempos:compost_bin",
+    "passatempos:greenhouse_controller"
   ]
 }
