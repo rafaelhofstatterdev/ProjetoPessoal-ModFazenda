@@ -18,4 +18,4 @@ In Creative mode, search for wheat seeds. Place the three variants side by side 
 
 Split a stack of yellow seeds. The two halves can merge again. Try combining yellow and purple seeds and they will stay in separate stacks. Store them in a chest and reopen the world to check their stars.
 
-This preview tracks quality in the inventory. Planting consumes the seed and the crop grows as ordinary wheat. Keep a sample of each color to compare.
+Plant one seed of each color and let the wheat mature. You can also use bone meal. Harvested seeds keep the star of the seed you planted, even after you leave and reopen the world. The wheat itself stays ordinary.
