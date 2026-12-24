@@ -1,6 +1,10 @@
 package dev.rafaelhofstatter.passatempos;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.StateDefinition;
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -33,11 +37,32 @@ public final class CornBlock extends Garden.Vegetable {
         };
     }
 
-    private boolean supported(LevelReader level, BlockPos pos) {
-        if (species.equals("corn")) return true;
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(HORIZONTAL_FACING);
+    }
+
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext context) {
+        return orient(defaultBlockState(), context.getLevel(), context.getClickedPos());
+    }
+
+    private BlockState orient(BlockState state, LevelReader level, BlockPos pos) {
+        if (species.equals("corn") || !state.is(this)) return state;
+        if (upper) {
+            var below = level.getBlockState(pos.below());
+            return below.is(base()) ? state.setValue(HORIZONTAL_FACING, below.getValue(HORIZONTAL_FACING)) : state;
+        }
+        var direction = supportDirection(level, pos);
+        return direction == null ? state : state.setValue(HORIZONTAL_FACING, direction);
+    }
+
+    private Direction supportDirection(LevelReader level, BlockPos pos) {
+
         for (var dir : Direction.Plane.HORIZONTAL)
-            if (level.getBlockState(pos.relative(dir)).is(Garden.TRELLIS.get())) return true;
-        return false;
+            if (level.getBlockState(pos.relative(dir)).is(Garden.TRELLIS.get())) return dir;
+        return null;
     }
 
     private boolean tall(BlockState state) {
@@ -71,13 +96,14 @@ public final class CornBlock extends Garden.Vegetable {
         var base = level.getBlockState(pos);
         if (base.is(this) && tall(base) && room(level, pos)) {
             level.setBlockAndUpdate(pos.above(), top().getStateForAge(getAge(base))
+                .setValue(HORIZONTAL_FACING, base.getValue(HORIZONTAL_FACING))
                 .setValue(CropQuality.PROPERTY, base.getValue(CropQuality.PROPERTY)));
         }
     }
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        if (!upper) return supported(level, pos) && super.canSurvive(state, level, pos);
+        if (!upper) return (species.equals("corn") || supportDirection(level, pos) != null) && super.canSurvive(state, level, pos);
         var base = level.getBlockState(pos.below());
         return base.is(base()) && tall(base);
     }
@@ -88,7 +114,7 @@ public final class CornBlock extends Garden.Vegetable {
             Direction side, BlockPos other, BlockState neighbor, RandomSource random) {
         if (!upper && side == Direction.UP && tall(state) && !neighbor.is(top()))
             return Blocks.AIR.defaultBlockState();
-        return super.updateShape(state, level, ticks, pos, side, other, neighbor, random);
+        return orient(super.updateShape(state, level, ticks, pos, side, other, neighbor, random), level, pos);
     }
 
     @Override

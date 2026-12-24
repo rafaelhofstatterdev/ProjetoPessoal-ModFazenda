@@ -1,0 +1,27 @@
+---
+navigation:
+  title: Oak Greenhouse Controller
+  icon: passatempos:oak_controller
+  parent: passatempos:greenhouse.md
+item_ids:
+  - passatempos:oak_controller
+---
+
+# Oak Greenhouse Controller
+
+Stand outside facing the garden. Aim at the top of the ground in the middle of the front wall. The door needs solid support there and one block to the right. Leave six blocks on each side and twelve ahead. The exterior measures 13×13 and reaches eight blocks high. The 11×11 interior fits a central sprinkler. Construction preserves crops and does not create a floor.
+
+Hold the blueprint to preview the greenhouse. Green means the site is clear. Red highlights obstacles. The panel compares your inventory with the required parts. Right-click to pin the preview. Step back to inspect it. Sneak and click to unpin or right-click again without sneaking to build.
+
+In survival, confirmation consumes the blueprint and reserves all parts at once. The controller appears first and the greenhouse builds from base to roof in 15 seconds. Keep the site loaded. If blocked, click the controller to locate the obstruction and remove it to resume. Breaking the controller cancels construction and returns unused parts.
+
+Approach from either side to open the door. A green light adds 25% more natural growth attempts to all 17 crops at floor level. Purple crops with Growth Fertilizer average 9.375× normal attempts. The greenhouse still requires light and does not increase bone meal effects.
+
+If the light turns red, click the controller to the left of the entrance to locate the first missing piece. It checks once per second. Replace a missing controller first, facing inward. Lattice glass automatically adjusts to walls and roof slopes. Each sliding leaf takes two door panels stacked vertically.
+
+<Recipe id="passatempos:oak_controller" />
+
+## See also
+
+- [Architecture Desk](drawing_desk.md)
+- [Greenhouse](greenhouse.md)

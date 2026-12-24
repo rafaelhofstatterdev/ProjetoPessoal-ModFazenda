@@ -18,3 +18,9 @@ Estas regras se aplicam a todas as tarefas neste repositório.
 - Em discussões exclusivamente conceituais, sem arquivos alterados, mantenha a discussão no chat até que Rafael solicite registrar uma decisão no repositório.
 - Ao concluir qualquer tarefa ou etapa de planejamento, apresente cinco opções distintas, concretas e relevantes de próximos passos para o projeto. Antes de desenvolver a opção escolhida, faça perguntas interativas sobre as decisões necessárias.
 - Utilize o GitHub CLI (`gh`) para operações no GitHub.
+
+## GuideME como wiki completa do Passatempos
+
+- Toda entrega que adicionar, alterar ou remover conteúdo deve atualizar o GuideME na mesma branch, em português do Brasil e inglês. Documente inclusive mecânicas sem item ou receita, controles, requisitos, obtenção, fabricação, montagem, funcionamento, usos, bônus, limitações, automação e solução de problemas aplicáveis.
+- Mantenha os primeiros passos e os capítulos por tema. Cada cultivo, equipamento e estrutura deve ter página própria, ícone, vínculos de itens e links relacionados. Inclua receitas visuais para todas as receitas e cenas 3D para montagens quando aplicáveis. Explique processos especiais passo a passo.
+- Execute GuideCoverageTest pelo build e confira no jogo as páginas afetadas. Atualize as verificações ao introduzir novos formatos de itens ou receitas. Revise a precisão dos dois textos mesmo quando os testes passarem.

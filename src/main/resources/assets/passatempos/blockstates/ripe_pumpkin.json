@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "minecraft:block/pumpkin"
+      "model": "passatempos:block/ripe_pumpkin"
     }
   }
 }

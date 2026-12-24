@@ -1,0 +1,26 @@
+---
+navigation:
+  title: Caixa de vendas
+  icon: passatempos:sales_box
+  parent: passatempos:tools.md
+item_ids:
+  - passatempos:sales_box
+---
+
+# Caixa de vendas
+
+Coloque um baú no centro da bancada, uma esmeralda logo abaixo e tábuas nos outros sete espaços. A caixa vende automaticamente cada lote completo da mesma espécie e qualidade por uma esmeralda.
+
+- 16 produtos crus da mesma cultura, ou 32 para cenoura e batata.
+- 8 milhos assados ou 2 saladas de hortaliças.
+- 32 sementes cinzas, 8 amarelas ou 2 roxas.
+
+As sobras ficam na caixa. Quando o pagamento atingir 64 esmeraldas, retire algumas para retomar as vendas. Use funis em cima ou nas laterais para abastecer e um funil embaixo para recolher as esmeraldas.
+
+<Recipe id="passatempos:sales_box" />
+
+## Veja também
+
+- [Banca de sementes](seed_stall.md)
+- [Cozinha](kitchen.md)
+- [Equipamentos e comércio](tools.md)

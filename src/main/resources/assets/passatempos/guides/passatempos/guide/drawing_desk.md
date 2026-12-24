@@ -1,0 +1,25 @@
+---
+navigation:
+  title: Architecture Desk
+  icon: passatempos:drawing_desk
+  parent: passatempos:greenhouse.md
+item_ids:
+  - passatempos:drawing_desk
+---
+
+# Architecture Desk
+
+Click the greenhouse thumbnail to enlarge it. Drag horizontally to rotate or vertically to tilt. Scroll to zoom. Adjusting the camera pauses automatic rotation. Use Resume rotation to restart it or Reset view to restore the initial angle and distance. Back and Esc return to the desk.
+
+Craft the architecture desk with two paper and one leather on top, three planks in the middle and planks in both bottom corners. Store all 391 parts in the desk. Bring four paper and an ink sac and press Craft to collect the blueprint and parts. Leave room for ten stacks. Surround a copper ingot with eight oak planks for beams. Surround an oak plank with eight glass blocks for lattice glass.
+
+For door panels, place lattice glass between two beams, then a copper ingot between two lattice glass blocks below. For the oak controller, place a redstone lamp in the center, redstone dust on both sides, copper ingots above and below, and beams in the corners.
+
+Bring 128 copper-braced oak beams, 258 lattice glass, 4 sliding door panels and 1 oak greenhouse controller. These are the finished parts installed in the structure.
+
+<Recipe id="passatempos:drawing_desk" />
+
+## See also
+
+- [Greenhouse Blueprint](greenhouse_plan.md)
+- [Greenhouse](greenhouse.md)
