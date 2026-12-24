@@ -10,6 +10,10 @@ item_ids:
 
 # Arroz
 
+**Verão** · [Calendário agrícola](wall_calendar.md)
+
+Fora dessas épocas, o crescimento pausa ao ar livre. Uma estufa completa permite cultivar o ano inteiro.
+
 Compre uma semente cinza por uma esmeralda na banca. Outra opção é quebrar a versão silvestre sobre a grama em regiões novas.
 
 Para três canteiros alagados, coloque um balde de água entre duas tábuas e três blocos de terra na linha de baixo. Plante o arroz nesse canteiro. Ele mantém a água e aceita adubo.

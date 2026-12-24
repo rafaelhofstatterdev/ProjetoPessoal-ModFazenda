@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "passatempos:block/wall_calendar",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "passatempos:block/wall_calendar",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "passatempos:block/wall_calendar",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "passatempos:block/wall_calendar",
+      "y": 270
+    }
+  }
+}

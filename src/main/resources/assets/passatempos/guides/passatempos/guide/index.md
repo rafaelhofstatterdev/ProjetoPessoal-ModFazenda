@@ -6,7 +6,7 @@ navigation:
 
 # Getting started
 
-1. Break grass for wheat seeds. Use a hoe on dirt near water.
+1. In spring or autumn, break grass for wheat seeds. Use a hoe on dirt near water.
 2. Right-click to plant. Provide light and aim at the crop to check for 100% growth.
 3. Break ripe wheat. Save the best seeds for planting and sell 16 wheat for one emerald.
 
@@ -19,6 +19,7 @@ navigation:
   <Block id="minecraft:wheat" p:age="7" x="2" y="1" z="0" />
 </GameScene>
 
+- [Farm Calendar](wall_calendar.md)
 - [Crops](crops.md)
 - [Stars and evolution](quality.md)
 - [Equipment and trade](tools.md)

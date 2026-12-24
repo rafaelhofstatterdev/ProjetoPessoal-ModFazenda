@@ -7,6 +7,7 @@ navigation:
 
 # Equipment and trade
 
+- [Farm Calendar](wall_calendar.md)
 - [Seed Stall](seed_stall.md)
 - [Seed Bag](seed_bag.md)
 - [Copper Watering Can](watering_can.md)

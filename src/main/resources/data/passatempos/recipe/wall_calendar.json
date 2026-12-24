@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OCO",
+    "PPP",
+    "O O"
+  ],
+  "key": {
+    "O": "minecraft:oak_planks",
+    "C": "minecraft:copper_ingot",
+    "P": "minecraft:paper"
+  },
+  "result": {
+    "id": "passatempos:wall_calendar"
+  }
+}

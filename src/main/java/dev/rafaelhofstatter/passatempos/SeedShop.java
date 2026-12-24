@@ -22,6 +22,10 @@ public final class SeedShop {
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
     private static final DeferredRegister.DataComponents DATA = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ID);
 
+    public static final DeferredBlock<WallCalendar> CALENDAR = BLOCKS.registerBlock("wall_calendar", WallCalendar::new);
+    static final DeferredHolder<MenuType<?>, MenuType<WallCalendar.Menu>> CALENDAR_MENU = MENUS.register("wall_calendar",
+        () -> new MenuType<>((id, inv) -> new WallCalendar.Menu(id, ContainerLevelAccess.NULL), FeatureFlags.DEFAULT_FLAGS));
+
     public static final DeferredBlock<SeedStall> STALL = BLOCKS.registerBlock("seed_stall", SeedStall::new);
     public static final DeferredItem<SeedBag> BAG = ITEMS.registerItem("seed_bag", SeedBag::new);
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SELECTED =
@@ -49,6 +53,7 @@ public final class SeedShop {
     }
 
     public static void register(IEventBus bus) {
+        ITEMS.registerSimpleBlockItem(CALENDAR);
         ITEMS.registerSimpleBlockItem(STALL);
         ITEMS.registerSimpleBlockItem(BOX);
         ITEMS.registerSimpleBlockItem(DESK);

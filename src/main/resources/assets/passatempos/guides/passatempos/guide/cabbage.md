@@ -10,6 +10,10 @@ item_ids:
 
 # Cabbage
 
+**Autumn / Winter** · [Farm Calendar](wall_calendar.md)
+
+Outdoor growth pauses outside this window. A complete greenhouse allows year-round growth.
+
 Buy a gray seed for one emerald at the stall. Alternatively, break the wild plant on grass in newly generated areas.
 
 Use seeds on farmland.

@@ -7,6 +7,8 @@ navigation:
 
 # Greenhouse
 
+With the green light on, all 17 crops grow year-round with 25% more natural growth attempts. If the structure is incomplete, check the [Farm Calendar](wall_calendar.md).
+
 The new greenhouse has copper-braced oak beams, lattice glass and a gable roof.
 
 - [Architecture Desk](drawing_desk.md)

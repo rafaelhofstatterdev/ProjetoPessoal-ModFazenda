@@ -9,6 +9,8 @@ item_ids:
 
 # Banca de sementes
 
+O fundo verde-claro destaca as culturas da estação atual. Você pode comprar todas as sementes em qualquer época. Consulte o [Calendário agrícola](wall_calendar.md).
+
 Na bancada de trabalho, coloque três lãs na primeira linha, uma esmeralda entre duas tábuas na segunda e três tábuas na última. Coloque a banca no mundo e clique nela com o botão direito. Cada clique em uma cultura compra uma semente cinza por uma esmeralda.
 
 <Recipe id="passatempos:seed_stall" />

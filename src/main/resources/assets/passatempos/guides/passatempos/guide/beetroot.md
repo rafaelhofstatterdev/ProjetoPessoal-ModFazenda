@@ -10,6 +10,10 @@ item_ids:
 
 # Beetroot
 
+**Autumn / Winter** · [Farm Calendar](wall_calendar.md)
+
+Outdoor growth pauses outside this window. A complete greenhouse allows year-round growth.
+
 Buy a gray seed for one emerald at the stall. You can also harvest village crops.
 
 Use seeds on farmland.

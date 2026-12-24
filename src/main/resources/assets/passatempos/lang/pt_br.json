@@ -157,5 +157,12 @@
   "item.passatempos.vegetable_salad": "Salada de hortaliças",
   "passatempos.plant.rice": "Plante no canteiro alagado",
   "passatempos.plant.trellis": "Exige treliça ao lado e espaço acima",
-  "passatempos.plant.pumpkin": "Deixe espaço ao lado para a abóbora"
+  "passatempos.plant.pumpkin": "Deixe espaço ao lado para a abóbora",
+  "passatempos.season.0": "Primavera",
+  "passatempos.season.1": "Verão",
+  "passatempos.season.2": "Outono",
+  "passatempos.season.3": "Inverno",
+  "block.passatempos.wall_calendar": "Calendário agrícola",
+  "passatempos.date": "%s  •  Dia %s/14",
+  "passatempos.shelter": "Estufa completa • Todas as estações • +25%"
 }

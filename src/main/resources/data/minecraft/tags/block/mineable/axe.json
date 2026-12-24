@@ -6,6 +6,7 @@
     "passatempos:oak_controller",
     "passatempos:copper_oak_beam",
     "passatempos:sliding_door",
-    "passatempos:drawing_desk"
+    "passatempos:drawing_desk",
+    "passatempos:wall_calendar"
   ]
 }

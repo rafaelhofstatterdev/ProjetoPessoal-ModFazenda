@@ -157,5 +157,12 @@
   "item.passatempos.vegetable_salad": "Vegetable Salad",
   "passatempos.plant.rice": "Plant in a flooded rice bed",
   "passatempos.plant.trellis": "Requires an adjacent trellis and room above",
-  "passatempos.plant.pumpkin": "Leave space beside the vine for a pumpkin"
+  "passatempos.plant.pumpkin": "Leave space beside the vine for a pumpkin",
+  "passatempos.season.0": "Spring",
+  "passatempos.season.1": "Summer",
+  "passatempos.season.2": "Autumn",
+  "passatempos.season.3": "Winter",
+  "block.passatempos.wall_calendar": "Farm Calendar",
+  "passatempos.date": "%s  •  Day %s/14",
+  "passatempos.shelter": "Complete greenhouse • All seasons • +25%"
 }

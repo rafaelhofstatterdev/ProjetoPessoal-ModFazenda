@@ -5,6 +5,9 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
+import dev.rafaelhofstatter.passatempos.Seasons;
+import net.minecraft.world.level.LevelReader;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import dev.rafaelhofstatter.passatempos.Dressing;
 import dev.rafaelhofstatter.passatempos.Greenhouse;
 import net.minecraft.world.level.Level;
@@ -31,10 +34,21 @@ abstract class CropBlockMixin {
         }
     }
 
+    @Inject(method = "isValidBonemealTarget", at = @At("HEAD"), cancellable = true)
+    private void passatempos$checkSeason(LevelReader level, BlockPos pos, BlockState state, CallbackInfoReturnable<Boolean> ci) {
+        if (level instanceof ServerLevel server && Seasons.paused(state, server, pos)) ci.setReturnValue(false);
+    }
+
+    @Inject(method = "growCrops", at = @At("HEAD"), cancellable = true)
+    private void passatempos$pauseGrowth(Level level, BlockPos pos, BlockState state, CallbackInfo ci) {
+        if (level instanceof ServerLevel server && Seasons.paused(state, server, pos)) ci.cancel();
+    }
+
     // Repeat the normal light, soil and NeoForge checks for each growth attempt.
     @WrapMethod(method = "randomTick")
     private void passatempos$naturalGrowth(BlockState state, ServerLevel level, BlockPos pos,
                                             RandomSource random, Operation<Void> original) {
+        if (Seasons.paused(state, level, pos)) return;
         int attempts = state.hasProperty(CropQuality.PROPERTY)
             ? state.getValue(CropQuality.PROPERTY).getMultiplier() : 1;
         if (state.hasProperty(CropQuality.PROPERTY)) {
