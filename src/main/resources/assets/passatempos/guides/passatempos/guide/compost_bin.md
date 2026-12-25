@@ -9,7 +9,7 @@ item_ids:
 
 # Farm Composter
 
-Place a regular composter in the center of the crafting grid with planks down both sides and across the bottom. Add four scraps from the 17 crops, gray seeds, poisonous potatoes, roasted corn or vegetable salad. The bars show progress. Finish with one ingredient for four doses.
+Place a regular composter in the center of the crafting grid with planks down both sides and across the bottom. Add four scraps from the 21 crops, gray seeds, poisonous potatoes, roasted corn or vegetable salad. The bars show progress. Finish with one ingredient for four doses.
 
 - Bone meal makes Growth Fertilizer. It increases natural growth attempts and bone meal advancement by 50%.
 - Sugar makes Yield Fertilizer. It increases food output by 50% without multiplying seeds.

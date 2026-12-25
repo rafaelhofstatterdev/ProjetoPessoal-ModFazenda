@@ -15,7 +15,7 @@ Hold the blueprint to preview the greenhouse. Green means the site is clear. Red
 
 In survival, confirmation consumes the blueprint and reserves all parts at once. The controller appears first and the greenhouse builds from base to roof in 15 seconds. Keep the site loaded. If blocked, click the controller to locate the obstruction and remove it to resume. Breaking the controller cancels construction and returns unused parts.
 
-Approach from either side to open the door. A green light adds 25% more natural growth attempts to all 17 crops at floor level. Purple crops with Growth Fertilizer average 9.375× normal attempts. The greenhouse still requires light and does not increase bone meal effects.
+Approach from either side to open the door. A green light adds 25% more natural growth attempts to all 21 crops at floor level. Purple crops with Growth Fertilizer average 9.375× normal attempts. The greenhouse still requires light and does not increase bone meal effects.
 
 If the light turns red, click the controller to the left of the entrance to locate the first missing piece. It checks once per second. Replace a missing controller first, facing inward. Lattice glass automatically adjusts to walls and roof slopes. Each sliding leaf takes two door panels stacked vertically.
 

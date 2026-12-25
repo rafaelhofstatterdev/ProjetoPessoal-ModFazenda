@@ -24,15 +24,15 @@ Você pode plantar e colher em qualquer época. Fora da estação, a planta cons
 
 ## Primavera
 
-[Trigo](wheat.md), [Cenoura](carrot.md), [Batata](potato.md), [Cebola](onion.md), [Alface](lettuce.md), [Feijão](bean.md), [Morango](strawberry.md).
+[Trigo](wheat.md), [Cenoura](carrot.md), [Batata](potato.md), [Cebola](onion.md), [Alface](lettuce.md), [Feijão](bean.md), [Morango](strawberry.md), [Café](coffee.md).
 
 ## Verão
 
-[Milho](corn.md), [Tomate](tomato.md), [Pimentão](bell_pepper.md), [Arroz](rice.md), [Soja](soybean.md), [Feijão](bean.md), [Pepino](cucumber.md), [Berinjela](eggplant.md).
+[Milho](corn.md), [Tomate](tomato.md), [Pimentão](bell_pepper.md), [Arroz](rice.md), [Soja](soybean.md), [Feijão](bean.md), [Pepino](cucumber.md), [Berinjela](eggplant.md), [Algodão](cotton.md), [Café](coffee.md), [Lúpulo](hops.md), [Cana](cane.md).
 
 ## Outono
 
-[Trigo](wheat.md), [Beterraba](beetroot.md), [Cenoura](carrot.md), [Milho](corn.md), [Cebola](onion.md), [Alface](lettuce.md), [Soja](soybean.md), [Berinjela](eggplant.md), [Repolho](cabbage.md), [Abóbora](pumpkin.md).
+[Trigo](wheat.md), [Beterraba](beetroot.md), [Cenoura](carrot.md), [Milho](corn.md), [Cebola](onion.md), [Alface](lettuce.md), [Soja](soybean.md), [Berinjela](eggplant.md), [Repolho](cabbage.md), [Abóbora](pumpkin.md), [Algodão](cotton.md).
 
 ## Inverno
 

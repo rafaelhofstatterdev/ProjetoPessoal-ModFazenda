@@ -36,7 +36,7 @@ class Passatempos(bus: IEventBus) {
         }
         val carrotSeeds = seed("carrot_seeds", Blocks.CARROTS)
         val potatoSeeds = seed("potato_seeds", Blocks.POTATOES)
-        val seeds by lazy { listOf(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, carrotSeeds.get(), potatoSeeds.get()) + Garden.CROPS.map { it.seed().get() } + Items.PUMPKIN_SEEDS }
+        val seeds by lazy { listOf(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS, carrotSeeds.get(), potatoSeeds.get()) + Garden.CROPS.take(12).map { it.seed().get() } + Items.PUMPKIN_SEEDS + Garden.CROPS.drop(12).map { it.seed().get() } }
 
         private val components = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MOD_ID)
         val seedQuality = components.registerComponentType<SeedQuality>("seed_quality") {
@@ -80,9 +80,14 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(Irrigation.CAN.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(Irrigation.SPRINKLER.get())
         if (event.tabKey == CreativeModeTabs.FOOD_AND_DRINKS) {
-            Garden.CROPS.forEach { event.accept(it.produce().get()) }
+            event.accept(Garden.BREW.get())
+            Garden.CROPS.take(12).forEach { event.accept(it.produce().get()) }
             event.accept(Garden.ROASTED.get())
             event.accept(Garden.SALAD.get())
+        }
+        if (event.tabKey == CreativeModeTabs.INGREDIENTS) {
+            Garden.CROPS.drop(12).take(3).forEach { event.accept(it.produce().get()) }
+            event.accept(Garden.ROASTED_COFFEE.get())
         }
         if (event.tabKey != CreativeModeTabs.NATURAL_BLOCKS) return
 

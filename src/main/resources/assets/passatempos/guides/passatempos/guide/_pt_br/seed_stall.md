@@ -15,7 +15,7 @@ Na bancada de trabalho, coloque três lãs na primeira linha, uma esmeralda entr
 
 <Recipe id="passatempos:seed_stall" />
 
-Use as setas para alternar entre as duas páginas. Tenha espaço livre no inventário.
+Use as setas para alternar entre as três páginas. Tenha espaço livre no inventário.
 
 ## Veja também
 

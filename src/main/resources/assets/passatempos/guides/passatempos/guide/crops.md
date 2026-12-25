@@ -9,6 +9,10 @@ navigation:
 
 Select a crop for planting, harvesting and uses.
 
+- [Cane](cane.md)
+- [Hops](hops.md)
+- [Coffee](coffee.md)
+- [Cotton](cotton.md)
 - [Wheat](wheat.md)
 - [Beetroot](beetroot.md)
 - [Carrot](carrot.md)
@@ -31,7 +35,7 @@ Look for wild corn, tomatoes, onions, lettuce and bell peppers on grass blocks i
 
 Plant on farmland and leave two blocks of space for corn. Once ripe, break either half to harvest. Replant all five crops after each harvest.
 
-The second stall page sells rice, soybean, bean, cucumber, strawberry, eggplant, cabbage and pumpkin seeds. Look for wild plants in new chunks. The seed bag accepts all 17 crops and preserves seed quality.
+The second stall page sells rice, soybean, bean, cucumber, strawberry, eggplant, cabbage and pumpkin seeds. Look for wild plants in new chunks. The seed bag accepts all 21 crops and preserves seed quality.
 
 - Place a water bucket between two planks above three dirt blocks to make three flooded rice beds. Rice requires this bed, which retains water and accepts fertilizer.
 - Surround string with eight sticks for four trellises. Place a trellis beside the bean or cucumber plant at its level. Leave one block clear above the plant.

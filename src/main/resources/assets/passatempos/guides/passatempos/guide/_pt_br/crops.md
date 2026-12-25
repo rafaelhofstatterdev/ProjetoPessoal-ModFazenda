@@ -9,6 +9,10 @@ navigation:
 
 Escolha uma cultura para consultar o plantio, a colheita e os usos.
 
+- [Cana](cane.md)
+- [Lúpulo](hops.md)
+- [Café](coffee.md)
+- [Algodão](cotton.md)
 - [Trigo](wheat.md)
 - [Beterraba](beetroot.md)
 - [Cenoura](carrot.md)
@@ -31,7 +35,7 @@ Procure milho, tomate, cebola, alface e pimentão silvestres sobre blocos de gra
 
 Plante na terra arada e deixe dois blocos livres para o milho. Quando amadurecer, quebre a parte de cima ou a de baixo para colher. Replante as sementes após cada colheita das cinco espécies.
 
-A segunda página da banca vende sementes de arroz, soja, feijão, pepino, morango, berinjela, repolho e abóbora. Procure também as versões silvestres em áreas novas do mundo. A bolsa aceita as sementes das 17 culturas e conserva as estrelas.
+A segunda página da banca vende sementes de arroz, soja, feijão, pepino, morango, berinjela, repolho e abóbora. Procure também as versões silvestres em áreas novas do mundo. A bolsa aceita as sementes das 21 culturas e conserva as estrelas.
 
 - Para três canteiros alagados, coloque um balde de água entre duas tábuas e três blocos de terra na linha de baixo. Plante o arroz nesse canteiro. Ele mantém a água e aceita adubo.
 - Para quatro treliças, cerque uma linha com oito gravetos. Coloque uma treliça ao lado da muda de feijão ou pepino, no mesmo nível da planta. Deixe espaço para o segundo bloco acima.

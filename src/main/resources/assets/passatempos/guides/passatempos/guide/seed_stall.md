@@ -15,7 +15,7 @@ Place three wool blocks across the top of a crafting table, an emerald between t
 
 <Recipe id="passatempos:seed_stall" />
 
-Use the arrows to switch between the two pages. Keep a free inventory slot.
+Use the arrows to switch between the three pages. Keep a free inventory slot.
 
 ## See also
 

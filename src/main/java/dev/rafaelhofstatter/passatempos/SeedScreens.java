@@ -121,8 +121,8 @@ public final class SeedScreens {
         @Override
         protected void init() {
             super.init();
-            addRenderableWidget(Button.builder(Component.literal(page == 0 ? "1/2 >" : "< 2/2"), b -> {
-                page = 1 - page;
+            addRenderableWidget(Button.builder(Component.literal((page + 1) + "/3 >"), b -> {
+                page = (page + 1) % 3;
                 rebuildWidgets();
             }).bounds(leftPos + 225, topPos + 113, 55, 16).build());
             for (int i = page * 9; i < Math.min((page + 1) * 9, SeedShop.seeds().size()); i++) {

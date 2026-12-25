@@ -24,7 +24,7 @@ class SeasonsTest {
         val root = File(System.getProperty("passatempos.resources", "src/main/resources"))
             .resolve("assets/passatempos/guides/passatempos/guide")
         val crops = ("wheat beetroot carrot potato corn tomato onion lettuce bell_pepper rice " +
-            "soybean bean cucumber strawberry eggplant cabbage pumpkin").split(" ")
+            "soybean bean cucumber strawberry eggplant cabbage pumpkin cotton coffee hops cane").split(" ")
         assertEquals(crops.size, Seasons.WINDOWS.size)
         assertTrue(Seasons.WINDOWS.all { it in 1..14 })
         for (dir in listOf(root, root.resolve("_pt_br"))) {
@@ -33,7 +33,7 @@ class SeasonsTest {
             assertEquals(4, sections.size)
             for ((season, section) in sections.withIndex()) {
                 val active = crops.indices.filter { Seasons.favorable(it, season) }
-                assertTrue(active.size in 1..10)
+                assertTrue(active.size in 1..12)
                 for ((index, crop) in crops.withIndex()) {
                     assertEquals(index in active, "($crop.md)" in section, "$crop / $season")
                     val window = dir.resolve("$crop.md").readText().substringAfter("**").substringBefore("**")
