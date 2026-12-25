@@ -263,6 +263,14 @@
   "diary.passatempos.seen": "Já provado",
   "diary.passatempos.gain": "+½ coração permanente!",
   "diary.passatempos.next": "Novidades até +½ coração: %s",
-  "diary.passatempos.total": "Provados %s/%s  •  Bônus +%s ♥",
-  "diary.passatempos.legend": "Verde ✓ provado   •   Creme ○ falta provar"
+  "diary.passatempos.all": "Todos",
+  "diary.passatempos.tried": "Provados",
+  "diary.passatempos.missing": "Pendentes",
+  "diary.passatempos.summary": "Minha coleção",
+  "diary.passatempos.count": "Provados %s de %s",
+  "diary.passatempos.hearts": "Bônus +%s ♥",
+  "diary.passatempos.trio": "Próximo meio coração",
+  "diary.passatempos.left": "Faltam: %s",
+  "diary.passatempos.empty": "Nenhum alimento",
+  "diary.passatempos.unavailable": "Página do GuideME indisponível"
 }

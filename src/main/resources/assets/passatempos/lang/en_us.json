@@ -263,6 +263,14 @@
   "diary.passatempos.seen": "Already tasted",
   "diary.passatempos.gain": "+½ heart permanently!",
   "diary.passatempos.next": "New foods until +½ heart: %s",
-  "diary.passatempos.total": "Tasted %s/%s  •  Bonus +%s ♥",
-  "diary.passatempos.legend": "Green ✓ tasted   •   Cream ○ missing"
+  "diary.passatempos.all": "All",
+  "diary.passatempos.tried": "Tasted",
+  "diary.passatempos.missing": "Remaining",
+  "diary.passatempos.summary": "My collection",
+  "diary.passatempos.count": "Tasted %s of %s",
+  "diary.passatempos.hearts": "Bonus +%s ♥",
+  "diary.passatempos.trio": "Next half heart",
+  "diary.passatempos.left": "Foods to go: %s",
+  "diary.passatempos.empty": "No results",
+  "diary.passatempos.unavailable": "GuideME page unavailable"
 }
