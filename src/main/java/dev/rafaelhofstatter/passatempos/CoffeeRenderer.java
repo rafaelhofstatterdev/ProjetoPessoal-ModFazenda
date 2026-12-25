@@ -71,7 +71,7 @@ public final class CoffeeRenderer implements BlockEntityRenderer<CoffeeStation.W
         pose.popPose();
     }
 
-    private static void box(PoseStack pose, SubmitNodeCollector nodes, MovingBlockRenderState part,
+    static void box(PoseStack pose, SubmitNodeCollector nodes, MovingBlockRenderState part,
                             float x,float y,float z,float w,float h,float depth) {
         pose.pushPose();
         pose.translate(x,y,z);

@@ -9,9 +9,11 @@ item_ids:
 
 # Prep Counter
 
-Right-click once per ingredient in any order. All egg colors work. Only ingredients that still allow a recipe are accepted. With an empty hand, right-click to undo the last addition or, when complete, instantly collect the uncooked mix. Take it to the stove.
+Right-click once per ingredient in any order. All egg colors work. Only ingredients that still allow a recipe are accepted. With an empty hand, right-click to undo the last addition or, when complete, start the automatic knife.
 
 Craft at a crafting table. Place the stations anywhere. Use them by hand without hoppers.
+
+The built-in knife chops for one second. No tool is needed. During the cut the ingredients are locked. Stay within six blocks to receive the mix, then use it on the stove. If you leave or disconnect, the mix drops beside the counter. Breaking the counter during the cut returns the ingredients instead.
 
 <Recipe id="passatempos:prep_counter" />
 

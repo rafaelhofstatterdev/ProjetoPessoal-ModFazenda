@@ -13,6 +13,10 @@ Right-click with an uncooked mix, then with one coal or charcoal. The pan cooks 
 
 Craft at a crafting table. Place the stations anywhere. Use them by hand without hoppers.
 
+Flames, rising steam and movement in the pan indicate cooking. Listen for a low crackle with bubbles for soup or rice and beans, and sizzling for other dishes. A final puff of steam and a chime signal that the serving is ready.
+
+In Mods → Passatempos → Config, set Kitchen particles and Kitchen sounds separately. Both start at SOFT. Choose STRONG to increase intensity or OFF to disable. Check Minecraft’s Blocks volume if sounds are missing. The knife and pan still move with both options off.
+
 <Recipe id="passatempos:farm_stove" />
 
 [Prep Counter](prep_counter.md)

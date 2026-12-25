@@ -13,6 +13,10 @@ Clique com o botão direito com um preparo e depois com um carvão mineral ou ve
 
 Fabrique na bancada de trabalho. As peças podem ficar separadas. O uso é manual, sem funis.
 
+Chamas, vapor e o movimento na frigideira indicam o cozimento. O fogo crepita baixo. A sopa e o arroz com feijão borbulham. Os outros pratos chiam na frigideira. Uma última nuvem de vapor e um toque suave avisam que o prato ficou pronto.
+
+Em Mods → Passatempos → Configurar, ajuste Partículas da cozinha e Sons da cozinha separadamente. Ambos começam em SOFT (suave). Escolha STRONG para intensificar ou OFF para desligar. Se não ouvir os efeitos, confira o volume de blocos do Minecraft. A faca e a comida continuam se movendo com as duas opções desligadas.
+
 <Recipe id="passatempos:farm_stove" />
 
 [Bancada de preparo](prep_counter.md)

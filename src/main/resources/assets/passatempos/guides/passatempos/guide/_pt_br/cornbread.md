@@ -12,7 +12,7 @@ item_ids:
 
 **1 milho, 1 trigo e 1 ovo**
 
-1. [Bancada de preparo](prep_counter.md) — clique com o botão direito uma vez por ingrediente e depois com a mão vazia para retirar o preparo.
+1. [Bancada de preparo](prep_counter.md) — clique com o botão direito uma vez por ingrediente e depois com a mão vazia para cortar. Aguarde um segundo para receber o preparo.
 2. [Fogão rural](farm_stove.md) — coloque o preparo e depois um carvão mineral ou vegetal. Após 8 segundos, retire com a mão vazia.
 
 Uma porção recupera 7 pontos de fome e até 8,4 de saturação.

@@ -9,9 +9,11 @@ item_ids:
 
 # Bancada de preparo
 
-Clique com o botão direito uma vez por ingrediente, em qualquer ordem. Ovos de todas as cores servem. Só entram ingredientes que ainda permitam uma receita. Com a mão vazia, clique para desfazer a última adição ou, se a receita estiver completa, retirar o preparo instantaneamente. Leve ao fogão.
+Clique com o botão direito uma vez por ingrediente, em qualquer ordem. Ovos de todas as cores servem. Só entram ingredientes que ainda permitam uma receita. Com a mão vazia, clique para desfazer a última adição ou, se a receita estiver completa, acionar a faca automática.
 
 Fabrique na bancada de trabalho. As peças podem ficar separadas. O uso é manual, sem funis.
+
+A faca embutida corta por um segundo. Não precisa equipar uma ferramenta. Os ingredientes ficam travados durante o corte. Fique a até seis blocos para receber o preparo e leve-o ao fogão. Se você se afastar ou sair, o preparo cai junto à bancada. Se quebrar a bancada durante o corte, os ingredientes caem sem virar preparo.
 
 <Recipe id="passatempos:prep_counter" />
 

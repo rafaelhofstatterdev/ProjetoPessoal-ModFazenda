@@ -156,6 +156,8 @@ public final class Rural {
 
     static final class Sample extends BlockEntity {
         final NonNullList<ItemStack> items;
+        long cutUntil;
+        java.util.UUID cook;
         Sample(BlockPos pos, BlockState state) {
             super(TYPE.get(), pos, state);
             items = NonNullList.withSize((state.is(TABLE.get()) || state.is(PREP.get())) ? 4 : 1, ItemStack.EMPTY);
@@ -168,12 +170,16 @@ public final class Rural {
         }
         @Override protected void loadAdditional(ValueInput input) {
             super.loadAdditional(input);
+            cutUntil = input.getLongOr("cutUntil", 0);
+            cook = input.read("cook", net.minecraft.core.UUIDUtil.CODEC).orElse(null);
             items.clear();
             if (items.size() == 1) items.set(0, input.read("sample", ItemStack.CODEC).orElse(ItemStack.EMPTY));
             else ContainerHelper.loadAllItems(input, items);
         }
         @Override protected void saveAdditional(ValueOutput output) {
             super.saveAdditional(output);
+            if (cutUntil != 0) output.putLong("cutUntil", cutUntil);
+            if (cook != null) output.store("cook", net.minecraft.core.UUIDUtil.CODEC, cook);
             if (items.size() > 1) ContainerHelper.saveAllItems(output, items, true);
             else if (!items.getFirst().isEmpty()) output.store("sample", ItemStack.CODEC, items.getFirst());
         }

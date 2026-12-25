@@ -1,6 +1,9 @@
 package dev.rafaelhofstatter.passatempos;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.block.MovingBlockRenderState;
+import net.minecraft.world.level.block.Blocks;
+import static dev.rafaelhofstatter.passatempos.CoffeeRenderer.box;
 import com.mojang.math.Axis;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -24,7 +27,9 @@ public record RuralRenderer(ItemModelResolver resolver) implements BlockEntityRe
         final ItemStackRenderState[] icons = java.util.stream.Stream.generate(ItemStackRenderState::new).limit(4).toArray(ItemStackRenderState[]::new);
         boolean table, cart, stove, prep;
         boolean crate;
-        float angle;
+        float angle, cut, heat;
+        boolean cooking;
+        MovingBlockRenderState blade, handle, rivet;
     }
     @Override public State createRenderState() { return new State(); }
     @Override public void extractRenderState(Rural.Sample sample, State state, float partial, Vec3 camera,
@@ -35,11 +40,49 @@ public record RuralRenderer(ItemModelResolver resolver) implements BlockEntityRe
         state.table = state.stove || state.prep || sample.getBlockState().is(Rural.TABLE.get());
         state.cart = sample.getBlockState().is(Rural.CART.get());
         state.crate = state.cart || sample.getBlockState().is(Rural.CRATE.get());
+        var level = (net.minecraft.client.multiplayer.ClientLevel) sample.getLevel();
+        state.cooking = state.stove && sample.getBlockState().getValue(BlockStateProperties.LIT);
+        state.heat = (level.getGameTime() % 40 + partial) * (float)Math.PI / 20;
+        state.cut = -1;
+        if (state.prep && sample.cutUntil > level.getGameTime()) {
+            state.cut = Math.max(0, 1 - (sample.cutUntil - level.getGameTime() - partial) / Kitchen.CUT_TICKS);
+            state.blade = part(level, state, Blocks.IRON_BLOCK);
+            state.handle = part(level, state, Blocks.DARK_OAK_PLANKS);
+            state.rivet = part(level, state, Blocks.COPPER_BLOCK);
+        }
         state.angle = -sample.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot();
         for (int i = 0; i < sample.items.size(); i++)
             resolver.updateForTopItem(state.icons[i], sample.items.get(i), ItemDisplayContext.ON_SHELF, sample.getLevel(), null, 0);
     }
+    private static MovingBlockRenderState part(net.minecraft.client.multiplayer.ClientLevel level, State s,
+                                               net.minecraft.world.level.block.Block block) {
+        var part = new MovingBlockRenderState();
+        part.blockPos = part.randomSeedPos = s.blockPos;
+        part.blockState = block.defaultBlockState();
+        part.biome = level.getBiome(s.blockPos);
+        part.lightEngine = level.getLightEngine();
+        part.cardinalLighting = level.cardinalLighting();
+        return part;
+    }
+
+    private static void knife(State s, PoseStack pose, SubmitNodeCollector nodes) {
+        float lift = (float)Math.abs(Math.cos(s.cut * Math.PI * 4));
+        pose.pushPose();
+        pose.translate(.5, 1.025 + .28 * lift, .5);
+        pose.mulPose(Axis.YP.rotationDegrees(s.angle));
+        pose.translate(0, 0, (s.cut - .5) * .68);
+        pose.mulPose(Axis.ZP.rotationDegrees(-12 * lift));
+        pose.scale(.0625f,.0625f,.0625f);
+        box(pose,nodes,s.blade,-6,0,-.35f,10,2.6f,.7f);
+        box(pose,nodes,s.blade,-7,.8f,-.35f,1,1.8f,.7f);
+        box(pose,nodes,s.handle,4,1,-.7f,5,1.7f,1.4f);
+        box(pose,nodes,s.rivet,4,1,-.8f,.8f,1.8f,1.6f);
+        box(pose,nodes,s.rivet,7,1.5f,-.75f,.6f,.6f,1.5f);
+        pose.popPose();
+    }
+
     @Override public void submit(State s, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera) {
+        if (s.cut >= 0) knife(s, pose, nodes);
         if (s.table) {
             for (int i = 0; i < 4; i++) {
                 if (s.icons[i].isEmpty()) continue;
@@ -49,6 +92,10 @@ public record RuralRenderer(ItemModelResolver resolver) implements BlockEntityRe
                 boolean flat = bounds.getZsize() < .2;
                 if (s.stove) pose.translate(.5, 1.07, .5);
                 else pose.translate(.25 + (i % 2) * .5, s.prep ? 1.005 : .815, .25 + (i / 2) * .5);
+                if (s.cooking) {
+                    pose.translate(.035 * Math.sin(s.heat * 3), .024 * (1 + Math.sin(s.heat * 6)), 0);
+                    pose.mulPose(Axis.YP.rotationDegrees(5 * (float)Math.sin(s.heat * 2)));
+                }
                 float scale = s.stove ? .64f : .45f;
                 pose.scale(scale,scale,scale);
                 if (flat) pose.mulPose(Axis.XP.rotationDegrees(-90));

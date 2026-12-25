@@ -33,6 +33,7 @@ public final class SeasonalVisuals {
         var builder = new ModConfigSpec.Builder();
         setting = builder.translation("passatempos.configuration.intensity")
             .defineEnum("intensity", Intensity.SOFT);
+        KitchenEffects.configure(builder);
         container.registerConfig(ModConfig.Type.CLIENT, builder.build());
         container.registerExtensionPoint(IConfigScreenFactory.class, (mod, parent) -> new ConfigurationScreen(container, parent));
         NeoForge.EVENT_BUS.addListener(SeasonalVisuals::tick);
