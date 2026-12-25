@@ -244,10 +244,14 @@
   "item.passatempos.berry_pie_mix": "Preparo de torta de morango",
   "kitchen.passatempos.invalid": "Ingrediente incompatível. Use a mão vazia para retirar o último.",
   "kitchen.passatempos.more": "Adicione outro ingrediente ou desfaça com a mão vazia.",
-  "kitchen.passatempos.combine": "Clique com a mão vazia para preparar.",
+  "kitchen.passatempos.combine": "Clique com a mão vazia para cortar por 1 segundo.",
   "kitchen.passatempos.start": "Adicione ingredientes. Consulte Cozinha no GuideME.",
   "kitchen.passatempos.mix": "Coloque um preparo da bancada.",
   "kitchen.passatempos.fuel": "Adicione carvão mineral ou vegetal.",
   "kitchen.passatempos.cooking": "Cozimento de 8 segundos. A comida não queima.",
-  "kitchen.passatempos.ready": "Retire com a mão vazia."
+  "kitchen.passatempos.ready": "Retire com a mão vazia.",
+  "passatempos.configuration.kitchenParticles": "Partículas da cozinha",
+  "passatempos.configuration.kitchenParticles.tooltip": "OFF desliga, SOFT suaviza (padrão) e STRONG intensifica.",
+  "passatempos.configuration.kitchenSounds": "Sons da cozinha",
+  "passatempos.configuration.kitchenSounds.tooltip": "OFF desliga, SOFT suaviza (padrão) e STRONG intensifica."
 }

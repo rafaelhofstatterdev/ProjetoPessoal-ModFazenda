@@ -19,6 +19,17 @@ class KitchenTest {
         }
     }
 
+    @Test fun counterTimingAndStoveSounds() {
+        assertEquals(20, Kitchen.CUT_TICKS)
+        val registry = net.minecraft.core.registries.BuiltInRegistries.ITEM
+        for (dish in Kitchen.MENU) {
+            registry.getOrThrow(registry.getResourceKey(dish.prep().get()).orElseThrow())
+                .bindComponents(net.minecraft.core.component.DataComponents.COMMON_ITEM_COMPONENTS)
+        }
+        val simmer = Kitchen.MENU.filter { Kitchen.boils(net.minecraft.world.item.ItemStack(it.prep().get())) }
+        assertEquals(setOf("garden_soup", "rice_beans"), simmer.map { it.food().id.path }.toSet())
+    }
+
     @Test fun omeletNeedsTwoEggsAndStoveStartsCold() {
         assertNotNull(Kitchen.match(listOf("egg","onion","egg"), true))
         assertNull(Kitchen.match(listOf("egg","onion"), true))

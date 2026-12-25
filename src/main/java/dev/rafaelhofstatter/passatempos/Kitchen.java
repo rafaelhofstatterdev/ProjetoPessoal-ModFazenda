@@ -14,6 +14,7 @@ import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -65,6 +66,7 @@ public class Kitchen extends Rural.Facing implements EntityBlock {
             Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.isEmpty()) return InteractionResult.TRY_WITH_EMPTY_HAND;
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof Rural.Sample work) {
+            if (work.cutUntil != 0) return InteractionResult.CONSUME;
             var inputs = new ArrayList<String>();
             for (var item : work.items) if (!item.isEmpty()) inputs.add(ingredient(item.getItem()));
             inputs.add(ingredient(stack.getItem()));
@@ -84,12 +86,14 @@ public class Kitchen extends Rural.Facing implements EntityBlock {
 
     @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof Rural.Sample work) {
+            if (work.cutUntil != 0) return InteractionResult.CONSUME;
             var inputs = work.items.stream().filter(i -> !i.isEmpty()).map(i -> ingredient(i.getItem())).toList();
             Dish result = match(inputs, true);
             if (result != null) {
-                work.items.clear();
-                work.set(0, ItemStack.EMPTY);
-                player.getInventory().placeItemBackInInventory(new ItemStack(result.prep.get()));
+                work.cook = player.getUUID();
+                work.cutUntil = level.getGameTime() + CUT_TICKS;
+                work.setChanged();
+                level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
             } else if (!inputs.isEmpty()) {
                 int last = inputs.size()-1;
                 var item = work.items.get(last);
@@ -98,6 +102,42 @@ public class Kitchen extends Rural.Facing implements EntityBlock {
             } else hint(player, "start");
         }
         return InteractionResult.SUCCESS;
+    }
+
+    static boolean boils(ItemStack mix) {
+        var dish = Stove.recipe(mix);
+        if (dish == null) return false;
+        String name = dish.food().getId().getPath();
+        return name.equals("garden_soup") || name.equals("rice_beans");
+    }
+
+    static final int CUT_TICKS = 20;
+
+    @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if (type != Rural.TYPE.get()) return null;
+        if (this instanceof Stove) {
+            if (!level.isClientSide() || !state.getValue(LIT)) return null;
+            return (l, pos, s, entity) -> KitchenEffects.heat(l, pos, s, (Rural.Sample) entity);
+        }
+        if (level.isClientSide()) return null;
+        return (l, pos, s, entity) -> finishCut(l, pos, (Rural.Sample) entity);
+    }
+
+    private void finishCut(Level level, BlockPos pos, Rural.Sample work) {
+        if (work.cutUntil == 0 || level.getGameTime() < work.cutUntil) return;
+        var player = work.cook == null ? null : level.getPlayerByUUID(work.cook);
+        work.cook = null;
+        work.cutUntil = 0;
+        var inputs = work.items.stream().filter(i -> !i.isEmpty()).map(i -> ingredient(i.getItem())).toList();
+        Dish result = match(inputs, true);
+        if (result != null) {
+            work.items.clear();
+            var mix = new ItemStack(result.prep.get());
+            if (player != null && player.isAlive() && player.distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(pos)) <= 36)
+                player.getInventory().placeItemBackInInventory(mix);
+            else Block.popResource(level, pos.above(), mix);
+        }
+        work.set(0, work.items.getFirst());
     }
 
     static final class Stove extends Kitchen {
@@ -148,7 +188,15 @@ public class Kitchen extends Rural.Facing implements EntityBlock {
                 Dish dish = recipe(work.items.getFirst());
                 if (dish != null) work.set(0, new ItemStack(dish.food.get()));
                 level.setBlockAndUpdate(pos, state.setValue(LIT, false));
+                if (dish != null) level.blockEvent(pos, this, 1, 0);
             }
+        }
+        @Override protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int event, int data) {
+            if (event == 1) {
+                if (level.isClientSide()) KitchenEffects.finish(level, pos);
+                return true;
+            }
+            return super.triggerEvent(state, level, pos, event, data);
         }
     }
 }

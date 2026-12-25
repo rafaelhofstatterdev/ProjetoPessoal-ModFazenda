@@ -244,10 +244,14 @@
   "item.passatempos.berry_pie_mix": "Uncooked Strawberry Pie",
   "kitchen.passatempos.invalid": "That ingredient does not fit. Empty hand removes the last one.",
   "kitchen.passatempos.more": "Add the next ingredient or undo with an empty hand.",
-  "kitchen.passatempos.combine": "Right-click empty-handed to prepare.",
+  "kitchen.passatempos.combine": "Right-click empty-handed to chop for 1 second.",
   "kitchen.passatempos.start": "Add ingredients. See Kitchen in GuideME.",
   "kitchen.passatempos.mix": "Use a mix from the prep counter.",
   "kitchen.passatempos.fuel": "Add coal or charcoal.",
   "kitchen.passatempos.cooking": "Cooking for 8 seconds. Food never burns.",
-  "kitchen.passatempos.ready": "Collect with an empty hand."
+  "kitchen.passatempos.ready": "Collect with an empty hand.",
+  "passatempos.configuration.kitchenParticles": "Kitchen particles",
+  "passatempos.configuration.kitchenParticles.tooltip": "OFF disables, SOFT is gentle (default), STRONG increases intensity.",
+  "passatempos.configuration.kitchenSounds": "Kitchen sounds",
+  "passatempos.configuration.kitchenSounds.tooltip": "OFF disables, SOFT is gentle (default), STRONG increases intensity."
 }
