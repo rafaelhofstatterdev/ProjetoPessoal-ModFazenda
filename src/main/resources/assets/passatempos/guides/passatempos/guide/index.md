@@ -27,3 +27,4 @@ navigation:
 - [Kitchen](kitchen.md)
 - [Greenhouse](greenhouse.md)
 - [Farm decorations](rural.md)
+- [Food Diary](food_diary.md)

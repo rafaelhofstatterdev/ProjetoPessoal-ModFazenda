@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 
 class KitchenTest {
     @Test fun allDishesCanBePreparedInReverseOrder() {
-        assertEquals(6, Kitchen.MENU.size)
+        assertEquals(8, Kitchen.MENU.size)
         for (dish in Kitchen.MENU) {
             val ingredients = dish.ingredients().reversed()
             assertTrue(ingredients.size in 1..4)

@@ -253,5 +253,16 @@
   "passatempos.configuration.kitchenParticles": "Partículas da cozinha",
   "passatempos.configuration.kitchenParticles.tooltip": "OFF desliga, SOFT suaviza (padrão) e STRONG intensifica.",
   "passatempos.configuration.kitchenSounds": "Sons da cozinha",
-  "passatempos.configuration.kitchenSounds.tooltip": "OFF desliga, SOFT suaviza (padrão) e STRONG intensifica."
+  "passatempos.configuration.kitchenSounds.tooltip": "OFF desliga, SOFT suaviza (padrão) e STRONG intensifica.",
+  "item.passatempos.food_diary": "Diário alimentar",
+  "item.passatempos.strawberry_jam": "Geleia de morango",
+  "item.passatempos.pickles": "Picles de pepino",
+  "item.passatempos.strawberry_jam_mix": "Preparo de geleia",
+  "item.passatempos.pickles_mix": "Preparo de picles",
+  "diary.passatempos.new": "Ainda não provado",
+  "diary.passatempos.seen": "Já provado",
+  "diary.passatempos.gain": "+½ coração permanente!",
+  "diary.passatempos.next": "Novidades até +½ coração: %s",
+  "diary.passatempos.total": "Provados %s/%s  •  Bônus +%s ♥",
+  "diary.passatempos.legend": "Verde ✓ provado   •   Creme ○ falta provar"
 }
