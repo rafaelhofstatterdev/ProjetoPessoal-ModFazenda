@@ -19,7 +19,7 @@ Leftovers stay in the box. At 64 emeralds, collect some to resume sales. Feed pr
 
 In JEI, look up the Sales Box recipes and open the information tab for batch sizes. The same tab on each product shows units per emerald. Check seed star colors before selling. Collect emeralds from the Payment slot.
 
-Per emerald, sell 16 cherries, 8 roasted or ground coffees, 4 filter coffees or 2 special drinks of one kind.
+Per emerald, sell 16 coffee beans, 8 roasted or ground coffees, 4 filter coffees or 2 special drinks of one kind.
 
 <Recipe id="passatempos:sales_box" />
 

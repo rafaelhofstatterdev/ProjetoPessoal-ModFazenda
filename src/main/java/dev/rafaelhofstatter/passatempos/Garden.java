@@ -69,6 +69,8 @@ public final class Garden {
         registerCrop("cotton"), registerCrop("coffee"), registerCrop("hops"), registerCrop("cane"));
     public static final DeferredItem<Item> ROASTED_COFFEE = ITEMS.registerItem("roasted_coffee", Item::new);
     public static final DeferredItem<Item> GROUND = ITEMS.registerItem("ground_coffee", Item::new);
+    public static final DeferredItem<Item> CLAY_CUP = ITEMS.registerItem("clay_cup", Item::new);
+    public static final DeferredItem<Item> CUP = ITEMS.registerItem("coffee_cup", Item::new);
     public static final DeferredItem<Item> BREW = drink("brewed_coffee", MobEffects.SPEED, 60);
     public static final DeferredItem<Item> ESPRESSO = drink("espresso", MobEffects.HASTE, 90);
     public static final DeferredItem<Item> LATTE = drink("latte", MobEffects.JUMP_BOOST, 90);
@@ -79,7 +81,7 @@ public final class Garden {
             new FoodProperties.Builder().nutrition(4).saturationModifier(.5f).alwaysEdible().build(),
             net.minecraft.world.item.component.Consumables.defaultDrink()
                 .onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(
-                    new MobEffectInstance(effect, seconds * 20), 1f)).build()).usingConvertsTo(Items.BOWL)));
+                    new MobEffectInstance(effect, seconds * 20), 1f)).build()).usingConvertsTo(CUP.get())));
     }
 
     static final DeferredBlock<CornBlock> HOPS_TOP = BLOCKS.registerBlock("hops_top", p -> new CornBlock(p.noLootTable(), true, "hops"));

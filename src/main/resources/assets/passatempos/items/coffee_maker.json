@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "passatempos:block/coffee_maker"
+    "model": "passatempos:item/coffee_maker"
   }
 }

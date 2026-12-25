@@ -175,7 +175,7 @@
   "passatempos.stall.18": "Café",
   "block.passatempos.coffee_crop": "Café",
   "block.passatempos.wild_coffee": "Café silvestre",
-  "item.passatempos.coffee": "Cereja de café",
+  "item.passatempos.coffee": "Grão de café",
   "item.passatempos.coffee_seeds": "Sementes de café",
   "passatempos.stall.19": "Lúpulo",
   "block.passatempos.hops_crop": "Lúpulo",
@@ -207,13 +207,15 @@
   "cafe.hint.0": "Carvão • %s torras em reserva • 5 s",
   "cafe.hint.1": "Uma moagem por clique • 2 s",
   "cafe.hint.2": "Água • %s doses em reserva • 4 s",
-  "cafe.slot.cherry": "Cereja",
+  "cafe.slot.bean": "Grão",
   "cafe.slot.fuel": "Carvão",
   "cafe.slot.out": "Saída",
   "cafe.slot.beans": "Torrado",
   "cafe.slot.ground": "Pó",
   "cafe.slot.water": "Água",
-  "cafe.slot.bowl": "Tigela",
+  "cafe.slot.cup": "Xícara",
   "cafe.slot.extra": "Extra",
-  "sales.passatempos.coffee": "Por esmeralda, venda 16 cerejas, 8 cafés torrados ou moídos, 4 coados ou 2 bebidas especiais do mesmo tipo."
+  "sales.passatempos.coffee": "Por esmeralda, venda 16 grãos de café, 8 cafés torrados ou moídos, 4 coados ou 2 bebidas especiais do mesmo tipo.",
+  "item.passatempos.clay_cup": "Xícara de argila crua",
+  "item.passatempos.coffee_cup": "Xícara de cerâmica"
 }
