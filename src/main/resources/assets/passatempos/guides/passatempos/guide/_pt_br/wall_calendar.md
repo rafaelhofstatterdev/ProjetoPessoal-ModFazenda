@@ -40,6 +40,8 @@ Você pode plantar e colher em qualquer época. Fora da estação, a planta cons
 
 ## Cores e partículas
 
-Nos biomas temperados da superfície, a primavera traz verdes claros e pétalas. O verão traz verdes vivos e vaga-lumes. No outono, as copas ficam douradas e soltam folhas. No inverno, a vegetação perde cor e aparecem flocos de neve. Esses efeitos não colocam blocos nem alteram colheitas.
+As cores suaves mudam no primeiro dia da estação nos biomas temperados da superfície. Em dias sem chuva, procure abelhas e borboletas sobre a grama na primavera e no verão. Ao anoitecer no verão, procure vaga-lumes.
+
+Na grama próxima aparecem pétalas na primavera, folhas secas no outono e neve fina no inverno. São efeitos visuais locais. Os insetos não picam, não polinizam e não podem ser capturados. Nada se acumula, ocupa espaço ou altera as colheitas.
 
 Abra Mods → Passatempos → Configurar e entre na configuração do cliente. Selecione a intensidade da ambientação sazonal. SOFT é suave e vem ativado por padrão. STRONG intensifica os efeitos e OFF os desliga. Essa escolha só afeta sua tela. O calendário e as regras agrícolas continuam funcionando.

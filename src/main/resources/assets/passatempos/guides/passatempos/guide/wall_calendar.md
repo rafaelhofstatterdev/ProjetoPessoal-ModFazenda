@@ -40,6 +40,8 @@ Plant and harvest in any season. Out of season, crops retain their stage and sta
 
 ## Colors and particles
 
-Temperate Overworld biomes get light greens and petals in spring, deeper greens and fireflies in summer, golden foliage and falling leaves in autumn, and pale vegetation and snowflakes in winter. These effects never place blocks or change harvests.
+Soft colors change on the first day of each season in temperate Overworld biomes. Look for butterflies and bees over grass on dry spring and summer days. Watch for fireflies after dusk in summer.
+
+Nearby grass shows petals in spring, dry leaves in autumn and thin snow in winter. These are local visual effects. Insects cannot sting, pollinate or be caught. Nothing accumulates, occupies space or affects harvests.
 
 Open Mods → Passatempos → Configure and select the client configuration. Seasonal visuals default to SOFT. Choose STRONG for more pronounced effects or OFF to disable them. This only changes your view. The calendar and crop rules remain active.
