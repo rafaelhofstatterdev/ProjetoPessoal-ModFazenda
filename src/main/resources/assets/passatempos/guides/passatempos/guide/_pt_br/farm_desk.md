@@ -29,7 +29,7 @@ Use as setas inferiores para percorrer os membros e depois os convites pendentes
 
 Membros podem consultar a lista e sair. Para sair de um grupo como fundador, transfira a liderança primeiro. Um fundador sozinho pode encerrar a fazenda, cancelando todos os convites. Confirme apenas se quiser apagar o registro.
 
-O registro é opcional. Não demarca terrenos, não bloqueia construções, não cadastra animais nem compartilha dinheiro. Inventário, descobertas do [Diário alimentar](food_diary.md) e corações permanentes continuam individuais. A mesa não aceita funis.
+O registro é opcional. Não demarca terrenos, não bloqueia construções, não cadastra animais (isso é feito no [galinheiro](coop.md)) nem compartilha dinheiro. Inventário, descobertas do [Diário alimentar](food_diary.md) e corações permanentes continuam individuais. A mesa não aceita funis.
 
 [Primeiros passos](index.md) · [Decoração rural](rural.md)
 

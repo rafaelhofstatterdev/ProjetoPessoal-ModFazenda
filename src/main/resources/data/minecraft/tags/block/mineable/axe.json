@@ -18,6 +18,10 @@
     "passatempos:farm_barrel",
     "passatempos:farm_cart",
     "passatempos:prep_counter",
-    "passatempos:farm_desk"
+    "passatempos:farm_desk",
+    "passatempos:coop_controller",
+    "passatempos:chicken_nest",
+    "passatempos:coop_feeder",
+    "passatempos:egg_basket"
   ]
 }

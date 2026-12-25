@@ -42,6 +42,15 @@ public final class SeedShop {
     static final DeferredHolder<MenuType<?>, MenuType<SalesMenu>> SALES_MENU = MENUS.register("sales_box",
         () -> new MenuType<>((id, inv) -> new SalesMenu(id, inv, new SimpleContainer(28)), FeatureFlags.DEFAULT_FLAGS));
 
+    public static final DeferredBlock<Coop> COOP = BLOCKS.registerBlock("coop_controller", Coop::new);
+    public static final DeferredBlock<Coop> NEST = BLOCKS.registerBlock("chicken_nest", Coop::new);
+    public static final DeferredBlock<Coop> FEED = BLOCKS.registerBlock("coop_feeder", Coop::new);
+    public static final DeferredBlock<Coop> EGGS = BLOCKS.registerBlock("egg_basket", Coop::new);
+    public static final DeferredItem<Blueprint> COOP_PLAN = ITEMS.registerItem("coop_plan", Blueprint::new);
+    static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoopStorage>> COOP_TYPE =
+        TYPES.register("coop", () -> new BlockEntityType<>(CoopStorage::new, COOP.get(), NEST.get(), FEED.get(), EGGS.get()));
+    static final DeferredHolder<MenuType<?>, MenuType<CoopMenu>> COOP_MENU = MENUS.register("coop",
+        () -> IMenuTypeExtension.create((id, inv, buf) -> new CoopMenu(id, buf)));
     public static final DeferredBlock<FarmDesk> ADMIN = BLOCKS.registerBlock("farm_desk", FarmDesk::new);
     static final DeferredHolder<MenuType<?>, MenuType<FarmDesk.Menu>> ADMIN_MENU = MENUS.register("farm_desk",
         () -> IMenuTypeExtension.create((id, inv, buf) -> new FarmDesk.Menu(id, buf)));
@@ -69,6 +78,11 @@ public final class SeedShop {
         ITEMS.registerSimpleBlockItem(BOX);
         ITEMS.registerSimpleBlockItem(DESK);
         ITEMS.registerSimpleBlockItem(ADMIN);
+        List.of(COOP,NEST,FEED,EGGS).forEach(ITEMS::registerSimpleBlockItem);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Coop::death);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(RoostGoal::join);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Coop::sneakOnNest);
+        bus.addListener(Coop::network);
         bus.addListener(FarmDesk::network);
         ITEMS.registerSimpleBlockItem(ROASTER);
         ITEMS.registerSimpleBlockItem(MILL);

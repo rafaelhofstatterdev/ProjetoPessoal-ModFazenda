@@ -19,6 +19,10 @@ Separe 128 vigas reforçadas, 258 vidros quadriculados, 4 painéis de porta de c
 
 <Recipe id="passatempos:drawing_desk" />
 
+## Planta do galinheiro
+
+O botão **Trocar**, no alto, alterna entre a estufa e o [galinheiro](coop.md). As 12 posições de estoque servem para as duas obras, e o custo da [planta](coop_plan.md) também é de quatro papéis e uma bolsa de tinta.
+
 ## Veja também
 
 - [Planta da estufa](greenhouse_plan.md)

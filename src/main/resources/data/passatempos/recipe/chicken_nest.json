@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "OOO"
+  ],
+  "key": {
+    "W": "minecraft:wheat",
+    "O": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "passatempos:chicken_nest",
+    "count": 1
+  }
+}

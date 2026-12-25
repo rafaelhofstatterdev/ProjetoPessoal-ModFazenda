@@ -26,6 +26,7 @@ navigation:
 - [Solo e adubos](soil.md)
 - [Cozinha](kitchen.md)
 - [Estufa](greenhouse.md)
+- [Galinheiro](coop.md)
 - [Decoração rural](rural.md)
 - [Diário alimentar](food_diary.md)
 - [Mesa administrativa](farm_desk.md)

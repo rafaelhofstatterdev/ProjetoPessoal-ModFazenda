@@ -81,7 +81,7 @@ public final class CropLootModifier extends LootModifier {
             var source = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
             var table = context.getQueriedLootTableId().getPath();
             if (source != null && (table.equals("gameplay/chicken_lay") || table.startsWith("shearing/sheep")))
-                loot.forEach(stack -> Livestock.grade(source, stack));
+                loot.removeIf(stack -> Coop.collect(source, Livestock.grade(source, stack)));
         }
         if (state == null) return loot;
         var breaker = context.getOptionalParameter(LootContextParams.THIS_ENTITY);

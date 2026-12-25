@@ -33,6 +33,7 @@ class PassatemposClient(bus: IEventBus, container: net.neoforged.fml.ModContaine
         SeasonalVisuals.register(container)
         bus.addListener(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers::class.java, CoffeeRenderer::register)
         bus.addListener(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers::class.java, RuralRenderer::register)
+        bus.addListener(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers::class.java, CoopRenderer::register)
         bus.addListener(net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent::class.java, GreenhouseRenderer::register)
         bus.addListener(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent::class.java, SeedScreens::register)
         bus.addListener(RegisterItemDecorationsEvent::class.java, ::registerStar)

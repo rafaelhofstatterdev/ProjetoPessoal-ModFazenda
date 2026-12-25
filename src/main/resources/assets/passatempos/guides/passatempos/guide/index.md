@@ -26,6 +26,7 @@ navigation:
 - [Soil and fertilizers](soil.md)
 - [Kitchen](kitchen.md)
 - [Greenhouse](greenhouse.md)
+- [Chicken Coop](coop.md)
 - [Farm decorations](rural.md)
 - [Food Diary](food_diary.md)
 - [Farm Office Desk](farm_desk.md)

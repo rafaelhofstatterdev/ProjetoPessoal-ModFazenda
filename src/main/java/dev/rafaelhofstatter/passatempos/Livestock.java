@@ -38,9 +38,9 @@ public final class Livestock {
         }
         Bond bind(UUID player, FarmRegistry data) {
             if (!equals(NONE) && (!farm || data.exists(owner))) return this;
-            var group = data.current(player);
-            return new Bond(group==null ? player : group.id(), group!=null, points,pet,fed);
+            return new Bond(player,false,points,pet,fed);
         }
+        Bond keptBy(UUID player) { return new Bond(player,false,points,pet,fed); }
         boolean allows(UUID player, FarmRegistry data) {
             if (!farm) return owner.equals(player);
             var group=data.current(player);
@@ -60,7 +60,7 @@ public final class Livestock {
         var type=e.getType();
         return type==EntityType.CHICKEN || type==EntityType.COW || type==EntityType.SHEEP || type==EntityType.GOAT;
     }
-    private static long day(Entity animal) { return Math.floorDiv(animal.level().getOverworldClockTime(),24000L); }
+    static long day(Entity animal) { return Math.floorDiv(animal.level().getOverworldClockTime(),24000L); }
 
     private static void pet(PlayerInteractEvent.EntityInteract event) {
         var player=event.getEntity();
@@ -75,7 +75,9 @@ public final class Livestock {
         var data=FarmDesk.registry(player);
         Bond old=animal.getData(BOND.get());
         Bond bound=old.bind(player.getUUID(),data);
-        if (!bound.allows(player.getUUID(),data)) {
+        var home = data.home(animal.getUUID());
+        var group = data.current(player.getUUID());
+        if (home == null ? !bound.allows(player.getUUID(),data) : group==null || !home.farm().equals(group.id())) {
             player.sendOverlayMessage(Component.translatable("animal.passatempos.other"));
             return;
         }

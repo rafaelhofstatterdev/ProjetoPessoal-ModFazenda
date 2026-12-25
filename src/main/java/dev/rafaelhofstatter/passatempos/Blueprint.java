@@ -36,17 +36,37 @@ public final class Blueprint extends Item {
         });
     }
 
-    static boolean clear(Level level, Greenhouse.Cell cell, BlockPos pos) {
+    /** roof is the greenhouse column of a sloped panel, or null for a full cube preview. */
+    record Step(BlockPos pos, net.minecraft.world.level.block.state.BlockState state, boolean support, Integer roof, boolean frame) {}
+
+    static boolean coop(ItemStack plan) { return plan.is(SeedShop.COOP_PLAN.get()); }
+
+    static List<Step> steps(boolean coop, BlockPos front, Direction inward) {
+        if (coop) {
+            var site = new CoopLayout(front, inward);
+            return CoopLayout.parts(inward).stream().map(p -> new Step(site.at(p.x(), p.y(), p.z()), p.state(),
+                p.y() == 0, null, p.state().is(SeedShop.COOP.get()))).toList();
+        }
+        return Greenhouse.OAK_SHELL.stream().map(cell -> new Step(cell.at(front, inward), cell.state(inward),
+            cell.part() == Greenhouse.Part.SLIDER && cell.y() == 0,
+            cell.part() == Greenhouse.Part.ROOF ? cell.x() : null,
+            cell.part() == Greenhouse.Part.BEAM || cell.part() == Greenhouse.Part.OAK_CONTROL)).toList();
+    }
+
+    static boolean clear(Level level, BlockPos pos, boolean support) {
         return level.isInWorldBounds(pos) && level.getWorldBorder().isWithinBounds(pos) && level.hasChunkAt(pos)
             && level.isEmptyBlock(pos) && level.isUnobstructed(null, Shapes.create(new AABB(pos)))
-            && (cell.part() != Greenhouse.Part.SLIDER || cell.y() != 0 ||
-                level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP));
+            && (!support || level.getBlockState(pos.below()).isFaceSturdy(level, pos.below(), Direction.UP));
     }
 
     static Map<Item, Integer> required() {
         var items = GreenhouseBuild.materials(0);
         items.put(Greenhouse.GABLED.get().asItem(), 1);
         return items;
+    }
+
+    static Map<Item, Integer> required(boolean coop) {
+        return coop ? CoopLayout.bill() : required();
     }
 
     static int available(List<ItemStack> inventory, Item item) {
@@ -97,27 +117,33 @@ public final class Blueprint extends Item {
             return InteractionResult.SUCCESS;
         }
         if (!player.blockPosition().closerThan(site.front, 24)) return fail(player, "far");
-        for (var cell : Greenhouse.OAK_SHELL) {
-            var pos = cell.at(site.front, site.inward);
-            if (!clear(server, cell, pos) || !server.mayInteract(player, pos) || !player.mayUseItemAt(pos, Direction.UP, plan))
+        boolean coop = coop(plan);
+        for (var step : steps(coop, site.front, site.inward)) {
+            var pos = step.pos;
+            if (!clear(server, pos, step.support) || !server.mayInteract(player, pos) || !player.mayUseItemAt(pos, Direction.UP, plan))
                 return fail(player, "blocked", pos.toShortString());
         }
         var inventory = player.getInventory().getNonEquipmentItems();
-        var bill = required();
+        var bill = required(coop);
         boolean paid = !player.hasInfiniteMaterials();
         if (paid) for (var entry : bill.entrySet()) {
             int missing = entry.getValue() - available(inventory, entry.getKey());
             if (missing > 0) return fail(player, "missing", missing, entry.getKey().getDefaultInstance().getHoverName());
         }
-        var anchor = Greenhouse.controllerAt(site.front, site.inward);
-        var controller = Greenhouse.GABLED.get().defaultBlockState().setValue(Greenhouse.INWARD, site.inward);
-        if (!server.setBlockAndUpdate(anchor, controller) || !(server.getBlockEntity(anchor) instanceof GreenhouseBuild build))
-            return fail(player, "blocked", anchor.toShortString());
+        var layout = new CoopLayout(site.front, site.inward);
+        var anchor = coop ? layout.control() : Greenhouse.controllerAt(site.front, site.inward);
+        var controller = coop
+            ? SeedShop.COOP.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, site.inward.getOpposite())
+            : Greenhouse.GABLED.get().defaultBlockState().setValue(Greenhouse.INWARD, site.inward);
+        if (!server.setBlockAndUpdate(anchor, controller)) return fail(player, "blocked", anchor.toShortString());
+        var entity = server.getBlockEntity(anchor);
+        if (!(entity instanceof GreenhouseBuild || entity instanceof CoopStorage)) return fail(player, "blocked", anchor.toShortString());
         if (paid) take(inventory, bill);
         unpin(plan);
         plan.consume(1, player);
         player.getInventory().setChanged();
-        build.begin(paid);
+        if (entity instanceof GreenhouseBuild build) build.begin(paid);
+        else ((CoopStorage) entity).begin(paid);
         player.sendOverlayMessage(Component.translatable("plan.passatempos.start"));
         return InteractionResult.SUCCESS;
     }
