@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "facing=north,hat=0": {
+      "model": "passatempos:block/scarecrow",
+      "y": 0
+    },
+    "facing=east,hat=0": {
+      "model": "passatempos:block/scarecrow",
+      "y": 90
+    },
+    "facing=south,hat=0": {
+      "model": "passatempos:block/scarecrow",
+      "y": 180
+    },
+    "facing=west,hat=0": {
+      "model": "passatempos:block/scarecrow",
+      "y": 270
+    },
+    "facing=north,hat=1": {
+      "model": "passatempos:block/scarecrow1",
+      "y": 0
+    },
+    "facing=east,hat=1": {
+      "model": "passatempos:block/scarecrow1",
+      "y": 90
+    },
+    "facing=south,hat=1": {
+      "model": "passatempos:block/scarecrow1",
+      "y": 180
+    },
+    "facing=west,hat=1": {
+      "model": "passatempos:block/scarecrow1",
+      "y": 270
+    },
+    "facing=north,hat=2": {
+      "model": "passatempos:block/scarecrow2",
+      "y": 0
+    },
+    "facing=east,hat=2": {
+      "model": "passatempos:block/scarecrow2",
+      "y": 90
+    },
+    "facing=south,hat=2": {
+      "model": "passatempos:block/scarecrow2",
+      "y": 180
+    },
+    "facing=west,hat=2": {
+      "model": "passatempos:block/scarecrow2",
+      "y": 270
+    }
+  }
+}

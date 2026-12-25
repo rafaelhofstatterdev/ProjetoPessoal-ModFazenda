@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "": {
+      "model": "passatempos:block/farm_path",
+      "y": 0
+    }
+  }
+}

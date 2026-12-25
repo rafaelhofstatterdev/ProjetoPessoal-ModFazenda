@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "passatempos:block/produce_crate",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "passatempos:block/produce_crate",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "passatempos:block/produce_crate",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "passatempos:block/produce_crate",
+      "y": 270
+    }
+  }
+}

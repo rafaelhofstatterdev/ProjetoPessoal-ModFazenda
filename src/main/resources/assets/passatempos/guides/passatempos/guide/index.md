@@ -26,3 +26,4 @@ navigation:
 - [Soil and fertilizers](soil.md)
 - [Kitchen](kitchen.md)
 - [Greenhouse](greenhouse.md)
+- [Farm decorations](rural.md)

@@ -7,6 +7,11 @@
     "passatempos:copper_oak_beam",
     "passatempos:sliding_door",
     "passatempos:drawing_desk",
-    "passatempos:wall_calendar"
+    "passatempos:wall_calendar",
+    "passatempos:scarecrow",
+    "passatempos:farm_fence",
+    "passatempos:farm_path",
+    "passatempos:produce_crate",
+    "passatempos:crop_sign"
   ]
 }

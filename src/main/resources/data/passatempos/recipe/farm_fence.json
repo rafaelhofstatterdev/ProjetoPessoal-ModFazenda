@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " C ",
+    "OSO",
+    "OSO"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "O": "minecraft:oak_planks",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "passatempos:farm_fence",
+    "count": 6
+  }
+}

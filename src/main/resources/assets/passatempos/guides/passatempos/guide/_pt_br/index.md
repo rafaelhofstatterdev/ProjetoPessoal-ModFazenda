@@ -26,3 +26,4 @@ navigation:
 - [Solo e adubos](soil.md)
 - [Cozinha](kitchen.md)
 - [Estufa](greenhouse.md)
+- [Decoração rural](rural.md)
