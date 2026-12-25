@@ -175,7 +175,7 @@
   "passatempos.stall.18": "Coffee",
   "block.passatempos.coffee_crop": "Coffee",
   "block.passatempos.wild_coffee": "Wild Coffee",
-  "item.passatempos.coffee": "Coffee Cherry",
+  "item.passatempos.coffee": "Coffee Bean",
   "item.passatempos.coffee_seeds": "Coffee Seeds",
   "passatempos.stall.19": "Hops",
   "block.passatempos.hops_crop": "Hops",
@@ -207,13 +207,15 @@
   "cafe.hint.0": "Coal • %s roasts left • 5 s",
   "cafe.hint.1": "One grind per click • 2 s",
   "cafe.hint.2": "Water • %s servings left • 4 s",
-  "cafe.slot.cherry": "Cherry",
+  "cafe.slot.bean": "Bean",
   "cafe.slot.fuel": "Fuel",
   "cafe.slot.out": "Output",
   "cafe.slot.beans": "Roasted",
   "cafe.slot.ground": "Ground",
   "cafe.slot.water": "Water",
-  "cafe.slot.bowl": "Bowl",
+  "cafe.slot.cup": "Cup",
   "cafe.slot.extra": "Extra",
-  "sales.passatempos.coffee": "Per emerald, sell 16 cherries, 8 roasted or ground coffees, 4 filter coffees or 2 special drinks of one kind."
+  "sales.passatempos.coffee": "Per emerald, sell 16 coffee beans, 8 roasted or ground coffees, 4 filter coffees or 2 special drinks of one kind.",
+  "item.passatempos.clay_cup": "Unfired Clay Cup",
+  "item.passatempos.coffee_cup": "Ceramic Cup"
 }

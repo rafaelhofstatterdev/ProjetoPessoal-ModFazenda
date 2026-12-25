@@ -1,6 +1,38 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:block/block",
   "textures": {
-    "layer0": "passatempos:item/coffee"
-  }
+    "particle": "minecraft:block/green_terracotta",
+    "green_terracotta": "minecraft:block/green_terracotta",
+    "brown_terracotta": "minecraft:block/brown_terracotta",
+    "lime_terracotta": "minecraft:block/lime_terracotta"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        205,
+        0
+      ],
+      "translation": [
+        1,
+        0,
+        0
+      ],
+      "scale": [
+        0.96,
+        0.96,
+        0.96
+      ]
+    }
+  },
+  "elements": [
+    {"from": [1, 4, 6], "to": [7, 10, 10], "faces": {"north": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "east": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "south": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "west": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "up": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "down": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}}},
+    {"from": [2, 3, 6], "to": [6, 11, 10], "faces": {"north": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "east": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "south": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "west": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "up": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "down": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}}},
+    {"from": [3.5, 4, 5.9], "to": [4.5, 10, 10.100000000000001], "faces": {"north": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}, "east": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}, "south": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}, "west": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}, "up": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}, "down": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}}},
+    {"from": [2, 6, 5.8], "to": [3, 9, 10.2], "faces": {"north": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}, "east": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}, "south": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}, "west": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}, "up": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}, "down": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}}},
+    {"from": [8, 7, 6], "to": [14, 13, 10], "faces": {"north": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "east": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "south": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "west": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "up": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "down": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}}},
+    {"from": [9, 6, 6], "to": [13, 14, 10], "faces": {"north": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "east": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "south": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "west": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "up": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}, "down": {"texture": "#green_terracotta", "uv": [0, 0, 12, 12]}}},
+    {"from": [10.5, 7, 5.9], "to": [11.5, 13, 10.100000000000001], "faces": {"north": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}, "east": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}, "south": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}, "west": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}, "up": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}, "down": {"texture": "#brown_terracotta", "uv": [0, 0, 12, 12]}}},
+    {"from": [9, 9, 5.8], "to": [10, 12, 10.2], "faces": {"north": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}, "east": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}, "south": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}, "west": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}, "up": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}, "down": {"texture": "#lime_terracotta", "uv": [0, 0, 12, 12]}}}
+  ]
 }

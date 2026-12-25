@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "passatempos:block/coffee_mill"
+    "model": "passatempos:item/coffee_mill"
   }
 }

@@ -97,6 +97,8 @@ class Passatempos(bus: IEventBus) {
             Garden.CROPS.drop(12).take(3).forEach { event.accept(it.produce().get()) }
             event.accept(Garden.ROASTED_COFFEE.get())
             event.accept(Garden.GROUND.get())
+            event.accept(Garden.CLAY_CUP.get())
+            event.accept(Garden.CUP.get())
         }
         if (event.tabKey != CreativeModeTabs.NATURAL_BLOCKS) return
 

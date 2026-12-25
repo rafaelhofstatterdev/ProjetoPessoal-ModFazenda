@@ -1,6 +1,8 @@
 package dev.rafaelhofstatter.passatempos;
 
 import net.minecraft.core.*;
+import net.minecraft.world.level.block.state.StateDefinition;
+import static net.minecraft.world.level.block.state.properties.BlockStateProperties.LIT;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -16,12 +18,17 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public final class CoffeeStation extends Block implements EntityBlock {
     final int kind;
-    static final int INPUT = 0, SUPPLY = 1, BOWL = 2, EXTRA = 3, OUTPUT = 4;
+    static final int INPUT = 0, SUPPLY = 1, CUP = 2, EXTRA = 3, OUTPUT = 4;
     static final int[] TIMES = {100, 40, 80};
 
     CoffeeStation(Properties p, int kind) {
         super(p.strength(2).noOcclusion().sound(SoundType.COPPER));
         this.kind = kind;
+        registerDefaultState(defaultBlockState().setValue(LIT, false));
+    }
+
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(LIT);
     }
 
     @Override public Work newBlockEntity(BlockPos pos, BlockState state) { return new Work(pos, state); }
@@ -35,6 +42,7 @@ public final class CoffeeStation extends Block implements EntityBlock {
     @Override protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (level.getBlockEntity(pos) instanceof Work work && work.remaining > 0) {
             work.advance();
+            if (work.remaining == 0) level.setBlock(pos, state.setValue(LIT, false), Block.UPDATE_CLIENTS);
             if (work.remaining > 0) level.scheduleTick(pos, this, 1);
         }
     }
@@ -45,7 +53,7 @@ public final class CoffeeStation extends Block implements EntityBlock {
                 kind == 1 ? Garden.ROASTED_COFFEE.get() : Garden.GROUND.get());
             case SUPPLY -> kind == 0 ? stack.is(Items.COAL) || stack.is(Items.CHARCOAL)
                 : kind == 2 && stack.is(Items.WATER_BUCKET);
-            case BOWL -> kind == 2 && stack.is(Items.BOWL);
+            case CUP -> kind == 2 && stack.is(Garden.CUP.get());
             case EXTRA -> kind == 2 && (stack.is(Items.MILK_BUCKET) || stack.is(Items.COCOA_BEANS));
             default -> false;
         };
@@ -77,7 +85,7 @@ public final class CoffeeStation extends Block implements EntityBlock {
             if (!out.isEmpty() && (!out.is(result(recipe)) || out.getCount() >= out.getMaxStackSize())) return false;
             if (!accepts(kind, INPUT, getItem(INPUT)) || getItem(INPUT).getCount() < (recipe == 1 ? 2 : 1)) return false;
             if (kind != 1 && charge == 0 && !accepts(kind, SUPPLY, getItem(SUPPLY))) return false;
-            return kind != 2 || getItem(BOWL).is(Items.BOWL)
+            return kind != 2 || getItem(CUP).is(Garden.CUP.get())
                 && (recipe != 2 || getItem(EXTRA).is(Items.MILK_BUCKET))
                 && (recipe != 3 || getItem(EXTRA).is(Items.COCOA_BEANS));
         }
@@ -87,7 +95,10 @@ public final class CoffeeStation extends Block implements EntityBlock {
             choice = recipe;
             remaining = TIMES[kind];
             setChanged();
-            if (level != null) level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+            if (level != null) {
+                level.setBlock(worldPosition, getBlockState().setValue(LIT, true), Block.UPDATE_CLIENTS);
+                level.scheduleTick(worldPosition, getBlockState().getBlock(), 1);
+            }
             return true;
         }
 
@@ -106,7 +117,7 @@ public final class CoffeeStation extends Block implements EntityBlock {
                         setItem(SUPPLY, new ItemStack(Items.BUCKET));
                         charge = 4;
                     }
-                    removeItem(BOWL, 1);
+                    removeItem(CUP, 1);
                     if (choice == 2) setItem(EXTRA, new ItemStack(Items.BUCKET));
                     if (choice == 3) removeItem(EXTRA, 1);
                 }
