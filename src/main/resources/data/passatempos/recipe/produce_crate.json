@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "O O",
+    "WCW",
+    "OOO"
+  ],
+  "key": {
+    "W": "minecraft:red_wool",
+    "O": "minecraft:oak_planks",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "passatempos:produce_crate",
+    "count": 1
+  }
+}

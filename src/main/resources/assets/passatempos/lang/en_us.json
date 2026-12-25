@@ -217,5 +217,10 @@
   "cafe.slot.extra": "Extra",
   "sales.passatempos.coffee": "Per emerald, sell 16 coffee beans, 8 roasted or ground coffees, 4 filter coffees or 2 special drinks of one kind.",
   "item.passatempos.clay_cup": "Unfired Clay Cup",
-  "item.passatempos.coffee_cup": "Ceramic Cup"
+  "item.passatempos.coffee_cup": "Ceramic Cup",
+  "block.passatempos.scarecrow": "Straw Scarecrow",
+  "block.passatempos.farm_fence": "Copper-trimmed Fence",
+  "block.passatempos.farm_path": "Oak Walkway",
+  "block.passatempos.produce_crate": "Produce Display Crate",
+  "block.passatempos.crop_sign": "Crop Marker"
 }

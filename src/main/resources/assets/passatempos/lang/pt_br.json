@@ -217,5 +217,10 @@
   "cafe.slot.extra": "Extra",
   "sales.passatempos.coffee": "Por esmeralda, venda 16 grãos de café, 8 cafés torrados ou moídos, 4 coados ou 2 bebidas especiais do mesmo tipo.",
   "item.passatempos.clay_cup": "Xícara de argila crua",
-  "item.passatempos.coffee_cup": "Xícara de cerâmica"
+  "item.passatempos.coffee_cup": "Xícara de cerâmica",
+  "block.passatempos.scarecrow": "Espantalho de palha",
+  "block.passatempos.farm_fence": "Cerca com cobre",
+  "block.passatempos.farm_path": "Caminho de carvalho",
+  "block.passatempos.produce_crate": "Caixa de hortaliças",
+  "block.passatempos.crop_sign": "Placa de cultivo"
 }
