@@ -4,6 +4,16 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
 class SeasonalVisualsTest {
+    @Test fun rarePaletteAndApproach() {
+        assertEquals(5, (0 until 100).count { Meadow.variety(it) == 3 })
+        val player = net.minecraft.world.phys.Vec3.ZERO
+        val near = player.add(1.0, 0.0, 0.0)
+        val far = near.scale(2.0)
+        assertEquals(far, Meadow.flee(far, player))
+        val escaped = Meadow.flee(near, player)
+        org.junit.jupiter.api.Assertions.assertTrue(escaped.x > near.x && escaped.y > near.y)
+    }
+
     @Test fun insectActivityFollowsSunsetAndDawn() {
         for (day in listOf(0L, 14L, 55L, 56L)) {
             val start = day * 24000
