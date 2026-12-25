@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W O",
+    "OOO",
+    "C C"
+  ],
+  "key": {
+    "W": "minecraft:red_wool",
+    "O": "minecraft:oak_planks",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "passatempos:farm_cart",
+    "count": 1
+  }
+}

@@ -1,6 +1,10 @@
 package dev.rafaelhofstatter.passatempos;
 
 import java.util.List;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -36,9 +40,19 @@ public final class Rural {
             return Block.box(0,0,0,16,15,16);
         }
     });
-    public static final List<DeferredBlock<? extends Block>> ALL = List.of(SIGN, CRATE, CROW, FENCE, PATH);
+    static final DeferredBlock<Bench> BENCH = BLOCKS.registerBlock("farm_bench", Bench::new);
+    static final DeferredBlock<FarmBarrel> BARREL = BLOCKS.registerBlock("farm_barrel", FarmBarrel::new);
+    static final DeferredBlock<Display> CART = BLOCKS.registerBlock("farm_cart", p -> new Display(p, true));
+    static final DeferredBlock<Display> TABLE = BLOCKS.registerBlock("farm_table", p -> new Display(p, true));
+    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ID);
+    static final DeferredHolder<EntityType<?>, EntityType<Bench.Seat>> SEAT = ENTITIES.register("bench_seat", id ->
+        EntityType.Builder.<Bench.Seat>of(Bench.Seat::new, MobCategory.MISC).sized(.1f,.1f).noSummon()
+            .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+    static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FarmBarrel.Storage>> BARREL_TYPE =
+        TYPES.register("farm_barrel", () -> new BlockEntityType<>(FarmBarrel.Storage::new, BARREL.get()));
+    public static final List<DeferredBlock<? extends Block>> ALL = List.of(SIGN, CRATE, CROW, FENCE, PATH, BENCH, BARREL, TABLE, CART);
     static final DeferredHolder<BlockEntityType<?>, BlockEntityType<Sample>> TYPE =
-        TYPES.register("farm_display", () -> new BlockEntityType<>(Sample::new, SIGN.get(), CRATE.get()));
+        TYPES.register("farm_display", () -> new BlockEntityType<>(Sample::new, SIGN.get(), CRATE.get(), TABLE.get(), CART.get()));
 
     private static BlockBehaviour.Properties wood(BlockBehaviour.Properties p) {
         return p.strength(1.5f).sound(SoundType.WOOD).noOcclusion();
@@ -49,6 +63,7 @@ public final class Rural {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         TYPES.register(bus);
+        ENTITIES.register(bus);
     }
 
     static Item crop(Item item, boolean seeds) {
@@ -93,52 +108,71 @@ public final class Rural {
     }
 
     static final class Display extends Facing implements EntityBlock {
-        final boolean crate;
-        Display(Properties p, boolean crate) { super(p); this.crate = crate; }
+        final boolean storesItem;
+        Display(Properties p, boolean storesItem) { super(p); this.storesItem = storesItem; }
         @Override public Sample newBlockEntity(BlockPos pos, BlockState state) { return new Sample(pos, state); }
         @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext ctx) {
-            if (crate) return Block.box(0,0,0,16,10,16);
+            if (s.is(TABLE.get())) return Block.box(0,0,0,16,13,16);
+            if (s.is(CART.get())) return Block.box(0,0,0,16,12,16);
+            if (storesItem) return Block.box(0,0,0,16,10,16);
             return s.getValue(HORIZONTAL_FACING).getAxis() == Direction.Axis.Z
                 ? Block.box(1,0,5,15,16,10) : Block.box(5,0,1,10,16,15);
         }
+        int slot(BlockPos pos, BlockHitResult hit) {
+            if (this != TABLE.get()) return 0;
+            var point = hit.getLocation();
+            return (point.x - pos.getX() >= .5 ? 1 : 0) + (point.z - pos.getZ() >= .5 ? 2 : 0);
+        }
+        private static boolean serving(ItemStack stack) {
+            var consumable = stack.get(DataComponents.CONSUMABLE);
+            return stack.has(DataComponents.FOOD) || consumable != null && consumable.animation() == ItemUseAnimation.DRINK;
+        }
         @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
                 BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-            Item product = crop(stack.getItem(), !crate);
+            int index = slot(pos, hit);
+            Item product = this == TABLE.get() ? (serving(stack) ? stack.getItem() : null) : crop(stack.getItem(), !storesItem);
             if (product == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
             if (!level.isClientSide() && level.getBlockEntity(pos) instanceof Sample sample) {
-                if (crate && !sample.item.isEmpty()) return InteractionResult.CONSUME;
-                sample.set(crate ? stack.copyWithCount(1) : new ItemStack(product));
-                if (crate) stack.consume(1, player);
+                if (storesItem && !sample.items.get(index).isEmpty()) return InteractionResult.CONSUME;
+                sample.set(index, storesItem ? stack.copyWithCount(1) : new ItemStack(product));
+                if (storesItem) stack.consume(1, player);
             }
             return InteractionResult.SUCCESS;
         }
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
             if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
-            if (!level.isClientSide() && level.getBlockEntity(pos) instanceof Sample sample && !sample.item.isEmpty()) {
-                ItemStack item = sample.item;
-                sample.set(ItemStack.EMPTY);
-                if (crate) player.getInventory().placeItemBackInInventory(item);
+            int index = slot(pos, hit);
+            if (!level.isClientSide() && level.getBlockEntity(pos) instanceof Sample sample && !sample.items.get(index).isEmpty()) {
+                ItemStack item = sample.items.get(index);
+                sample.set(index, ItemStack.EMPTY);
+                if (storesItem) player.getInventory().placeItemBackInInventory(item);
             }
             return InteractionResult.SUCCESS;
         }
     }
 
     static final class Sample extends BlockEntity {
-        ItemStack item = ItemStack.EMPTY;
-        Sample(BlockPos pos, BlockState state) { super(TYPE.get(), pos, state); }
+        final NonNullList<ItemStack> items;
+        Sample(BlockPos pos, BlockState state) {
+            super(TYPE.get(), pos, state);
+            items = NonNullList.withSize(state.is(TABLE.get()) ? 4 : 1, ItemStack.EMPTY);
+        }
 
-        void set(ItemStack value) {
-            item = value;
+        void set(int index, ItemStack value) {
+            items.set(index, value);
             setChanged();
             level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
         }
         @Override protected void loadAdditional(ValueInput input) {
             super.loadAdditional(input);
-            item = input.read("sample", ItemStack.CODEC).orElse(ItemStack.EMPTY);
+            items.clear();
+            if (items.size() == 1) items.set(0, input.read("sample", ItemStack.CODEC).orElse(ItemStack.EMPTY));
+            else ContainerHelper.loadAllItems(input, items);
         }
         @Override protected void saveAdditional(ValueOutput output) {
             super.saveAdditional(output);
-            if (!item.isEmpty()) output.store("sample", ItemStack.CODEC, item);
+            if (items.size() > 1) ContainerHelper.saveAllItems(output, items, true);
+            else if (!items.getFirst().isEmpty()) output.store("sample", ItemStack.CODEC, items.getFirst());
         }
         @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
             return ClientboundBlockEntityDataPacket.create(this);
@@ -147,7 +181,7 @@ public final class Rural {
             return saveWithoutMetadata(registries);
         }
         @Override public void preRemoveSideEffects(BlockPos pos, BlockState state) {
-            if (state.is(CRATE.get()) && !item.isEmpty()) Block.popResource(level, pos, item);
+            if (!state.is(SIGN.get())) for (var item : items) Block.popResource(level, pos, item);
             super.preRemoveSideEffects(pos, state);
         }
     }

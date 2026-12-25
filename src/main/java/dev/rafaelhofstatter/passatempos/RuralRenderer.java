@@ -17,10 +17,12 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 
 public record RuralRenderer(ItemModelResolver resolver) implements BlockEntityRenderer<Rural.Sample, RuralRenderer.State> {
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerEntityRenderer(Rural.SEAT.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerBlockEntityRenderer(Rural.TYPE.get(), ctx -> new RuralRenderer(ctx.itemModelResolver()));
     }
     static class State extends BlockEntityRenderState {
-        final ItemStackRenderState icon = new ItemStackRenderState();
+        final ItemStackRenderState[] icons = java.util.stream.Stream.generate(ItemStackRenderState::new).limit(4).toArray(ItemStackRenderState[]::new);
+        boolean table, cart;
         boolean crate;
         float angle;
     }
@@ -28,20 +30,39 @@ public record RuralRenderer(ItemModelResolver resolver) implements BlockEntityRe
     @Override public void extractRenderState(Rural.Sample sample, State state, float partial, Vec3 camera,
             ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(sample, state, partial, camera, overlay);
-        state.crate = sample.getBlockState().is(Rural.CRATE.get());
+        state.table = sample.getBlockState().is(Rural.TABLE.get());
+        state.cart = sample.getBlockState().is(Rural.CART.get());
+        state.crate = state.cart || sample.getBlockState().is(Rural.CRATE.get());
         state.angle = -sample.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot();
-        resolver.updateForTopItem(state.icon, sample.item, ItemDisplayContext.ON_SHELF, sample.getLevel(), null, 0);
+        for (int i = 0; i < sample.items.size(); i++)
+            resolver.updateForTopItem(state.icons[i], sample.items.get(i), ItemDisplayContext.ON_SHELF, sample.getLevel(), null, 0);
     }
     @Override public void submit(State s, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera) {
-        if (s.icon.isEmpty()) return;
+        if (s.table) {
+            for (int i = 0; i < 4; i++) {
+                if (s.icons[i].isEmpty()) continue;
+                pose.pushPose();
+                var bounds = s.icons[i].getModelBoundingBox();
+                // Lay flat sprites on the cloth and keep volumetric models upright.
+                boolean flat = bounds.getZsize() < .2;
+                pose.translate(.25 + (i % 2) * .5, .815, .25 + (i / 2) * .5);
+                pose.scale(.45f,.45f,.45f);
+                if (flat) pose.mulPose(Axis.XP.rotationDegrees(-90));
+                pose.translate(0, flat ? 0 : -bounds.minY, flat ? -bounds.minZ : 0);
+                s.icons[i].submit(pose, nodes, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+                pose.popPose();
+            }
+            return;
+        }
+        if (s.icons[0].isEmpty()) return;
         pose.pushPose();
-        pose.translate(.5, s.crate ? .72 : .65, .5);
+        pose.translate(.5, s.cart ? .85 : s.crate ? .72 : .65, .5);
         pose.mulPose(Axis.YP.rotationDegrees(s.angle));
         if (s.crate) pose.mulPose(Axis.XP.rotationDegrees(-30));
         else pose.translate(0,0,.17);
         float size = s.crate ? .73f : .57f;
         pose.scale(size,size,size);
-        s.icon.submit(pose, nodes, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
+        s.icons[0].submit(pose, nodes, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
         pose.popPose();
     }
 }
