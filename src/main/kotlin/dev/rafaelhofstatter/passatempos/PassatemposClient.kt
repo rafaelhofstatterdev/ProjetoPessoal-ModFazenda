@@ -50,7 +50,7 @@ class PassatemposClient(bus: IEventBus, container: net.neoforged.fml.ModContaine
     private fun ItemStack.quality() = get(Passatempos.seedQuality.get()) ?: SeedQuality.GRAY
 
     private fun registerStar(event: RegisterItemDecorationsEvent) {
-        for (item in Passatempos.seeds) event.register(item) { graphics, _, stack, x, y ->
+        for (item in Passatempos.seeds + Livestock.products()) event.register(item) { graphics, _, stack, x, y ->
             val color = stack.quality().color or 0xFF000000.toInt()
             star.forEachIndexed { row, line ->
                 line.forEachIndexed { column, pixel ->
@@ -85,6 +85,11 @@ class PassatemposClient(bus: IEventBus, container: net.neoforged.fml.ModContaine
 
     private fun showQuality(event: ItemTooltipEvent) {
         FoodDiary.tooltip(event)
+        if (Livestock.product(event.itemStack.item)) {
+            val grade = event.itemStack.quality()
+            event.toolTip.add(Component.translatable("passatempos.quality."+grade.serializedName).withColor(grade.color))
+            return
+        }
         if (event.itemStack.item == Greenhouse.PLAN.get()) {
             event.toolTip.add(Component.translatable("greenhouse.passatempos.hint"))
             event.toolTip.add(Component.translatable("greenhouse.passatempos.size").withColor(0x95ddae))

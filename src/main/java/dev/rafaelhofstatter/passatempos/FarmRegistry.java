@@ -43,6 +43,7 @@ final class FarmRegistry extends SavedData {
 
     private final List<Farm> farms;
     FarmRegistry(List<Farm> entries) { farms = new ArrayList<>(entries); }
+    boolean exists(UUID id) { return farms.stream().anyMatch(f -> f.id.equals(id)); }
     Farm current(UUID player) {
         return farms.stream().filter(f -> f.has(player)).findFirst().orElse(null);
     }

@@ -21,6 +21,9 @@ public final class PassatemposJei implements IModPlugin {
         registration.addIngredientInfo(SeedShop.BOX.get(), rate,
             Component.translatable("sales.passatempos.raw"),
             Component.translatable("sales.passatempos.food"), seeds, Component.translatable("sales.passatempos.coffee"));
+        var animal = Component.translatable("sales.passatempos.animal");
+        registration.addIngredientInfo(SeedShop.BOX.get(), animal);
+        for (var product : Livestock.products()) registration.addIngredientInfo(product, animal);
         for (var seed : SeedShop.seeds()) registration.addIngredientInfo(seed, rate, seeds);
         var foods = new ArrayList<Item>();
         foods.addAll(java.util.List.of(Items.WHEAT, Items.CARROT, Items.POTATO, Items.BEETROOT,

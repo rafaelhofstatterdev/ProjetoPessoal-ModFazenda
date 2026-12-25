@@ -37,6 +37,11 @@ object CropOverlay {
     fun render(event: RenderGuiEvent.Post) {
         val game = Minecraft.getInstance()
         if (game.options.hideGui || game.screen != null) return
+        val target = (game.hitResult as? net.minecraft.world.phys.EntityHitResult)?.entity
+        if (target != null && Livestock.supported(target)) {
+            draw(game, event, listOf(target.name) + Livestock.details(target))
+            return
+        }
         val hit = game.hitResult as? BlockHitResult ?: return
         if (hit.type != HitResult.Type.BLOCK) return
         val level = game.level ?: return
@@ -44,8 +49,11 @@ object CropOverlay {
         val details = details(state, level, hit.blockPos)
         if (details.isEmpty()) return
 
+        draw(game, event, listOf(state.block.name) + details)
+    }
+
+    private fun draw(game: Minecraft, event: RenderGuiEvent.Post, lines: List<Component>) {
         val graphics = event.guiGraphics
-        val lines = listOf(state.block.name) + details
         val font = game.font
         val x = graphics.guiWidth() / 2
         val y = graphics.guiHeight() / 2 + 16
