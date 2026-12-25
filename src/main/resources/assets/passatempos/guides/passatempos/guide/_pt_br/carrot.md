@@ -10,6 +10,17 @@ item_ids:
 
 # Cenoura
 
+Muda, penúltimo estágio e colheita. Mire na planta para confirmar 100%.
+
+<GameScene zoom="2">
+  <Block id="minecraft:farmland" x="2" y="0" z="0" />
+  <Block id="minecraft:carrots" x="2" y="1" z="0" p:age="1" />
+  <Block id="minecraft:farmland" x="0" y="0" z="0" />
+  <Block id="minecraft:carrots" x="0" y="1" z="0" p:age="6" />
+  <Block id="minecraft:farmland" x="-2" y="0" z="0" />
+  <Block id="minecraft:carrots" x="-2" y="1" z="0" p:age="7" />
+</GameScene>
+
 **Primavera / Outono** · [Calendário agrícola](wall_calendar.md)
 
 Fora dessas épocas, o crescimento pausa ao ar livre. Uma estufa completa permite cultivar o ano inteiro.

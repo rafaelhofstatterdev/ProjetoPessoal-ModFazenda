@@ -9,6 +9,14 @@ item_ids:
 
 # Farm Composter
 
+Each green mark represents one portion. At four marks, add the finishing ingredient to collect fertilizer.
+
+<GameScene zoom="2">
+  <Block id="passatempos:compost_bin" x="4" y="0" z="0" p:fill="0" />
+  <Block id="passatempos:compost_bin" x="2" y="0" z="0" p:fill="2" />
+  <Block id="passatempos:compost_bin" x="0" y="0" z="0" p:fill="4" />
+</GameScene>
+
 Place a regular composter in the center of the crafting grid with planks down both sides and across the bottom. Add four scraps from the 21 crops, gray seeds, poisonous potatoes, roasted corn or vegetable salad. The bars show progress. Finish with one ingredient for four doses.
 
 - Bone meal makes Growth Fertilizer. It increases natural growth attempts and bone meal advancement by 50%.

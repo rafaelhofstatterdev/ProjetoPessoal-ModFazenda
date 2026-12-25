@@ -9,6 +9,8 @@ item_ids:
 
 # Oak Greenhouse Controller
 
+The copper-framed panel turns green when the greenhouse is complete. Click a red panel to locate the fault.
+
 Stand outside facing the garden. Aim at the top of the ground in the middle of the front wall. The door needs solid support there and one block to the right. Leave six blocks on each side and twelve ahead. The exterior measures 13×13 and reaches eight blocks high. The 11×11 interior fits a central sprinkler. Construction preserves crops and does not create a floor.
 
 Hold the blueprint to preview the greenhouse. Green means the site is clear. Red highlights obstacles. The panel compares your inventory with the required parts. Right-click to pin the preview. Step back to inspect it. Sneak and click to unpin or right-click again without sneaking to build.
