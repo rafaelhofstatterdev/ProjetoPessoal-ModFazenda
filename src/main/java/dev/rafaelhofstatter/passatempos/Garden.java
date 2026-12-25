@@ -1,6 +1,7 @@
 package dev.rafaelhofstatter.passatempos;
 
 import java.util.List;
+import net.minecraft.world.effect.*;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
@@ -67,9 +68,20 @@ public final class Garden {
         registerCrop("strawberry"), registerCrop("eggplant"), registerCrop("cabbage"),
         registerCrop("cotton"), registerCrop("coffee"), registerCrop("hops"), registerCrop("cane"));
     public static final DeferredItem<Item> ROASTED_COFFEE = ITEMS.registerItem("roasted_coffee", Item::new);
-    public static final DeferredItem<Item> BREW = ITEMS.registerItem("brewed_coffee",
-        p -> new Item(p.stacksTo(1).food(food(4, 0.5f), net.minecraft.world.item.component.Consumables.DEFAULT_DRINK)
-            .usingConvertsTo(Items.BOWL)));
+    public static final DeferredItem<Item> GROUND = ITEMS.registerItem("ground_coffee", Item::new);
+    public static final DeferredItem<Item> BREW = drink("brewed_coffee", MobEffects.SPEED, 60);
+    public static final DeferredItem<Item> ESPRESSO = drink("espresso", MobEffects.HASTE, 90);
+    public static final DeferredItem<Item> LATTE = drink("latte", MobEffects.JUMP_BOOST, 90);
+    public static final DeferredItem<Item> MOCHA = drink("mocha", MobEffects.REGENERATION, 10);
+
+    private static DeferredItem<Item> drink(String name, net.minecraft.core.Holder<MobEffect> effect, int seconds) {
+        return ITEMS.registerItem(name, p -> new Item(p.stacksTo(1).food(
+            new FoodProperties.Builder().nutrition(4).saturationModifier(.5f).alwaysEdible().build(),
+            net.minecraft.world.item.component.Consumables.defaultDrink()
+                .onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(
+                    new MobEffectInstance(effect, seconds * 20), 1f)).build()).usingConvertsTo(Items.BOWL)));
+    }
+
     static final DeferredBlock<CornBlock> HOPS_TOP = BLOCKS.registerBlock("hops_top", p -> new CornBlock(p.noLootTable(), true, "hops"));
     static final DeferredBlock<CornBlock> CANE_TOP = BLOCKS.registerBlock("cane_top", p -> new CornBlock(p.noLootTable(), true, "cane"));
     static final DeferredBlock<CornBlock> TOP = BLOCKS.registerBlock("corn_top", p -> new CornBlock(p.noLootTable(), true, "corn"));

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " IL",
+    "CSC",
+    "OOO"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:copper_ingot",
+    "O": "minecraft:oak_planks",
+    "L": "minecraft:lever",
+    "S": "minecraft:grindstone"
+  },
+  "result": {
+    "id": "passatempos:coffee_mill"
+  }
+}

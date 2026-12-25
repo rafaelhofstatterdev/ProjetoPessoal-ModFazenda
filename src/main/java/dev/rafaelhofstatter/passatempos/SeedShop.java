@@ -48,6 +48,14 @@ public final class SeedShop {
     static final DeferredHolder<MenuType<?>, MenuType<DeskMenu>> DESK_MENU = MENUS.register("drawing_desk",
         () -> new MenuType<>((id, inv) -> new DeskMenu(id, inv, new SimpleContainer(DeskMenu.SIZE)), FeatureFlags.DEFAULT_FLAGS));
 
+    public static final DeferredBlock<CoffeeStation> ROASTER = BLOCKS.registerBlock("roaster", p -> new CoffeeStation(p, 0));
+    public static final DeferredBlock<CoffeeStation> MILL = BLOCKS.registerBlock("coffee_mill", p -> new CoffeeStation(p, 1));
+    public static final DeferredBlock<CoffeeStation> MAKER = BLOCKS.registerBlock("coffee_maker", p -> new CoffeeStation(p, 2));
+    static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoffeeStation.Work>> COFFEE_TYPE =
+        TYPES.register("coffee_station", () -> new BlockEntityType<>(CoffeeStation.Work::new, ROASTER.get(), MILL.get(), MAKER.get()));
+    static final DeferredHolder<MenuType<?>, MenuType<CoffeeMenu>> COFFEE_MENU = MENUS.register("coffee_station",
+        () -> IMenuTypeExtension.create((id, inv, buf) -> new CoffeeMenu(id, inv, new SimpleContainer(5), buf.readVarInt())));
+
     public static List<Item> seeds() {
         return Passatempos.Companion.getSeeds();
     }
@@ -57,6 +65,9 @@ public final class SeedShop {
         ITEMS.registerSimpleBlockItem(STALL);
         ITEMS.registerSimpleBlockItem(BOX);
         ITEMS.registerSimpleBlockItem(DESK);
+        ITEMS.registerSimpleBlockItem(ROASTER);
+        ITEMS.registerSimpleBlockItem(MILL);
+        ITEMS.registerSimpleBlockItem(MAKER);
         BLOCKS.register(bus);
         TYPES.register(bus);
         ITEMS.register(bus);

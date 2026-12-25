@@ -1,5 +1,8 @@
 {
   "values": [
-    "passatempos:sprinkler"
+    "passatempos:sprinkler",
+    "passatempos:roaster",
+    "passatempos:coffee_mill",
+    "passatempos:coffee_maker"
   ]
 }

@@ -79,8 +79,16 @@ class Passatempos(bus: IEventBus) {
         }
         if (event.tabKey == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(Irrigation.CAN.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(Irrigation.SPRINKLER.get())
+        if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(SeedShop.ROASTER.get())
+            event.accept(SeedShop.MILL.get())
+            event.accept(SeedShop.MAKER.get())
+        }
         if (event.tabKey == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(Garden.BREW.get())
+            event.accept(Garden.ESPRESSO.get())
+            event.accept(Garden.LATTE.get())
+            event.accept(Garden.MOCHA.get())
             Garden.CROPS.take(12).forEach { event.accept(it.produce().get()) }
             event.accept(Garden.ROASTED.get())
             event.accept(Garden.SALAD.get())
@@ -88,6 +96,7 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey == CreativeModeTabs.INGREDIENTS) {
             Garden.CROPS.drop(12).take(3).forEach { event.accept(it.produce().get()) }
             event.accept(Garden.ROASTED_COFFEE.get())
+            event.accept(Garden.GROUND.get())
         }
         if (event.tabKey != CreativeModeTabs.NATURAL_BLOCKS) return
 

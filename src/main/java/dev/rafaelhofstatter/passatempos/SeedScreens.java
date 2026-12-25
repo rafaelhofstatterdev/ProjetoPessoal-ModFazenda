@@ -13,6 +13,7 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 public final class SeedScreens {
     public static void register(RegisterMenuScreensEvent event) {
         event.register(SeedShop.CALENDAR_MENU.get(), CalendarScreen::new);
+        event.register(SeedShop.COFFEE_MENU.get(), CoffeeScreen::new);
         event.register(SeedShop.DESK_MENU.get(), DeskScreen::new);
         event.register(SeedShop.SALES_MENU.get(), Sales::new);
         event.register(SeedShop.BAG_MENU.get(), Bag::new);
