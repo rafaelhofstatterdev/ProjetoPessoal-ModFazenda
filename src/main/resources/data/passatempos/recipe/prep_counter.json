@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "WCW",
+    "O O"
+  ],
+  "key": {
+    "W": "minecraft:red_wool",
+    "O": "minecraft:oak_planks",
+    "C": "minecraft:copper_ingot",
+    "P": "minecraft:oak_slab"
+  },
+  "result": {
+    "id": "passatempos:prep_counter",
+    "count": 1
+  }
+}

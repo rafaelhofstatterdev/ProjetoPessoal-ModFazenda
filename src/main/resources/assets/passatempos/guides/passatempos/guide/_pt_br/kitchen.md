@@ -9,6 +9,19 @@ navigation:
 
 Os 12 alimentos da horta, do milho ao repolho, podem ser consumidos crus. Cada um recupera 2 pontos de fome. Para recuperar mais, prepare uma das receitas abaixo.
 
+## Cozinha artesanal
+
+[Bancada de preparo](prep_counter.md) → [Fogão rural](farm_stove.md)
+
+- [Omelete](omelet.md) — 2 ovos e 1 cebola
+- [Sopa de legumes](garden_soup.md) — 1 cenoura, 1 batata e 1 tomate
+- [Arroz com feijão](rice_beans.md) — 1 arroz, 1 feijão e 1 cebola
+- [Pão de milho](cornbread.md) — 1 milho, 1 trigo e 1 ovo
+- [Pizza da fazenda](farm_pizza.md) — 1 trigo, 1 tomate, 1 pimentão e 1 cebola
+- [Torta de morango](berry_pie.md) — 1 trigo, 1 morango, 1 ovo e 1 açúcar
+
+## Outras receitas
+
 - [Café](coffee.md)
 - [Torrador](roaster.md)
 - [Moedor de café](coffee_mill.md)

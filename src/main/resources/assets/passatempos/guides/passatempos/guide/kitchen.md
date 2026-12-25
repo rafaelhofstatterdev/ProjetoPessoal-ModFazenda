@@ -9,6 +9,19 @@ navigation:
 
 All 12 garden foods from corn through cabbage can be eaten raw for 2 hunger points each. Use these recipes to restore more.
 
+## Cooking by hand
+
+[Prep Counter](prep_counter.md) → [Farm Stove](farm_stove.md)
+
+- [Omelet](omelet.md) — 2 eggs and 1 onion
+- [Vegetable Soup](garden_soup.md) — 1 carrot, 1 potato and 1 tomato
+- [Rice and Beans](rice_beans.md) — 1 rice, 1 bean and 1 onion
+- [Cornbread](cornbread.md) — 1 corn, 1 wheat and 1 egg
+- [Farm Pizza](farm_pizza.md) — 1 wheat, 1 tomato, 1 bell pepper and 1 onion
+- [Strawberry Pie](berry_pie.md) — 1 wheat, 1 strawberry, 1 egg and 1 sugar
+
+## Other recipes
+
 - [Coffee](coffee.md)
 - [Coffee Roaster](roaster.md)
 - [Coffee Mill](coffee_mill.md)

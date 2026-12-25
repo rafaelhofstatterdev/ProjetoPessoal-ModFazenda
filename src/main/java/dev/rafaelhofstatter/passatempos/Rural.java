@@ -28,7 +28,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 public final class Rural {
     private static final String ID = PassatemposKt.MOD_ID;
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
+    static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     private static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
     static final IntegerProperty HAT = IntegerProperty.create("hat", 0, 2);
     static final DeferredBlock<Display> SIGN = BLOCKS.registerBlock("crop_sign", p -> new Display(p, false));
@@ -40,6 +40,8 @@ public final class Rural {
             return Block.box(0,0,0,16,15,16);
         }
     });
+    static final DeferredBlock<Kitchen> PREP = BLOCKS.registerBlock("prep_counter", Kitchen::new);
+    static final DeferredBlock<Kitchen.Stove> STOVE = BLOCKS.registerBlock("farm_stove", Kitchen.Stove::new);
     static final DeferredBlock<Bench> BENCH = BLOCKS.registerBlock("farm_bench", Bench::new);
     static final DeferredBlock<FarmBarrel> BARREL = BLOCKS.registerBlock("farm_barrel", FarmBarrel::new);
     static final DeferredBlock<Display> CART = BLOCKS.registerBlock("farm_cart", p -> new Display(p, true));
@@ -50,15 +52,16 @@ public final class Rural {
             .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
     static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FarmBarrel.Storage>> BARREL_TYPE =
         TYPES.register("farm_barrel", () -> new BlockEntityType<>(FarmBarrel.Storage::new, BARREL.get()));
-    public static final List<DeferredBlock<? extends Block>> ALL = List.of(SIGN, CRATE, CROW, FENCE, PATH, BENCH, BARREL, TABLE, CART);
+    public static final List<DeferredBlock<? extends Block>> ALL = List.of(SIGN, CRATE, CROW, FENCE, PATH, BENCH, BARREL, TABLE, CART, PREP, STOVE);
     static final DeferredHolder<BlockEntityType<?>, BlockEntityType<Sample>> TYPE =
-        TYPES.register("farm_display", () -> new BlockEntityType<>(Sample::new, SIGN.get(), CRATE.get(), TABLE.get(), CART.get()));
+        TYPES.register("farm_display", () -> new BlockEntityType<>(Sample::new, SIGN.get(), CRATE.get(), TABLE.get(), CART.get(), PREP.get(), STOVE.get()));
 
     private static BlockBehaviour.Properties wood(BlockBehaviour.Properties p) {
         return p.strength(1.5f).sound(SoundType.WOOD).noOcclusion();
     }
 
     public static void register(IEventBus bus) {
+        Kitchen.registerDishes();
         ALL.forEach(ITEMS::registerSimpleBlockItem);
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -155,7 +158,7 @@ public final class Rural {
         final NonNullList<ItemStack> items;
         Sample(BlockPos pos, BlockState state) {
             super(TYPE.get(), pos, state);
-            items = NonNullList.withSize(state.is(TABLE.get()) ? 4 : 1, ItemStack.EMPTY);
+            items = NonNullList.withSize((state.is(TABLE.get()) || state.is(PREP.get())) ? 4 : 1, ItemStack.EMPTY);
         }
 
         void set(int index, ItemStack value) {
