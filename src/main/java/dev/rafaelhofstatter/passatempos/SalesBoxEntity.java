@@ -14,7 +14,7 @@ import net.minecraft.world.level.storage.*;
 public final class SalesBoxEntity extends BaseContainerBlockEntity implements WorldlyContainer {
     static final int PAY = 27;
     private static final int[] INPUTS = IntStream.range(0, PAY).toArray();
-    private static final int[] OUTPUT = {PAY};
+    private static final int[] OUTPUT = IntStream.concat(IntStream.of(PAY), IntStream.range(0, PAY)).toArray();
     private NonNullList<ItemStack> items = NonNullList.withSize(PAY + 1, ItemStack.EMPTY);
 
     SalesBoxEntity(BlockPos pos, BlockState state) {
@@ -23,6 +23,8 @@ public final class SalesBoxEntity extends BaseContainerBlockEntity implements Wo
 
     static int price(ItemStack stack) {
         if (stack.isEmpty()) return 0;
+        if (Livestock.product(stack.getItem()))
+            return Livestock.units(stack.getOrDefault(Passatempos.Companion.getSeedQuality().get(), SeedQuality.GRAY));
         if (stack.is(Items.CARROT) || stack.is(Items.POTATO)) return 32;
         if (stack.is(Items.PUMPKIN) || stack.is(Items.WHEAT) || stack.is(Items.BEETROOT)) return 16;
         for (var crop : Garden.CROPS) if (stack.is(crop.produce().get())) return 16;
@@ -61,7 +63,9 @@ public final class SalesBoxEntity extends BaseContainerBlockEntity implements Wo
                 if (remaining == 0) break;
                 var stack = items.get(i);
                 if (stack.is(lot.item) && price(stack) == lot.units) {
-                    remaining -= ContainerHelper.removeItem(items, i, remaining).getCount();
+                    int sold = ContainerHelper.removeItem(items, i, remaining).getCount();
+                    remaining -= sold;
+                    if (lot.item == Items.MILK_BUCKET) items.set(i, new ItemStack(Items.BUCKET, sold));
                 }
             }
             earned += batches;
@@ -85,7 +89,7 @@ public final class SalesBoxEntity extends BaseContainerBlockEntity implements Wo
         return face != Direction.DOWN && canPlaceItem(slot, stack);
     }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction face) {
-        return face == Direction.DOWN && slot == PAY;
+        return face == Direction.DOWN && (slot == PAY || stack.is(Items.BUCKET));
     }
     @Override public int getContainerSize() { return PAY + 1; }
     @Override protected NonNullList<ItemStack> getItems() { return items; }

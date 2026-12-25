@@ -32,3 +32,5 @@ Membros podem consultar a lista e sair. Para sair de um grupo como fundador, tra
 O registro é opcional. Não demarca terrenos, não bloqueia construções, não cadastra animais nem compartilha dinheiro. Inventário, descobertas do [Diário alimentar](food_diary.md) e corações permanentes continuam individuais. A mesa não aceita funis.
 
 [Primeiros passos](index.md) · [Decoração rural](rural.md)
+
+[Amizade animal](livestock.md)

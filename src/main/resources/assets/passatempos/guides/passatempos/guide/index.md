@@ -29,3 +29,5 @@ navigation:
 - [Farm decorations](rural.md)
 - [Food Diary](food_diary.md)
 - [Farm Office Desk](farm_desk.md)
+
+[Animal friendship](livestock.md)

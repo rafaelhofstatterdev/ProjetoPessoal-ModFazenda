@@ -28,3 +28,7 @@ Por esmeralda, venda 16 grãos de café, 8 cafés torrados ou moídos, 4 coados 
 - [Banca de sementes](seed_stall.md)
 - [Cozinha](kitchen.md)
 - [Equipamentos e comércio](tools.md)
+
+[Amizade animal](livestock.md)
+
+Ovos, lã e leite rendem uma esmeralda por 10 unidades cinza, 5 amarelas (2×) ou 2 roxas (5×). Cada cor e qualidade forma um lote separado. Baldes vazios ficam nas entradas após a venda. O funil inferior também retira esses baldes.

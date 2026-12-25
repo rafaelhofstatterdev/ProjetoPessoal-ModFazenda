@@ -316,5 +316,11 @@
   "farm.passatempos.pending": "Invitation already sent.",
   "farm.passatempos.occupied": "Transfer leadership before leaving.",
   "farm.passatempos.invitation": "%s invited you to %s. Visit a Farm Office Desk.",
-  "farm.passatempos.ok": "Farm records updated."
+  "farm.passatempos.ok": "Farm records updated.",
+  "animal.passatempos.other": "Bonded to another player or farm",
+  "animal.passatempos.done": "Already cared for today",
+  "animal.passatempos.progress": "Friendship %s/1000 (+%s)",
+  "animal.passatempos.daily": "Petting %s   Feeding %s",
+  "config.jade.plugin_passatempos.friendship": "Animal friendship",
+  "sales.passatempos.animal": "Eggs, milk buckets or wool of one kind and color per emerald: 10 gray, 5 yellow or 2 purple. The sales box returns empty buckets."
 }

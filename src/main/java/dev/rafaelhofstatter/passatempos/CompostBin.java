@@ -39,6 +39,7 @@ public final class CompostBin extends Block {
     }
 
     static boolean accepts(ItemStack stack) {
+        if (Livestock.product(stack.getItem())) return false;
         return stack.is(Items.POISONOUS_POTATO) || (SalesBoxEntity.price(stack) > 0 &&
             (!SeedShop.seeds().contains(stack.getItem()) || SeedBag.quality(stack) == 0));
     }

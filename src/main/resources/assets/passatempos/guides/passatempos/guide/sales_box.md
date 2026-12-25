@@ -28,3 +28,7 @@ Per emerald, sell 16 coffee beans, 8 roasted or ground coffees, 4 filter coffees
 - [Seed Stall](seed_stall.md)
 - [Kitchen](kitchen.md)
 - [Equipment and trade](tools.md)
+
+[Animal friendship](livestock.md)
+
+Eggs, wool and milk earn one emerald per 10 gray, 5 yellow (2×) or 2 purple (5×) units. Each color and quality forms a separate batch. Empty buckets remain in input slots after sale. The bottom hopper also collects them.

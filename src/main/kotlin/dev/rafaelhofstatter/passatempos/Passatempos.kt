@@ -49,6 +49,7 @@ class Passatempos(bus: IEventBus) {
         SeedShop.register(bus)
         Rural.register(bus)
         FoodDiary.register(bus)
+        Livestock.register(bus)
         CompostBin.register(bus)
         Greenhouse.register(bus)
         Irrigation.register(bus)

@@ -316,5 +316,11 @@
   "farm.passatempos.pending": "Convite já enviado.",
   "farm.passatempos.occupied": "Transfira a liderança antes de sair.",
   "farm.passatempos.invitation": "%s convidou você para %s. Visite uma mesa administrativa.",
-  "farm.passatempos.ok": "Registro atualizado."
+  "farm.passatempos.ok": "Registro atualizado.",
+  "animal.passatempos.other": "Vínculo com outro jogador ou fazenda",
+  "animal.passatempos.done": "Este cuidado já foi feito hoje",
+  "animal.passatempos.progress": "Amizade %s/1000 (+%s)",
+  "animal.passatempos.daily": "Carinho %s   Alimentação %s",
+  "config.jade.plugin_passatempos.friendship": "Amizade animal",
+  "sales.passatempos.animal": "Ovos, baldes de leite ou lã do mesmo tipo e cor por esmeralda: 10 cinza, 5 amarelos ou 2 roxos. A caixa devolve os baldes vazios."
 }

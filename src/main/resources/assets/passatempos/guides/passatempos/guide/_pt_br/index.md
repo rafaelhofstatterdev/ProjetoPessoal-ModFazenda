@@ -29,3 +29,5 @@ navigation:
 - [Decoração rural](rural.md)
 - [Diário alimentar](food_diary.md)
 - [Mesa administrativa](farm_desk.md)
+
+[Amizade animal](livestock.md)

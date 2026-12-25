@@ -32,3 +32,5 @@ Members may view the roster and leave. A founder must transfer leadership before
 Registration is optional. It does not claim land, lock blocks, register animals or pool money. Inventory, [Food Diary](food_diary.md) discoveries and permanent hearts stay with each player. This desk does not accept hopper input.
 
 [Getting started](index.md) · [Farm decorations](rural.md)
+
+[Animal friendship](livestock.md)

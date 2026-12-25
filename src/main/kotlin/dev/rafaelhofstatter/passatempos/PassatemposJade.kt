@@ -8,10 +8,18 @@ import snownee.jade.api.config.IPluginConfig
 @WailaPlugin
 class PassatemposJade : IWailaPlugin {
     override fun registerClient(registration: IWailaClientRegistration) {
+        registration.registerEntityComponent(AnimalProvider, net.minecraft.world.entity.animal.Animal::class.java)
         registration.registerBlockComponent(CropProvider, CropBlock::class.java)
         registration.registerBlockComponent(CropProvider, PumpkinVine.Fruit::class.java)
         registration.registerBlockComponent(CropProvider, RiceCrop.Bed::class.java)
         registration.registerBlockComponent(CropProvider, net.minecraft.world.level.block.FarmlandBlock::class.java)
+    }
+
+    private object AnimalProvider : IEntityComponentProvider {
+        override fun getUid(): Identifier = Identifier.fromNamespaceAndPath(MOD_ID, "friendship")
+        override fun appendTooltip(tooltip: ITooltip, accessor: EntityAccessor, config: IPluginConfig) {
+            Livestock.details(accessor.entity).forEach { tooltip.add(it) }
+        }
     }
 
     private object CropProvider : IBlockComponentProvider {
