@@ -13,6 +13,9 @@ Os 12 alimentos da horta, do milho ao repolho, podem ser consumidos crus. Cada u
 
 [Bancada de preparo](prep_counter.md) → [Fogão rural](farm_stove.md)
 
+- [Diário alimentar](food_diary.md)
+- [Geleia de morango](strawberry_jam.md) — 1 morango, 1 açúcar e 1 frasco de vidro
+- [Picles de pepino](pickles.md) — 1 pepino, 1 cebola e 1 frasco de vidro
 - [Omelete](omelet.md) — 2 ovos e 1 cebola
 - [Sopa de legumes](garden_soup.md) — 1 cenoura, 1 batata e 1 tomate
 - [Arroz com feijão](rice_beans.md) — 1 arroz, 1 feijão e 1 cebola

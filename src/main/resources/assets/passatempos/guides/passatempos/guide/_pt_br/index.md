@@ -27,3 +27,4 @@ navigation:
 - [Cozinha](kitchen.md)
 - [Estufa](greenhouse.md)
 - [Decoração rural](rural.md)
+- [Diário alimentar](food_diary.md)

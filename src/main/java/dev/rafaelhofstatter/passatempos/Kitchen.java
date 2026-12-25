@@ -31,7 +31,9 @@ public class Kitchen extends Rural.Facing implements EntityBlock {
             dish("rice_beans", 9, MobEffects.HASTE, 60, "rice", "bean", "onion"),
             dish("cornbread", 7, null, 0, "corn", "wheat", "egg"),
             dish("farm_pizza", 10, MobEffects.SPEED, 60, "wheat", "tomato", "bell_pepper", "onion"),
-            dish("berry_pie", 8, MobEffects.REGENERATION, 10, "wheat", "strawberry", "egg", "sugar")
+            dish("berry_pie", 8, MobEffects.REGENERATION, 10, "wheat", "strawberry", "egg", "sugar"),
+            dish("strawberry_jam", 5, null, 0, "strawberry", "sugar", "glass_bottle"),
+            dish("pickles", 5, null, 0, "cucumber", "onion", "glass_bottle")
         ));
     }
 
@@ -39,6 +41,7 @@ public class Kitchen extends Rural.Facing implements EntityBlock {
         var prep = Rural.ITEMS.registerItem(name + "_mix", Item::new);
         var food = Rural.ITEMS.registerItem(name, p -> {
             var eating = Consumables.defaultFood();
+            if (List.of(ingredients).contains("glass_bottle")) p.stacksTo(1).usingConvertsTo(Items.GLASS_BOTTLE);
             if (effect != null) eating.onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(effect, seconds * 20), 1f));
             return new Item(p.food(new FoodProperties.Builder().nutrition(hunger).saturationModifier(.6f).build(), eating.build()));
         });

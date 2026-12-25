@@ -48,6 +48,7 @@ class Passatempos(bus: IEventBus) {
         items.register(bus)
         SeedShop.register(bus)
         Rural.register(bus)
+        FoodDiary.register(bus)
         CompostBin.register(bus)
         Greenhouse.register(bus)
         Irrigation.register(bus)
@@ -59,6 +60,7 @@ class Passatempos(bus: IEventBus) {
 
     private fun addSeeds(event: BuildCreativeModeTabContentsEvent) {
         if (event.tabKey == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(SeedShop.BAG.get())
+        if (event.tabKey == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(FoodDiary.BOOK.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.STALL.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.CALENDAR.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.BOX.get())

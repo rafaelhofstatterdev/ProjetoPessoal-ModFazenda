@@ -84,6 +84,7 @@ class PassatemposClient(bus: IEventBus, container: net.neoforged.fml.ModContaine
     }
 
     private fun showQuality(event: ItemTooltipEvent) {
+        FoodDiary.tooltip(event)
         if (event.itemStack.item == Greenhouse.PLAN.get()) {
             event.toolTip.add(Component.translatable("greenhouse.passatempos.hint"))
             event.toolTip.add(Component.translatable("greenhouse.passatempos.size").withColor(0x95ddae))

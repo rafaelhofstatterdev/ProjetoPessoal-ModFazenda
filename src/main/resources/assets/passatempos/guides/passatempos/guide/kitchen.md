@@ -13,6 +13,9 @@ All 12 garden foods from corn through cabbage can be eaten raw for 2 hunger poin
 
 [Prep Counter](prep_counter.md) → [Farm Stove](farm_stove.md)
 
+- [Food Diary](food_diary.md)
+- [Strawberry Jam](strawberry_jam.md) — 1 strawberry, 1 sugar and 1 glass bottle
+- [Pickles](pickles.md) — 1 cucumber, 1 onion and 1 glass bottle
 - [Omelet](omelet.md) — 2 eggs and 1 onion
 - [Vegetable Soup](garden_soup.md) — 1 carrot, 1 potato and 1 tomato
 - [Rice and Beans](rice_beans.md) — 1 rice, 1 bean and 1 onion

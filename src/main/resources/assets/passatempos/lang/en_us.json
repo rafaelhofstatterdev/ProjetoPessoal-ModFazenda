@@ -253,5 +253,16 @@
   "passatempos.configuration.kitchenParticles": "Kitchen particles",
   "passatempos.configuration.kitchenParticles.tooltip": "OFF disables, SOFT is gentle (default), STRONG increases intensity.",
   "passatempos.configuration.kitchenSounds": "Kitchen sounds",
-  "passatempos.configuration.kitchenSounds.tooltip": "OFF disables, SOFT is gentle (default), STRONG increases intensity."
+  "passatempos.configuration.kitchenSounds.tooltip": "OFF disables, SOFT is gentle (default), STRONG increases intensity.",
+  "item.passatempos.food_diary": "Food Diary",
+  "item.passatempos.strawberry_jam": "Strawberry Jam",
+  "item.passatempos.pickles": "Pickles",
+  "item.passatempos.strawberry_jam_mix": "Strawberry Jam Mix",
+  "item.passatempos.pickles_mix": "Pickling Mix",
+  "diary.passatempos.new": "Not tasted yet",
+  "diary.passatempos.seen": "Already tasted",
+  "diary.passatempos.gain": "+½ heart permanently!",
+  "diary.passatempos.next": "New foods until +½ heart: %s",
+  "diary.passatempos.total": "Tasted %s/%s  •  Bonus +%s ♥",
+  "diary.passatempos.legend": "Green ✓ tasted   •   Cream ○ missing"
 }
