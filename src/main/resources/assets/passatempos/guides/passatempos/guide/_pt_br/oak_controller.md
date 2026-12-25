@@ -9,6 +9,8 @@ item_ids:
 
 # Controlador de estufa de carvalho
 
+O painel com moldura de cobre fica verde quando a estrutura está completa. Se estiver vermelho, clique para localizar a falha.
+
 Fique do lado de fora, olhe para dentro da horta e mire no chão no centro da fachada. A porta precisa de apoio firme nesse bloco e no da direita. Reserve seis blocos de cada lado e doze à frente. A estufa mede 13×13 por fora e chega a oito blocos de altura. A área interna de 11×11 comporta um aspersor central. A obra preserva as plantas e não cria o piso.
 
 Com a planta na mão, a projeção verde indica espaço livre. A vermelha destaca os obstáculos. O painel mostra o estoque e a quantidade necessária. Clique com o botão direito para fixar a posição. Afaste-se para conferir a projeção. Agache e clique para desfazer a marcação ou clique novamente sem agachar para construir.

@@ -9,6 +9,14 @@ item_ids:
 
 # Composteira agrícola
 
+Cada marca verde representa uma porção. Com quatro marcas, use o ingrediente final para retirar o adubo.
+
+<GameScene zoom="2">
+  <Block id="passatempos:compost_bin" x="4" y="0" z="0" p:fill="0" />
+  <Block id="passatempos:compost_bin" x="2" y="0" z="0" p:fill="2" />
+  <Block id="passatempos:compost_bin" x="0" y="0" z="0" p:fill="4" />
+</GameScene>
+
 Coloque uma composteira comum no centro da bancada e preencha com tábuas os sete espaços das laterais e da linha inferior. Clique na composteira agrícola quatro vezes com sobras das 21 culturas, sementes cinzas, batatas venenosas, milho assado ou salada. As barras mostram o progresso. Finalize com um ingrediente para receber quatro doses.
 
 - Farinha de osso produz adubo de crescimento. Ele aumenta em 50% as tentativas naturais de crescimento e o avanço com farinha de osso.
