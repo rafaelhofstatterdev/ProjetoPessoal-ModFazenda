@@ -19,6 +19,8 @@ As sobras ficam na caixa. Quando o pagamento atingir 64 esmeraldas, retire algum
 
 No JEI, consulte as receitas da caixa de vendas e abra a aba de informações para ver os lotes. A mesma aba nos produtos mostra a quantidade por esmeralda. Para sementes, confira a cor da estrela antes de vender. O espaço Pagamento guarda as esmeraldas.
 
+Por esmeralda, venda 16 cerejas, 8 cafés torrados ou moídos, 4 coados ou 2 bebidas especiais do mesmo tipo.
+
 <Recipe id="passatempos:sales_box" />
 
 ## Veja também

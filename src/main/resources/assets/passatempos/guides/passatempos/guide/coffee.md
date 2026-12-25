@@ -6,8 +6,6 @@ navigation:
 item_ids:
   - passatempos:coffee_seeds
   - passatempos:coffee
-  - passatempos:roasted_coffee
-  - passatempos:brewed_coffee
 ---
 
 # Coffee
@@ -16,10 +14,8 @@ item_ids:
 
 Buy a gray seed for one emerald at the [stall](seed_stall.md) or break the wild Passatempos plant in new chunks. Sow on farmland.
 
-Coffee grows on a permanent bush. Roast the cherry in a furnace. Combine roasted coffee with a bowl and a water bucket. Crafting returns the bucket. Drink to restore four hunger points and recover the bowl. Sell cherries before processing. In survival, right-click at 100% to harvest. The plant returns to flowering with its star intact.
+Coffee is perennial. Right-click at 100% in survival to harvest. The bush returns to flowering with its star intact. Yellow and purple stars multiply growth and yield by 2 and 5. Use a greenhouse off-season. Sell or compost the cherry, or follow these three stages to brew coffee. Furnaces and crafting tables cannot process coffee.
 
-Sell 16 raw units for one emerald or use the [composter](compost_bin.md). Yellow and purple [stars](quality.md) multiply growth and yield by 2 and 5. A [greenhouse](greenhouse.md) allows year-round growth.
-
-<Recipe id="passatempos:roasted_coffee" />
-
-<Recipe id="passatempos:brewed_coffee" />
+- [Coffee Roaster](roaster.md)
+- [Coffee Mill](coffee_mill.md)
+- [Coffee Maker](coffee_maker.md)
