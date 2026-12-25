@@ -42,6 +42,10 @@ Plant and harvest in any season. Out of season, crops retain their stage and sta
 
 Soft colors change on the first day of each season in temperate Overworld biomes. Look for butterflies and bees over grass on dry spring and summer days. Watch for fireflies after dusk in summer.
 
+Plant small flowers such as poppies and dandelions on grass. Watch from two blocks away. Insects land for about three seconds and fly away when approached. Without flowers, they fly over grass. Butterfly markings and colors change between spring and summer. About 5% have the rare seasonal color.
+
+On dry summer nights, look for groups of three fireflies above water, short grass or flowers. Each flashes at its own pace. If insects are missing, check the time, rain, biome and setting below.
+
 Nearby grass shows petals in spring, dry leaves in autumn and thin snow in winter. These are local visual effects. Insects cannot sting, pollinate or be caught. Nothing accumulates, occupies space or affects harvests.
 
 Open Mods → Passatempos → Configure and select the client configuration. Seasonal visuals default to SOFT. Choose STRONG for more pronounced effects or OFF to disable them. This only changes your view. The calendar and crop rules remain active.

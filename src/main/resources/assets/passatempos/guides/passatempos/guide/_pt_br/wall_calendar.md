@@ -42,6 +42,10 @@ Você pode plantar e colher em qualquer época. Fora da estação, a planta cons
 
 As cores suaves mudam no primeiro dia da estação nos biomas temperados da superfície. Em dias sem chuva, procure abelhas e borboletas sobre a grama na primavera e no verão. Ao anoitecer no verão, procure vaga-lumes.
 
+Plante flores pequenas, como papoulas e dentes-de-leão, na grama. Observe a dois blocos de distância. Os insetos pousam por cerca de três segundos e se afastam se você chegar perto. Sem flores, eles circulam sobre a grama. As borboletas mudam de estampa e cor entre primavera e verão. Cerca de 5% têm a cor rara da estação.
+
+Em noites secas de verão, procure grupos de três vaga-lumes sobre a água, a grama baixa ou as flores. Cada um pisca em seu próprio ritmo. Se não encontrar insetos, confira o horário, a chuva, o bioma e a configuração abaixo.
+
 Na grama próxima aparecem pétalas na primavera, folhas secas no outono e neve fina no inverno. São efeitos visuais locais. Os insetos não picam, não polinizam e não podem ser capturados. Nada se acumula, ocupa espaço ou altera as colheitas.
 
 Abra Mods → Passatempos → Configurar e entre na configuração do cliente. Selecione a intensidade da ambientação sazonal. SOFT é suave e vem ativado por padrão. STRONG intensifica os efeitos e OFF os desliga. Essa escolha só afeta sua tela. O calendário e as regras agrícolas continuam funcionando.
