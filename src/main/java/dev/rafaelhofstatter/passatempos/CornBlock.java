@@ -31,6 +31,8 @@ public final class CornBlock extends Garden.Vegetable {
 
     private CornBlock top() {
         return switch (species) {
+            case "hops" -> Garden.HOPS_TOP.get();
+            case "cane" -> Garden.CANE_TOP.get();
             case "bean" -> Garden.BEAN_TOP.get();
             case "cucumber" -> Garden.CUCUMBER_TOP.get();
             default -> Garden.TOP.get();
@@ -49,7 +51,7 @@ public final class CornBlock extends Garden.Vegetable {
     }
 
     private BlockState orient(BlockState state, LevelReader level, BlockPos pos) {
-        if (species.equals("corn") || !state.is(this)) return state;
+        if (species.equals("corn") || species.equals("cane") || !state.is(this)) return state;
         if (upper) {
             var below = level.getBlockState(pos.below());
             return below.is(base()) ? state.setValue(HORIZONTAL_FACING, below.getValue(HORIZONTAL_FACING)) : state;
@@ -60,6 +62,11 @@ public final class CornBlock extends Garden.Vegetable {
 
     private Direction supportDirection(LevelReader level, BlockPos pos) {
 
+        if (species.equals("cane")) {
+            for (var dir : Direction.Plane.HORIZONTAL)
+                if (level.getFluidState(pos.below().relative(dir)).is(net.minecraft.tags.FluidTags.WATER)) return dir;
+            return null;
+        }
         for (var dir : Direction.Plane.HORIZONTAL)
             if (level.getBlockState(pos.relative(dir)).is(Garden.TRELLIS.get())) return dir;
         return null;
@@ -70,12 +77,12 @@ public final class CornBlock extends Garden.Vegetable {
     }
 
     private boolean room(Level level, BlockPos pos) {
-        return !upper && level.isInWorldBounds(pos.above()) && (level.isEmptyBlock(pos.above()) || level.getBlockState(pos.above()).is(top()));
+        return !upper && (!species.equals("cane") || supportDirection(level, pos) != null) && level.isInWorldBounds(pos.above()) && (level.isEmptyBlock(pos.above()) || level.getBlockState(pos.above()).is(top()));
     }
 
     @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
-        return !upper && (level.isEmptyBlock(pos.above()) || level.getBlockState(pos.above()).is(top())) && super.isValidBonemealTarget(level, pos, state);
+        return !upper && (!species.equals("cane") || supportDirection(level, pos) != null) && (level.isEmptyBlock(pos.above()) || level.getBlockState(pos.above()).is(top())) && super.isValidBonemealTarget(level, pos, state);
     }
 
     @Override

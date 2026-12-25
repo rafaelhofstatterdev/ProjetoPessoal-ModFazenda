@@ -9,7 +9,7 @@ item_ids:
 
 # Painel de porta de correr
 
-A porta abre ao se aproximar por qualquer lado. A luz verde indica 25% a mais de tentativas de crescimento natural nas 17 culturas plantadas no piso. Uma planta roxa com adubo de crescimento recebe em média 9,375× as tentativas normais. O bônus não afeta a farinha de osso nem dispensa luz.
+A porta abre ao se aproximar por qualquer lado. A luz verde indica 25% a mais de tentativas de crescimento natural nas 21 culturas plantadas no piso. Uma planta roxa com adubo de crescimento recebe em média 9,375× as tentativas normais. O bônus não afeta a farinha de osso nem dispensa luz.
 
 Se a luz ficar vermelha, clique no controlador à esquerda da entrada. Ele indica a primeira peça ausente e verifica a estrutura a cada segundo. Se faltar o controlador, recoloque-o primeiro, olhando para dentro. Use vidro quadriculado nas paredes e no telhado. A inclinação se ajusta à posição. Cada folha da porta usa dois painéis de correr, um sobre o outro.
 

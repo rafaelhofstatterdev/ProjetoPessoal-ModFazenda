@@ -7,7 +7,7 @@ navigation:
 
 # Estufa
 
-Com a luz verde, as 17 culturas crescem o ano inteiro e recebem 25% a mais de tentativas naturais. Se a estrutura estiver incompleta, consulte o [Calendário agrícola](wall_calendar.md).
+Com a luz verde, as 21 culturas crescem o ano inteiro e recebem 25% a mais de tentativas naturais. Se a estrutura estiver incompleta, consulte o [Calendário agrícola](wall_calendar.md).
 
 A nova estufa tem estrutura de carvalho reforçada com cobre, vidro quadriculado e telhado de duas águas.
 
@@ -30,7 +30,7 @@ Com a planta na mão, a projeção verde indica espaço livre. A vermelha destac
 
 No modo sobrevivência, a confirmação consome a planta e reserva todas as peças de uma vez. O controlador aparece primeiro e a montagem segue da base ao telhado em 15 segundos. Mantenha a área carregada. Se algo bloquear a obra, clique no controlador para localizar o obstáculo. Retire-o para continuar. Quebrar o controlador interrompe a construção e devolve as peças reservadas ainda não instaladas.
 
-A porta abre ao se aproximar por qualquer lado. A luz verde indica 25% a mais de tentativas de crescimento natural nas 17 culturas plantadas no piso. Uma planta roxa com adubo de crescimento recebe em média 9,375× as tentativas normais. O bônus não afeta a farinha de osso nem dispensa luz.
+A porta abre ao se aproximar por qualquer lado. A luz verde indica 25% a mais de tentativas de crescimento natural nas 21 culturas plantadas no piso. Uma planta roxa com adubo de crescimento recebe em média 9,375× as tentativas normais. O bônus não afeta a farinha de osso nem dispensa luz.
 
 Se a luz ficar vermelha, clique no controlador à esquerda da entrada. Ele indica a primeira peça ausente e verifica a estrutura a cada segundo. Se faltar o controlador, recoloque-o primeiro, olhando para dentro. Use vidro quadriculado nas paredes e no telhado. A inclinação se ajusta à posição. Cada folha da porta usa dois painéis de correr, um sobre o outro.
 

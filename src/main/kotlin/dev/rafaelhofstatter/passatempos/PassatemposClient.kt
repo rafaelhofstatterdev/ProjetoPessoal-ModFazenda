@@ -118,7 +118,7 @@ class PassatemposClient(bus: IEventBus, container: net.neoforged.fml.ModContaine
             net.minecraft.world.item.Items.PUMPKIN_SEEDS -> "pumpkin"
             else -> when (val plant = (event.itemStack.item as? net.minecraft.world.item.BlockItem)?.block) {
                 is RiceCrop -> "rice"
-                is CornBlock -> if (plant.species == "corn") null else "trellis"
+                is CornBlock -> when (plant.species) { "corn" -> null; "cane" -> "cane"; else -> "trellis" }
                 else -> null
             }
         }

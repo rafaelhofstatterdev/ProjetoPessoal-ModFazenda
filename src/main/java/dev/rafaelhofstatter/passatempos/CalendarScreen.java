@@ -12,7 +12,7 @@ public final class CalendarScreen extends SeedScreens.Panel<WallCalendar.Menu> {
     private static final int[] COLORS = {0xff487145, 0xff996020, 0xff984932, 0xff44647a};
 
     CalendarScreen(WallCalendar.Menu menu, Inventory inv, Component title) {
-        super(menu, inv, title, 312, 215);
+        super(menu, inv, title, 312, 238);
     }
 
     private static Component date(int day) {
@@ -47,14 +47,14 @@ public final class CalendarScreen extends SeedScreens.Panel<WallCalendar.Menu> {
         }
         for (int season = 0; season < 4; season++) {
             int x = 7 + 75 * season;
-            g.fill(x, 57, x+73, 209, season == current ? COLORS[season] : 0xffc59b69);
-            g.fill(x+1, 72, x+72, 208, season == current ? 0xfffff2cb : 0xfff0d7a9);
+            g.fill(x, 57, x+73, 232, season == current ? COLORS[season] : 0xffc59b69);
+            g.fill(x+1, 72, x+72, 231, season == current ? 0xfffff2cb : 0xfff0d7a9);
             g.fill(x, 57, x+73, 71, COLORS[season]);
             g.centeredText(font, Seasons.name(season), x+36, 60, CREAM);
             int count = 0;
             for (int crop = 0; crop < SeedShop.seeds().size(); crop++)
                 if (Seasons.favorable(crop, season)) count++;
-            int spacing = Math.min(17, 134 / count);
+            int spacing = Math.min(17, 156 / count);
             int y = 73;
             for (int crop = 0; crop < SeedShop.seeds().size(); crop++) {
                 if (!Seasons.favorable(crop, season)) continue;
@@ -64,7 +64,7 @@ public final class CalendarScreen extends SeedScreens.Panel<WallCalendar.Menu> {
                     case 2 -> Items.CARROT;
                     case 3 -> Items.POTATO;
                     case 16 -> Items.PUMPKIN;
-                    default -> Garden.CROPS.get(crop - 4).produce().get();
+                    default -> Garden.CROPS.get(crop > 16 ? crop - 5 : crop - 4).produce().get();
                 };
                 g.item(new ItemStack(icon), x+1, y);
                 var label = Component.translatable("passatempos.stall." + crop);

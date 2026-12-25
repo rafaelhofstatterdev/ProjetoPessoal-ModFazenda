@@ -1,0 +1,19 @@
+---
+navigation:
+  title: Cane
+  icon: passatempos:cane_seeds
+  parent: passatempos:crops.md
+item_ids:
+  - passatempos:cane_seeds
+  - minecraft:sugar_cane
+---
+
+# Cane
+
+**Summer** · [Farm calendar](wall_calendar.md)
+
+Buy a gray seed for one emerald at the [stall](seed_stall.md) or break the wild Passatempos plant in new chunks. Sow on farmland.
+
+Keep water directly beside the farmland and two blocks clear above it. Use seeds instead of ordinary cane. Harvest Minecraft sugar cane for paper and sugar. In survival, right-click at 100% to harvest. The plant returns to flowering with its star intact.
+
+Sell 16 raw units for one emerald or use the [composter](compost_bin.md). Yellow and purple [stars](quality.md) multiply growth and yield by 2 and 5. A [greenhouse](greenhouse.md) allows year-round growth.

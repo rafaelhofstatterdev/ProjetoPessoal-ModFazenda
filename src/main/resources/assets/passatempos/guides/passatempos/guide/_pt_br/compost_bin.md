@@ -9,7 +9,7 @@ item_ids:
 
 # Composteira agrícola
 
-Coloque uma composteira comum no centro da bancada e preencha com tábuas os sete espaços das laterais e da linha inferior. Clique na composteira agrícola quatro vezes com sobras das 17 culturas, sementes cinzas, batatas venenosas, milho assado ou salada. As barras mostram o progresso. Finalize com um ingrediente para receber quatro doses.
+Coloque uma composteira comum no centro da bancada e preencha com tábuas os sete espaços das laterais e da linha inferior. Clique na composteira agrícola quatro vezes com sobras das 21 culturas, sementes cinzas, batatas venenosas, milho assado ou salada. As barras mostram o progresso. Finalize com um ingrediente para receber quatro doses.
 
 - Farinha de osso produz adubo de crescimento. Ele aumenta em 50% as tentativas naturais de crescimento e o avanço com farinha de osso.
 - Açúcar produz adubo de produção. Ele aumenta em 50% a quantidade de alimentos, sem multiplicar sementes.

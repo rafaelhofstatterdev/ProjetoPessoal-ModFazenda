@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "passatempos:coffee",
+  "cookingtime": 200,
+  "experience": 0.35,
+  "result": {
+    "id": "passatempos:roasted_coffee"
+  }
+}

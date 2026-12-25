@@ -28,8 +28,8 @@ class SeedQualityTest {
     }
 
     @Test
-    fun newCropsParticipateInTradeAndOnlyThreeReflower() {
-        assertEquals(17, SeedShop.seeds().distinct().size)
+    fun newCropsParticipateInTradeAndReflower() {
+        assertEquals(21, SeedShop.seeds().distinct().size)
         val recurring = mutableSetOf<String>()
         for (crop in Garden.CROPS) {
             assertEquals(16, SalesBoxEntity.price(ItemStack(crop.produce().get())))
@@ -40,7 +40,8 @@ class SeedQualityTest {
             if (Garden.recurring(plant.getStateForAge(7))) recurring.add(plant.descriptionId)
         }
         assertEquals(setOf("block.passatempos.cucumber_crop", "block.passatempos.eggplant_crop",
-            "block.passatempos.strawberry_crop"), recurring)
+            "block.passatempos.strawberry_crop", "block.passatempos.hops_crop",
+            "block.passatempos.cane_crop", "block.passatempos.coffee_crop"), recurring)
         assertEquals(16, SalesBoxEntity.price(ItemStack(Items.PUMPKIN)))
         assertTrue(CompostBin.accepts(ItemStack(Items.PUMPKIN_SEEDS)))
     }

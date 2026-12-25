@@ -14,7 +14,11 @@
     "passatempos:wild_strawberry",
     "passatempos:wild_eggplant",
     "passatempos:wild_cabbage",
-    "passatempos:wild_pumpkin"
+    "passatempos:wild_pumpkin",
+    "passatempos:wild_cotton",
+    "passatempos:wild_coffee",
+    "passatempos:wild_hops",
+    "passatempos:wild_cane"
   ],
   "step": "vegetal_decoration"
 }

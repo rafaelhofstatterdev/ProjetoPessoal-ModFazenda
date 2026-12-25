@@ -24,15 +24,15 @@ Plant and harvest in any season. Out of season, crops retain their stage and sta
 
 ## Spring
 
-[Wheat](wheat.md), [Carrot](carrot.md), [Potato](potato.md), [Onion](onion.md), [Lettuce](lettuce.md), [Bean](bean.md), [Strawberry](strawberry.md).
+[Wheat](wheat.md), [Carrot](carrot.md), [Potato](potato.md), [Onion](onion.md), [Lettuce](lettuce.md), [Bean](bean.md), [Strawberry](strawberry.md), [Coffee](coffee.md).
 
 ## Summer
 
-[Corn](corn.md), [Tomato](tomato.md), [Pepper](bell_pepper.md), [Rice](rice.md), [Soybean](soybean.md), [Bean](bean.md), [Cucumber](cucumber.md), [Eggplant](eggplant.md).
+[Corn](corn.md), [Tomato](tomato.md), [Pepper](bell_pepper.md), [Rice](rice.md), [Soybean](soybean.md), [Bean](bean.md), [Cucumber](cucumber.md), [Eggplant](eggplant.md), [Cotton](cotton.md), [Coffee](coffee.md), [Hops](hops.md), [Cane](cane.md).
 
 ## Autumn
 
-[Wheat](wheat.md), [Beetroot](beetroot.md), [Carrot](carrot.md), [Corn](corn.md), [Onion](onion.md), [Lettuce](lettuce.md), [Soybean](soybean.md), [Eggplant](eggplant.md), [Cabbage](cabbage.md), [Pumpkin](pumpkin.md).
+[Wheat](wheat.md), [Beetroot](beetroot.md), [Carrot](carrot.md), [Corn](corn.md), [Onion](onion.md), [Lettuce](lettuce.md), [Soybean](soybean.md), [Eggplant](eggplant.md), [Cabbage](cabbage.md), [Pumpkin](pumpkin.md), [Cotton](cotton.md).
 
 ## Winter
 

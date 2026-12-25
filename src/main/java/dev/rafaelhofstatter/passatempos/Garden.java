@@ -43,17 +43,20 @@ public final class Garden {
         return new FoodProperties.Builder().nutrition(points).saturationModifier(saturation).build();
     }
 
-    public record Variety(DeferredBlock<Vegetable> crop, DeferredItem<BlockItem> seed, DeferredItem<Item> produce) {}
+    public record Variety(DeferredBlock<Vegetable> crop, DeferredItem<BlockItem> seed, java.util.function.Supplier<Item> produce) {}
 
     private static Variety registerCrop(String name) {
         var block = BLOCKS.<Vegetable>registerBlock(name + "_crop",
             p -> switch (name) {
-                case "corn", "bean", "cucumber" -> new CornBlock(p, false, name);
+                case "corn", "bean", "cucumber", "hops", "cane" -> new CornBlock(p, false, name);
                 case "rice" -> new RiceCrop(p);
                 default -> new Vegetable(p);
             });
         BLOCKS.registerBlock("wild_" + name, p -> new BushBlock(plant(p)));
         var seed = ITEMS.registerItem(name + "_seeds", p -> new BlockItem(block.get(), p.useItemDescriptionPrefix()));
+        if (name.equals("cane")) return new Variety(block, seed, () -> Items.SUGAR_CANE);
+        if (name.equals("cotton") || name.equals("coffee") || name.equals("hops"))
+            return new Variety(block, seed, ITEMS.registerItem(name, Item::new));
         var produce = ITEMS.registerItem(name, p -> new Item(p.food(food(2, 0.3f))));
         return new Variety(block, seed, produce);
     }
@@ -61,7 +64,14 @@ public final class Garden {
     public static final List<Variety> CROPS = List.of(registerCrop("corn"), registerCrop("tomato"),
         registerCrop("onion"), registerCrop("lettuce"), registerCrop("bell_pepper"),
         registerCrop("rice"), registerCrop("soybean"), registerCrop("bean"), registerCrop("cucumber"),
-        registerCrop("strawberry"), registerCrop("eggplant"), registerCrop("cabbage"));
+        registerCrop("strawberry"), registerCrop("eggplant"), registerCrop("cabbage"),
+        registerCrop("cotton"), registerCrop("coffee"), registerCrop("hops"), registerCrop("cane"));
+    public static final DeferredItem<Item> ROASTED_COFFEE = ITEMS.registerItem("roasted_coffee", Item::new);
+    public static final DeferredItem<Item> BREW = ITEMS.registerItem("brewed_coffee",
+        p -> new Item(p.stacksTo(1).food(food(4, 0.5f), net.minecraft.world.item.component.Consumables.DEFAULT_DRINK)
+            .usingConvertsTo(Items.BOWL)));
+    static final DeferredBlock<CornBlock> HOPS_TOP = BLOCKS.registerBlock("hops_top", p -> new CornBlock(p.noLootTable(), true, "hops"));
+    static final DeferredBlock<CornBlock> CANE_TOP = BLOCKS.registerBlock("cane_top", p -> new CornBlock(p.noLootTable(), true, "cane"));
     static final DeferredBlock<CornBlock> TOP = BLOCKS.registerBlock("corn_top", p -> new CornBlock(p.noLootTable(), true, "corn"));
     static final DeferredBlock<CornBlock> BEAN_TOP = BLOCKS.registerBlock("bean_top", p -> new CornBlock(p.noLootTable(), true, "bean"));
     static final DeferredBlock<CornBlock> CUCUMBER_TOP = BLOCKS.registerBlock("cucumber_top", p -> new CornBlock(p.noLootTable(), true, "cucumber"));
@@ -76,7 +86,8 @@ public final class Garden {
         if (!(state.getBlock() instanceof Vegetable crop) || !crop.isMaxAge(state)) return false;
         return switch (crop.getDescriptionId()) {
             case "block.passatempos.strawberry_crop", "block.passatempos.cucumber_crop",
-                 "block.passatempos.eggplant_crop" -> true;
+                 "block.passatempos.eggplant_crop", "block.passatempos.coffee_crop",
+                 "block.passatempos.hops_crop", "block.passatempos.cane_crop" -> true;
             default -> false;
         };
     }
