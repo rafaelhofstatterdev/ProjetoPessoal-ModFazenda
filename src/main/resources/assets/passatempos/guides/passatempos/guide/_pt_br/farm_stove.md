@@ -1,0 +1,25 @@
+---
+navigation:
+  title: Fogão rural
+  icon: passatempos:farm_stove
+  parent: passatempos:kitchen.md
+item_ids:
+  - passatempos:farm_stove
+---
+
+# Fogão rural
+
+Clique com o botão direito com um preparo e depois com um carvão mineral ou vegetal. A frigideira cozinha uma porção em 8 segundos com a área carregada. Quando o fogo apagar, clique com a mão vazia para retirar. O prato nunca queima. Antes de acender, também pode retirar o preparo. Quebrar o fogão aceso devolve o preparo e perde o combustível.
+
+Fabrique na bancada de trabalho. As peças podem ficar separadas. O uso é manual, sem funis.
+
+<Recipe id="passatempos:farm_stove" />
+
+[Bancada de preparo](prep_counter.md)
+
+- [Omelete](omelet.md) — 2 ovos e 1 cebola
+- [Sopa de legumes](garden_soup.md) — 1 cenoura, 1 batata e 1 tomate
+- [Arroz com feijão](rice_beans.md) — 1 arroz, 1 feijão e 1 cebola
+- [Pão de milho](cornbread.md) — 1 milho, 1 trigo e 1 ovo
+- [Pizza da fazenda](farm_pizza.md) — 1 trigo, 1 tomate, 1 pimentão e 1 cebola
+- [Torta de morango](berry_pie.md) — 1 trigo, 1 morango, 1 ovo e 1 açúcar

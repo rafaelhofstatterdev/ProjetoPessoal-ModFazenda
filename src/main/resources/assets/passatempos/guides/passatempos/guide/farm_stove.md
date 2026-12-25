@@ -1,0 +1,25 @@
+---
+navigation:
+  title: Farm Stove
+  icon: passatempos:farm_stove
+  parent: passatempos:kitchen.md
+item_ids:
+  - passatempos:farm_stove
+---
+
+# Farm Stove
+
+Right-click with an uncooked mix, then with one coal or charcoal. The pan cooks one serving in 8 seconds in loaded chunks. Once the fire goes out, right-click empty-handed to collect. Food never burns. You can retrieve an unheated mix the same way. Breaking a lit stove drops the mix and loses the fuel.
+
+Craft at a crafting table. Place the stations anywhere. Use them by hand without hoppers.
+
+<Recipe id="passatempos:farm_stove" />
+
+[Prep Counter](prep_counter.md)
+
+- [Omelet](omelet.md) — 2 eggs and 1 onion
+- [Vegetable Soup](garden_soup.md) — 1 carrot, 1 potato and 1 tomato
+- [Rice and Beans](rice_beans.md) — 1 rice, 1 bean and 1 onion
+- [Cornbread](cornbread.md) — 1 corn, 1 wheat and 1 egg
+- [Farm Pizza](farm_pizza.md) — 1 wheat, 1 tomato, 1 bell pepper and 1 onion
+- [Strawberry Pie](berry_pie.md) — 1 wheat, 1 strawberry, 1 egg and 1 sugar

@@ -1,0 +1,20 @@
+---
+navigation:
+  title: Omelet
+  icon: passatempos:omelet
+  parent: passatempos:kitchen.md
+item_ids:
+  - passatempos:omelet
+  - passatempos:omelet_mix
+---
+
+# Omelet
+
+**2 eggs and 1 onion**
+
+1. [Prep Counter](prep_counter.md) — right-click once per ingredient, then empty-handed to take the mix.
+2. [Farm Stove](farm_stove.md) — add the mix, then one coal or charcoal. After 8 seconds, collect empty-handed.
+
+One serving restores 6 hunger and up to 7.2 saturation.
+
+Eat when hungry or display on the [farm table](farm_table.md).

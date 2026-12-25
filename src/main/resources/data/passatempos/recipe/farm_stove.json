@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "CFC",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:stone",
+    "F": "minecraft:furnace",
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "passatempos:farm_stove",
+    "count": 1
+  }
+}

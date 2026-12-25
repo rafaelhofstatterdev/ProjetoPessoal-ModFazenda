@@ -87,6 +87,7 @@ class Passatempos(bus: IEventBus) {
             event.accept(SeedShop.MAKER.get())
         }
         if (event.tabKey == CreativeModeTabs.FOOD_AND_DRINKS) {
+            Kitchen.MENU.forEach { event.accept(it.prep().get()); event.accept(it.food().get()) }
             event.accept(Garden.BREW.get())
             event.accept(Garden.ESPRESSO.get())
             event.accept(Garden.LATTE.get())

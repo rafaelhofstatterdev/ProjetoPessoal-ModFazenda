@@ -22,7 +22,7 @@ public record RuralRenderer(ItemModelResolver resolver) implements BlockEntityRe
     }
     static class State extends BlockEntityRenderState {
         final ItemStackRenderState[] icons = java.util.stream.Stream.generate(ItemStackRenderState::new).limit(4).toArray(ItemStackRenderState[]::new);
-        boolean table, cart;
+        boolean table, cart, stove, prep;
         boolean crate;
         float angle;
     }
@@ -30,7 +30,9 @@ public record RuralRenderer(ItemModelResolver resolver) implements BlockEntityRe
     @Override public void extractRenderState(Rural.Sample sample, State state, float partial, Vec3 camera,
             ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(sample, state, partial, camera, overlay);
-        state.table = sample.getBlockState().is(Rural.TABLE.get());
+        state.stove = sample.getBlockState().is(Rural.STOVE.get());
+        state.prep = sample.getBlockState().is(Rural.PREP.get());
+        state.table = state.stove || state.prep || sample.getBlockState().is(Rural.TABLE.get());
         state.cart = sample.getBlockState().is(Rural.CART.get());
         state.crate = state.cart || sample.getBlockState().is(Rural.CRATE.get());
         state.angle = -sample.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot();
@@ -45,8 +47,10 @@ public record RuralRenderer(ItemModelResolver resolver) implements BlockEntityRe
                 var bounds = s.icons[i].getModelBoundingBox();
                 // Lay flat sprites on the cloth and keep volumetric models upright.
                 boolean flat = bounds.getZsize() < .2;
-                pose.translate(.25 + (i % 2) * .5, .815, .25 + (i / 2) * .5);
-                pose.scale(.45f,.45f,.45f);
+                if (s.stove) pose.translate(.5, 1.07, .5);
+                else pose.translate(.25 + (i % 2) * .5, s.prep ? 1.005 : .815, .25 + (i / 2) * .5);
+                float scale = s.stove ? .64f : .45f;
+                pose.scale(scale,scale,scale);
                 if (flat) pose.mulPose(Axis.XP.rotationDegrees(-90));
                 pose.translate(0, flat ? 0 : -bounds.minY, flat ? -bounds.minZ : 0);
                 s.icons[i].submit(pose, nodes, s.lightCoords, OverlayTexture.NO_OVERLAY, 0);
