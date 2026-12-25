@@ -1,0 +1,188 @@
+package dev.rafaelhofstatter.passatempos;
+
+import java.util.*;
+import net.minecraft.core.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.*;
+import net.minecraft.world.entity.player.*;
+
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.*;
+import static dev.rafaelhofstatter.passatempos.SeedShop.*;
+
+final class CoopStorage extends BaseContainerBlockEntity implements WorldlyContainer {
+    private static final int[] SLOTS = java.util.stream.IntStream.range(0,9).toArray();
+    private static final int[] NONE = {};
+    private NonNullList<ItemStack> items = NonNullList.withSize(9,ItemStack.EMPTY);
+    UUID farm;
+    String label = "";
+    int number;
+    final Map<UUID,String> status = new HashMap<>();
+    CoopStorage(BlockPos pos, BlockState state) { super(COOP_TYPE.get(),pos,state); }
+
+    static final int DURATION = 15 * 20;
+    private int elapsed = DURATION;
+    private int placed;
+    private boolean paid;
+    private BlockPos obstruction;
+
+    /** Every part except the controller, from the ground up. */
+    static List<CoopLayout.Piece> order(Direction inward) {
+        return CoopLayout.parts(inward).stream().filter(p -> !p.state().is(COOP.get()))
+            .sorted(Comparator.comparingInt(CoopLayout.Piece::y).thenComparingInt(CoopLayout.Piece::z)
+                .thenComparingInt(CoopLayout.Piece::x)).toList();
+    }
+    void begin(boolean paid) {
+        this.paid=paid;
+        elapsed=placed=0;
+        setChanged();
+    }
+    boolean building() { return elapsed<DURATION; }
+    Component progress() {
+        return obstruction==null ? Component.translatable("plan.passatempos.progress",elapsed*100/DURATION)
+            : Component.translatable("plan.passatempos.paused",obstruction.toShortString());
+    }
+    void advance(ServerLevel server) {
+        var site=Coop.layout(this);
+        var order=order(site.inward());
+        int due=(elapsed+1)*order.size()/DURATION;
+        while (placed<due) {
+            var part=order.get(placed);
+            var pos=site.at(part.x(),part.y(),part.z());
+            if (!Blueprint.clear(server,pos,part.y()==0) || !server.setBlock(pos,part.state(),
+                net.minecraft.world.level.block.Block.UPDATE_CLIENTS | net.minecraft.world.level.block.Block.UPDATE_KNOWN_SHAPE)) {
+                obstruction=pos;
+                return;
+            }
+            placed++;
+            setChanged();
+        }
+        obstruction=null;
+        elapsed++;
+        setChanged();
+    }
+    private void refund(ServerLevel server,BlockPos pos) {
+        paid=false;
+        var order=order(Coop.layout(this).inward());
+        var bill=new java.util.LinkedHashMap<Item,Integer>();
+        for (int i=placed;i<order.size();i++) bill.merge(order.get(i).state().getBlock().asItem(),1,Integer::sum);
+        bill.forEach((item,count) -> {
+            int limit=item.getDefaultInstance().getMaxStackSize();
+            for (int left=count;left>0;left-=limit)
+                net.minecraft.world.level.block.Block.popResource(server,pos,new ItemStack(item,Math.min(left,limit)));
+        });
+    }
+    @Override public int getContainerSize() { return 9; }
+    @Override protected NonNullList<ItemStack> getItems() { return items; }
+    @Override protected void setItems(NonNullList<ItemStack> stacks) { items=stacks; }
+    @Override protected Component getDefaultName() { return getBlockState().getBlock().getName(); }
+    @Override protected ChestMenu createMenu(int id,Inventory inv) {
+        return new ChestMenu(MenuType.GENERIC_9x1,id,inv,this,1) {
+            @Override protected Slot addSlot(Slot slot) {
+                if (slot.container==CoopStorage.this) return super.addSlot(new Slot(slot.container,slot.getContainerSlot(),slot.x,slot.y) {
+                    @Override public boolean mayPlace(ItemStack stack) { return canPlaceItem(getContainerSlot(),stack); }
+                });
+                return super.addSlot(slot);
+            }
+            @Override public boolean canDragTo(Slot slot) {
+                return slot.container!=CoopStorage.this || getBlockState().is(FEED.get());
+            }
+        };
+    }
+    @Override public boolean canPlaceItem(int i,ItemStack stack) {
+        return getBlockState().is(FEED.get()) && (stack.is(ItemTags.CHICKEN_FOOD) || Passatempos.Companion.getSeeds().contains(stack.getItem()));
+    }
+    @Override public int[] getSlotsForFace(Direction face) {
+        return (face==Direction.DOWN ? getBlockState().is(EGGS.get()) : getBlockState().is(FEED.get())) ? SLOTS : NONE;
+    }
+    @Override public boolean canPlaceItemThroughFace(int i,ItemStack stack,Direction face) {
+        return face!=Direction.DOWN && canPlaceItem(i,stack);
+    }
+    @Override public boolean canTakeItemThroughFace(int i,ItemStack stack,Direction face) {
+        return face==Direction.DOWN && getBlockState().is(EGGS.get());
+    }
+    int seed() {
+        int best=-1;
+        for (int i : SLOTS) if (canPlaceItem(i,items.get(i)) &&
+            (best<0 || SeedBag.quality(items.get(i))<SeedBag.quality(items.get(best)))) best=i;
+        return best;
+    }
+    boolean deposit(ItemStack egg) {
+        for (int i : SLOTS) {
+            var stack=items.get(i);
+            if (ItemStack.isSameItemSameComponents(stack,egg) && stack.getCount()+egg.getCount()<=stack.getMaxStackSize()) {
+                stack.grow(egg.getCount());
+                setChanged();
+                return true;
+            }
+        }
+        for (int i : SLOTS) if (items.get(i).isEmpty()) {
+            setItem(i,egg.copy());
+            return true;
+        }
+        return false;
+    }
+    void plate(int n,String name) {
+        if (number==n && label.equals(name)) return;
+        number=n;
+        label=name;
+        setChanged();
+        level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
+    }
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+    @Override public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        var tag=new CompoundTag();
+        tag.putString("label",label);
+        tag.putInt("number",number);
+        // The feeder and basket show their contents.
+        if (getBlockState().is(FEED.get()) || getBlockState().is(EGGS.get())) {
+            var out=TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING,registries);
+            ContainerHelper.saveAllItems(out,items);
+            tag.merge(out.buildResult());
+        }
+        return tag;
+    }
+    @Override public void setChanged() {
+        super.setChanged();
+        if (level!=null && !level.isClientSide() && (getBlockState().is(FEED.get()) || getBlockState().is(EGGS.get())))
+            level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
+    }
+    @Override protected void loadAdditional(ValueInput in) {
+        super.loadAdditional(in);
+        farm=in.read("farm",UUIDUtil.CODEC).orElse(null);
+        label=in.getStringOr("label","");
+        number=in.getIntOr("number",0);
+        elapsed=Math.clamp(in.getIntOr("elapsed",DURATION),0,DURATION);
+        placed=Math.max(0,in.getIntOr("placed",0));
+        paid=in.getBooleanOr("paid",false);
+        items=NonNullList.withSize(9,ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(in,items);
+    }
+    @Override protected void saveAdditional(ValueOutput out) {
+        super.saveAdditional(out);
+        if (farm!=null) out.store("farm",UUIDUtil.CODEC,farm);
+        if (building()) {
+            out.putInt("elapsed",elapsed);
+            out.putInt("placed",placed);
+            out.putBoolean("paid",paid);
+        }
+        out.putString("label",label);
+        out.putInt("number",number);
+        ContainerHelper.saveAllItems(out,items);
+    }
+    @Override public void preRemoveSideEffects(BlockPos pos,BlockState state) {
+        if (getBlockState().is(COOP.get()) && level instanceof ServerLevel server) {
+            if (paid && building()) refund(server,pos);
+            var data=Coop.registry(server);
+            for (var h : data.flock(Coop.dim(server),pos)) data.release(h.hen());
+        }
+        super.preRemoveSideEffects(pos,state);
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W W",
+    "WOW",
+    "WWW"
+  ],
+  "key": {
+    "W": "minecraft:wheat",
+    "O": "minecraft:oak_planks"
+  },
+  "result": {
+    "id": "passatempos:egg_basket",
+    "count": 1
+  }
+}

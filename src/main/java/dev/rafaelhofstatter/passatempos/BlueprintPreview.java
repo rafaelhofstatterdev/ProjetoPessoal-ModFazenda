@@ -21,7 +21,7 @@ public final class BlueprintPreview {
     // A held use key repeats in Minecraft. Require a release before confirmation.
     public static void input(net.neoforged.neoforge.client.event.InputEvent.InteractionKeyMappingTriggered event) {
         var player = Minecraft.getInstance().player;
-        if (!event.isUseItem() || player == null || !player.getItemInHand(event.getHand()).is(Greenhouse.PLAN.get())) return;
+        if (!event.isUseItem() || player == null || !(player.getItemInHand(event.getHand()).getItem() instanceof Blueprint)) return;
         if (held) {
             event.setCanceled(true);
             event.setSwingHand(false);
@@ -35,8 +35,8 @@ public final class BlueprintPreview {
         var player = game.player;
         if (!game.options.keyUse.isDown()) held = false;
         var level = game.level;
-        if (player == null || level == null || game.screen != null || !player.isHolding(Greenhouse.PLAN.get())) return;
-        var stack = player.getMainHandItem().is(Greenhouse.PLAN.get()) ? player.getMainHandItem() : player.getOffhandItem();
+        if (player == null || level == null || game.screen != null || !player.isHolding(item -> item.getItem() instanceof Blueprint)) return;
+        var stack = player.getMainHandItem().getItem() instanceof Blueprint ? player.getMainHandItem() : player.getOffhandItem();
         var site = Blueprint.pinned(stack, level);
         boolean pinned = site != null;
         if (!pinned) {
@@ -48,10 +48,9 @@ public final class BlueprintPreview {
             site = new Blueprint.Site(hit.getBlockPos().above(), player.getDirection());
         }
         var obstacles = new ArrayList<BlockPos>();
-        for (var cell : Greenhouse.OAK_SHELL) {
-            var pos = cell.at(site.front(), site.inward());
-            if (!Blueprint.clear(level, cell, pos)) obstacles.add(pos);
-        }
+        boolean coop = Blueprint.coop(stack);
+        var steps = Blueprint.steps(coop, site.front(), site.inward());
+        for (var step : steps) if (!Blueprint.clear(level, step.pos(), step.support())) obstacles.add(step.pos());
         boolean close = player.blockPosition().closerThan(site.front(), 24);
         boolean clear = obstacles.isEmpty() && close;
         int tint = clear ? 0x39efac : 0xff6257;
@@ -59,21 +58,16 @@ public final class BlueprintPreview {
         if (!close) lines.add(Component.translatable("plan.passatempos.far"));
         if (!obstacles.isEmpty()) lines.add(Component.translatable("plan.passatempos.obstacles", obstacles.size(),
             obstacles.getFirst().toShortString()).withColor(0xffab72));
-        if (!player.hasInfiniteMaterials()) Blueprint.required().forEach((item, count) -> {
+        if (!player.hasInfiniteMaterials()) Blueprint.required(coop).forEach((item, count) -> {
             int held = Blueprint.available(player.getInventory().getNonEquipmentItems(), item);
             lines.add(Component.literal(held + "/" + count + "  ").append(new ItemStack(item).getHoverName())
                 .withColor(held >= count ? 0xc9ffcc : 0xffbd85));
         });
         if (!close) return;
-        for (var cell : Greenhouse.OAK_SHELL) {
-            var pos = cell.at(site.front(), site.inward());
-            if (cell.part() == Greenhouse.Part.ROOF) {
-                roof(pos, site.inward(), cell.x(), tint);
-            } else {
-                boolean frame = cell.part() == Greenhouse.Part.BEAM || cell.part() == Greenhouse.Part.OAK_CONTROL;
-                var style = GizmoStyle.strokeAndFill(0x66000000 | tint, 1f, (frame ? 0x35000000 : 0x14000000) | tint);
-                Gizmos.cuboid(new AABB(pos).deflate(0.012), style);
-            }
+        for (var step : steps) {
+            if (step.roof() != null) roof(step.pos(), site.inward(), step.roof(), tint);
+            else Gizmos.cuboid(new AABB(step.pos()).deflate(0.012),
+                GizmoStyle.strokeAndFill(0x66000000 | tint, 1f, (step.frame() ? 0x35000000 : 0x14000000) | tint));
         }
         for (var pos : obstacles)
             Gizmos.cuboid(new AABB(pos).inflate(0.015), GizmoStyle.strokeAndFill(0xffffcf38, 3, 0xc0ff3424)).setAlwaysOnTop();

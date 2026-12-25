@@ -34,3 +34,5 @@ Registration is optional. It does not claim land, lock blocks, register animals 
 [Getting started](index.md) · [Farm decorations](rural.md)
 
 [Animal friendship](livestock.md)
+
+[Chicken Coop](coop.md) registers hens to your farm.

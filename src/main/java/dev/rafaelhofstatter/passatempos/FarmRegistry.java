@@ -36,8 +36,41 @@ final class FarmRegistry extends SavedData {
             return new Farm(id, name, crest, founder, group, pending);
         }
     }
-    static final Codec<FarmRegistry> CODEC = Farm.CODEC.listOf().fieldOf("farms").codec()
-        .xmap(FarmRegistry::new, registry -> registry.farms);
+    static final Codec<FarmRegistry> CODEC = RecordCodecBuilder.create(b -> b.group(
+        Farm.CODEC.listOf().fieldOf("farms").forGetter(r -> r.farms),
+        Roost.CODEC.listOf().optionalFieldOf("roosts",List.of()).forGetter(r -> List.copyOf(r.roosts.values()))
+    ).apply(b,FarmRegistry::new));
+
+    // Membership is separate from the permanent personal bond, even for unloaded hens.
+    record Roost(UUID hen, Person keeper, UUID farm, String dimension, net.minecraft.core.BlockPos controller, int slot) {
+        static final Codec<Roost> CODEC = RecordCodecBuilder.create(b -> b.group(
+            UUIDUtil.CODEC.fieldOf("hen").forGetter(Roost::hen),
+            Person.CODEC.fieldOf("keeper").forGetter(Roost::keeper),
+            UUIDUtil.CODEC.fieldOf("farm").forGetter(Roost::farm),
+            Codec.STRING.fieldOf("dimension").forGetter(Roost::dimension),
+            net.minecraft.core.BlockPos.CODEC.fieldOf("controller").forGetter(Roost::controller),
+            Codec.intRange(0,5).fieldOf("slot").forGetter(Roost::slot)).apply(b,Roost::new));
+    }
+    private final Map<UUID,Roost> roosts = new HashMap<>();
+    FarmRegistry(List<Farm> farms, List<Roost> homes) {
+        this(farms);
+        homes.forEach(h -> roosts.put(h.hen,h));
+    }
+    Roost home(UUID hen) { return roosts.get(hen); }
+    List<Roost> flock(String dim, net.minecraft.core.BlockPos pos) {
+        return roosts.values().stream().filter(h -> h.dimension.equals(dim) && h.controller.equals(pos)).toList();
+    }
+    boolean assign(Roost h) {
+        var farm = current(h.keeper.id);
+        if (farm == null || !farm.id.equals(h.farm) || home(h.hen)!=null ||
+            flock(h.dimension,h.controller).stream().anyMatch(r -> r.slot==h.slot)) return false;
+        roosts.put(h.hen,h);
+        setDirty();
+        return true;
+    }
+    void release(UUID hen) {
+        if (roosts.remove(hen)!=null) setDirty();
+    }
     static final SavedDataType<FarmRegistry> TYPE = new SavedDataType<>(
         Identifier.fromNamespaceAndPath(PassatemposKt.MOD_ID, "farms"), () -> new FarmRegistry(List.of()), CODEC);
 
@@ -116,6 +149,10 @@ final class FarmRegistry extends SavedData {
                 }
             }
         }
+        roosts.values().removeIf(h -> {
+            var group = current(h.keeper.id);
+            return group==null || !group.id.equals(h.farm);
+        });
         setDirty();
         return "";
     }

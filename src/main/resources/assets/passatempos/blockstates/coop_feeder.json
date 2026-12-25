@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "passatempos:block/coop_feeder",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "passatempos:block/coop_feeder",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "passatempos:block/coop_feeder",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "passatempos:block/coop_feeder",
+      "y": 270
+    }
+  }
+}

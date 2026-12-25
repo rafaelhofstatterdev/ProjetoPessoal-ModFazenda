@@ -58,7 +58,7 @@ public final class GreenhouseBuild extends BlockEntity {
         while (placed < due) {
             var cell = ORDER.get(placed);
             var pos = cell.at(front, inward);
-            if (!Blueprint.clear(server, cell, pos) ||
+            if (!Blueprint.clear(server, pos, cell.part() == Greenhouse.Part.SLIDER && cell.y() == 0) ||
                 !server.setBlock(pos, cell.state(inward), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE)) {
                 obstruction = pos;
                 return false;

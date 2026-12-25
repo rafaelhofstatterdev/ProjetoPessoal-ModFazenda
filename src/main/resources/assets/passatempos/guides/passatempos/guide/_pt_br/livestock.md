@@ -18,7 +18,7 @@ Cada cuidado conta uma vez por animal por dia do mundo, mesmo em grupo. A reprod
 
 ## Vínculo
 
-O primeiro cuidado vincula o animal à sua [fazenda](farm_desk.md). Todos os membros compartilham o progresso. Quem sai deixa de pontuar. Se a fazenda for dissolvida, o próximo cuidado refaz o vínculo mantendo os pontos. Sem fazenda, o vínculo é pessoal e continua assim mesmo após entrar em uma. Outros jogadores ainda podem coletar produtos.
+O primeiro cuidado cria um vínculo pessoal, mesmo que você faça parte de uma [fazenda](farm_desk.md). Ao registrar a galinha no [galinheiro](coop.md), todos os membros passam a cuidar dela e a compartilhar o progresso. O dono pode retirá-la quando quiser, mantendo os pontos. Vacas, ovelhas e cabras continuam pessoais. Outros jogadores ainda podem coletar produtos.
 
 ## Estrelas e venda
 

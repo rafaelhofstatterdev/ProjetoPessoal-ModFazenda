@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 
 public final class GreenhouseRenderer extends PictureInPictureRenderer<GreenhouseRenderer.View> {
-    record View(int x0, int y0, int x1, int y1, float scale, float yaw, float pitch) implements PictureInPictureRenderState {
+    record View(int x0, int y0, int x1, int y1, float scale, float yaw, float pitch, boolean coop) implements PictureInPictureRenderState {
         public ScreenRectangle scissorArea() { return null; }
         public ScreenRectangle bounds() { return PictureInPictureRenderState.getBounds(x0,y0,x1,y1,null); }
     }
@@ -27,6 +27,7 @@ public final class GreenhouseRenderer extends PictureInPictureRenderer<Greenhous
         event.register(View.class, GreenhouseRenderer::new);
     }
 
+    private record Model(int x, int y, int z, BlockState state) {}
     private final Map<BlockState, List<BakedQuad>> geometry = new IdentityHashMap<>();
     private Object previousModels;
     private GreenhouseRenderer(MultiBufferSource.BufferSource buffers) { super(buffers); }
@@ -49,8 +50,14 @@ public final class GreenhouseRenderer extends PictureInPictureRenderer<Greenhous
         light.setColor(-1);
         light.setLightCoords(15728880);
         light.setOverlayCoords(OverlayTexture.NO_OVERLAY);
-        for (var cell : Greenhouse.OAK_SHELL) {
-            var state = cell.state(Direction.SOUTH);
+        var cells = view.coop()
+            ? CoopLayout.parts(Direction.SOUTH).stream().map(p -> {
+                // The layout's x axis runs clockwise from the depth axis, as in the greenhouse plan.
+                return new Model(p.x(), p.y(), p.z(), p.state());
+            }).toList()
+            : Greenhouse.OAK_SHELL.stream().map(c -> new Model(c.x(), c.y(), c.z(), c.state(Direction.SOUTH))).toList();
+        for (var cell : cells) {
+            var state = cell.state();
             if (state.is(Greenhouse.GABLED.get())) state = state.setValue(Greenhouse.LIT, true);
             var quads = geometry.computeIfAbsent(state, key -> {
                 var parts = new ArrayList<BlockStateModelPart>();
@@ -63,7 +70,7 @@ public final class GreenhouseRenderer extends PictureInPictureRenderer<Greenhous
                 return faces;
             });
             pose.pushPose();
-            pose.translate(-cell.x() - .5, cell.y() - 3.7, cell.z() - 6.5);
+            pose.translate(-cell.x() - .5, cell.y() - (view.coop() ? 3 : 3.7), cell.z() - (view.coop() ? 3.5 : 6.5));
             for (var quad : quads) buffer.putBakedQuad(pose.last(), quad, light);
             pose.popPose();
         }

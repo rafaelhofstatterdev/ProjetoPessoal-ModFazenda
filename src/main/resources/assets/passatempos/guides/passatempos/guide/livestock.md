@@ -18,7 +18,7 @@ Each action counts once per animal per world day across the group. Breeding work
 
 ## Ownership
 
-First care links the animal to your [farm](farm_desk.md). All members share progress. Leaving ends your ability to earn points there. After dissolution, the next caregiver can claim the animal with its points intact. Without a farm the bond is personal, even if you join one later. Others can still collect products.
+First care creates a personal bond, even if you belong to a [farm](farm_desk.md). Registering a hen in the [coop](coop.md) lets every member care for her and share progress. The owner can take her back at any time with the points intact. Cows, sheep and goats stay personal. Others can still collect products.
 
 ## Stars and sales
 

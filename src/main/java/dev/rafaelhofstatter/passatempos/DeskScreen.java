@@ -10,8 +10,7 @@ import net.minecraft.client.input.KeyEvent;
 final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
     private final PreviewCamera camera = new PreviewCamera();
     private boolean expanded, dragging;
-    private Button craft, reset, rotate, back;
-    private final java.util.Map<net.minecraft.world.item.Item, Integer> parts = Blueprint.required();
+    private Button craft, reset, rotate, back, swap;
 
     DeskScreen(DeskMenu menu, Inventory inv, Component title) {
         super(menu, inv, title, 308, 232);
@@ -29,6 +28,9 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
             updateControls();
         });
         back = control("back", 50, () -> expand(false));
+        swap = addRenderableWidget(Button.builder(label("swap"), b ->
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 1))
+            .bounds(leftPos + 226, topPos + 5, 58, 16).build());
         updateControls();
     }
 
@@ -38,22 +40,34 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
         for (int x = 14; x < 137; x += 9) g.verticalLine(x, 29, 128, 0xff24495a);
         for (int y = 32; y < 129; y += 9) g.horizontalLine(11, 136, y, 0xff24495a);
         g.fill(11, 29, 137, 41, LEAF);
-        g.centeredText(font, label("crops"), 74, 31, CREAM);
+        boolean coop = menu.coop();
+        String prefix = coop ? "coop." : "";
+        g.centeredText(font, label(prefix + "crops"), 74, 31, CREAM);
         g.centeredText(font, label("open"), 74, 118, CREAM);
         preview(g, leftPos+11, topPos+42, 126, 74);
-        g.text(font, Component.translatable("item.passatempos.greenhouse_plan"), 145, 30, LEAF, false);
-        g.text(font, Component.translatable("desk.passatempos.size"), 145, 42, INK, false);
-        g.text(font, Component.translatable("desk.passatempos.bonus"), 145, 54, LEAF, false);
-        int y = 66;
-        for (var e : parts.entrySet()) {
+        g.text(font, plan().getHoverName(), 145, 30, LEAF, false);
+        g.text(font, label(prefix + "size"), 145, 42, INK, false);
+        g.text(font, label(prefix + "bonus"), 145, 54, LEAF, false);
+        int index = 0;
+        for (var e : Blueprint.required(coop).entrySet()) {
             var item = e.getKey();
-            var label = Component.translatable("desk.passatempos." + item.getDescriptionId());
             int have = menu.stored(item);
             String count = have + "/" + e.getValue();
-            g.item(item.getDefaultInstance(), 144, y);
-            g.text(font, label, 163, y+4, INK, false);
-            g.text(font, count, 296-font.width(count), y+4, have >= e.getValue() ? LEAF : 0xff963d21, false);
-            y += 16;
+            int color = have >= e.getValue() ? LEAF : 0xff963d21;
+            if (coop) {
+                // Seven kinds of part: icons with counts, names on hover.
+                int x = 145 + index % 4 * 39, y = 68 + index / 4 * 30;
+                g.item(item.getDefaultInstance(), x + 10, y);
+                g.centeredText(font, Component.literal(count), x + 18, y + 18, color);
+                if (mx - leftPos >= x && mx - leftPos < x + 37 && my - topPos >= y && my - topPos < y + 28)
+                    g.setTooltipForNextFrame(font, item.getDefaultInstance(), mx, my);
+            } else {
+                int y = 66 + index * 16;
+                g.item(item.getDefaultInstance(), 144, y);
+                g.text(font, label(item.getDescriptionId()), 163, y+4, INK, false);
+                g.text(font, count, 296-font.width(count), y+4, color, false);
+            }
+            index++;
         }
         g.text(font, Component.translatable("desk.passatempos.storage"), 187, 138, INK, false);
         g.text(font, Component.translatable("desk.passatempos.price"), 187, 188, INK, false);
@@ -61,13 +75,17 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
 
     private Component label(String key) { return Component.translatable("desk.passatempos." + key); }
 
+    private net.minecraft.world.item.ItemStack plan() {
+        return new net.minecraft.world.item.ItemStack(menu.coop() ? SeedShop.COOP_PLAN.get() : Greenhouse.PLAN.get());
+    }
+
     private Button control(String key, int offset, Runnable action) {
         return addRenderableWidget(Button.builder(label(key), b -> action.run())
             .bounds(width / 2 + offset, height - 29, 96, 20).build());
     }
 
     private void updateControls() {
-        craft.visible = !expanded;
+        craft.visible = swap.visible = !expanded;
         reset.visible = rotate.visible = back.visible = expanded;
         rotate.setMessage(label(camera.running ? "pause" : "resume"));
     }
@@ -80,8 +98,8 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
     }
 
     private void preview(GuiGraphicsExtractor g, int x, int y, int w, int h) {
-        float scale = Math.min(w/20f, h/17f) * (expanded ? camera.zoom : 1);
-        g.submitPictureInPictureRenderState(new GreenhouseRenderer.View(x,y,x+w,y+h,scale,camera.angle(),camera.pitch));
+        float scale = Math.min(w/(menu.coop() ? 11f : 20f), h/(menu.coop() ? 9f : 17f)) * (expanded ? camera.zoom : 1);
+        g.submitPictureInPictureRenderState(new GreenhouseRenderer.View(x,y,x+w,y+h,scale,camera.angle(),camera.pitch,menu.coop()));
     }
 
     @Override public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float delta) {
@@ -99,7 +117,7 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
             super.extractRenderState(g,mx,my,delta);
             return;
         }
-        g.centeredText(font,Component.translatable("item.passatempos.greenhouse_plan"),width/2,10,CREAM);
+        g.centeredText(font,plan().getHoverName(),width/2,10,CREAM);
         preview(g,4,26,width-8,height-74);
         g.centeredText(font,label("help"),width/2,height-44,0xffb7e6db);
         for (Button b : new Button[]{reset,rotate,back}) b.extractRenderState(g,mx,my,delta);

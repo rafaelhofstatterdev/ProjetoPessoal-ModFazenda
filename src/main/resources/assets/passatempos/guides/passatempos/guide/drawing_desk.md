@@ -19,6 +19,10 @@ Bring 128 copper-braced oak beams, 258 lattice glass, 4 sliding door panels and 
 
 <Recipe id="passatempos:drawing_desk" />
 
+## Coop blueprint
+
+The **Switch** button at the top switches between the greenhouse and the [coop](coop.md). The 12 storage slots serve both, and the [blueprint](coop_plan.md) also costs four paper and an ink sac.
+
 ## See also
 
 - [Greenhouse Blueprint](greenhouse_plan.md)

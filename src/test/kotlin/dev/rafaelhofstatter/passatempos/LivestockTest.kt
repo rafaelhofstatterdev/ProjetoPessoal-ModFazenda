@@ -31,10 +31,11 @@ class LivestockTest {
         val personal = Livestock.Bond.NONE.bind(player.id(),farms)
         farms.apply(player,FarmRegistry.Action.CREATE,null,null,"Lua",0)
         assertEquals(personal,personal.bind(player.id(),farms))
-        val shared = Livestock.Bond.NONE.bind(player.id(),farms)
-        assertTrue(shared.farm())
-        assertTrue(shared.allows(player.id(),farms))
-        assertFalse(shared.allows(UUID.randomUUID(),farms))
+        // First care stays personal even for farm members; sharing needs a coop registration.
+        val member = Livestock.Bond.NONE.bind(player.id(),farms)
+        assertFalse(member.farm())
+        assertTrue(member.allows(player.id(),farms))
+        assertFalse(member.allows(UUID.randomUUID(),farms))
     }
 
     @Test fun separateLotsAndReturnMilkBuckets() {
