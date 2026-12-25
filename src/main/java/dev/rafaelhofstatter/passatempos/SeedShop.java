@@ -42,6 +42,9 @@ public final class SeedShop {
     static final DeferredHolder<MenuType<?>, MenuType<SalesMenu>> SALES_MENU = MENUS.register("sales_box",
         () -> new MenuType<>((id, inv) -> new SalesMenu(id, inv, new SimpleContainer(28)), FeatureFlags.DEFAULT_FLAGS));
 
+    public static final DeferredBlock<FarmDesk> ADMIN = BLOCKS.registerBlock("farm_desk", FarmDesk::new);
+    static final DeferredHolder<MenuType<?>, MenuType<FarmDesk.Menu>> ADMIN_MENU = MENUS.register("farm_desk",
+        () -> IMenuTypeExtension.create((id, inv, buf) -> new FarmDesk.Menu(id, buf)));
     public static final DeferredBlock<DrawingDesk> DESK = BLOCKS.registerBlock("drawing_desk", DrawingDesk::new);
     static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DrawingDeskEntity>> DESK_TYPE =
         TYPES.register("drawing_desk", () -> new BlockEntityType<>(DrawingDeskEntity::new, DESK.get()));
@@ -65,6 +68,8 @@ public final class SeedShop {
         ITEMS.registerSimpleBlockItem(STALL);
         ITEMS.registerSimpleBlockItem(BOX);
         ITEMS.registerSimpleBlockItem(DESK);
+        ITEMS.registerSimpleBlockItem(ADMIN);
+        bus.addListener(FarmDesk::network);
         ITEMS.registerSimpleBlockItem(ROASTER);
         ITEMS.registerSimpleBlockItem(MILL);
         ITEMS.registerSimpleBlockItem(MAKER);

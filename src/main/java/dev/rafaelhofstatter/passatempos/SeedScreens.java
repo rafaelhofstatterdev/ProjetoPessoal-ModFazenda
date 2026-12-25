@@ -15,6 +15,7 @@ public final class SeedScreens {
         event.register(FoodDiary.MENU.get(), DiaryScreen::new);
         event.register(SeedShop.CALENDAR_MENU.get(), CalendarScreen::new);
         event.register(SeedShop.COFFEE_MENU.get(), CoffeeScreen::new);
+        event.register(SeedShop.ADMIN_MENU.get(), FarmScreen::new);
         event.register(SeedShop.DESK_MENU.get(), DeskScreen::new);
         event.register(SeedShop.SALES_MENU.get(), Sales::new);
         event.register(SeedShop.BAG_MENU.get(), Bag::new);

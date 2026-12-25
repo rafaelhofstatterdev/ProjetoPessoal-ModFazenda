@@ -28,3 +28,4 @@ navigation:
 - [Greenhouse](greenhouse.md)
 - [Farm decorations](rural.md)
 - [Food Diary](food_diary.md)
+- [Farm Office Desk](farm_desk.md)
