@@ -38,7 +38,7 @@ public final class SeasonalVisuals {
         NeoForge.EVENT_BUS.addListener(SeasonalVisuals::tick);
     }
 
-    private static boolean temperate(ClientLevel level, BlockPos pos) {
+    static boolean temperate(ClientLevel level, BlockPos pos) {
         if (level.dimension() != Level.OVERWORLD) return false;
         var biome = level.getBiome(pos);
         float temperature = biome.value().getBaseTemperature();
@@ -54,7 +54,7 @@ public final class SeasonalVisuals {
             resolver != BiomeColors.DRY_FOLIAGE_COLOR_RESOLVER) return original;
         if (!temperate(level, pos)) return original;
         int target = (grass ? GRASS : LEAVES)[active.season];
-        int amount = active.intensity == Intensity.STRONG ? 78 : active.season == 2 && !grass ? 56 : 35;
+        int amount = active.intensity == Intensity.STRONG ? 62 : active.season == 2 && !grass ? 44 : 24;
         return blend(original, target, amount);
     }
 
@@ -78,18 +78,18 @@ public final class SeasonalVisuals {
             game.levelRenderer.allChanged();
         }
         if (intensity == Intensity.OFF || level.dimension() != Level.OVERWORLD) return;
+        Meadow.draw(level, game.player.blockPosition(), season, intensity == Intensity.STRONG);
+        if (season == 1) return;
         if (level.getGameTime() % (intensity == Intensity.SOFT ? 6 : 2) != 0) return;
         var origin = game.player.blockPosition();
         for (int i = 0; i < 8; i++) {
-            var pos = origin.offset(RANDOM.nextInt(19)-9, season == 1 ? RANDOM.nextInt(2) : 1+RANDOM.nextInt(7), RANDOM.nextInt(19)-9);
+            var pos = origin.offset(RANDOM.nextInt(19)-9, 1+RANDOM.nextInt(7), RANDOM.nextInt(19)-9);
             if (!level.isEmptyBlock(pos) || !temperate(level, pos)) continue;
             if (season == 2) {
                 if (!level.getBlockState(pos.above()).is(BlockTags.LEAVES)) continue;
             } else if (!level.canSeeSky(pos)) continue;
-            if (season == 1 && !level.getBlockState(pos.below()).is(BlockTags.DIRT)) continue;
             ParticleOptions particle = switch (season) {
                 case 0 -> ParticleTypes.CHERRY_LEAVES;
-                case 1 -> ParticleTypes.FIREFLY;
                 case 2 -> ColorParticleOption.create(ParticleTypes.TINTED_LEAVES, 0xffe69231);
                 default -> ParticleTypes.SNOWFLAKE;
             };
