@@ -19,3 +19,18 @@ navigation:
 - [Caminho de carvalho](farm_path.md)
 - [Caixa de hortaliças](produce_crate.md)
 - [Placa de cultivo](crop_sign.md)
+
+## Mobiliário
+
+<GameScene zoom="2">
+  <Block id="passatempos:farm_table" x="0" y="0" z="0" />
+  <Block id="passatempos:farm_bench" x="-1" y="0" z="0" p:facing="east" />
+  <Block id="passatempos:farm_bench" x="1" y="0" z="0" p:facing="west" />
+  <Block id="passatempos:farm_barrel" x="-2" y="0" z="-1" />
+  <Block id="passatempos:farm_cart" x="2" y="0" z="-1" p:facing="west" />
+</GameScene>
+
+- [Banco rural](farm_bench.md)
+- [Mesa rural](farm_table.md)
+- [Barril rural](farm_barrel.md)
+- [Carroça de hortaliças](farm_cart.md)

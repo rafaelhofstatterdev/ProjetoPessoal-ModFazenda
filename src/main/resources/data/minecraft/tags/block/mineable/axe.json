@@ -12,6 +12,10 @@
     "passatempos:farm_fence",
     "passatempos:farm_path",
     "passatempos:produce_crate",
-    "passatempos:crop_sign"
+    "passatempos:crop_sign",
+    "passatempos:farm_bench",
+    "passatempos:farm_table",
+    "passatempos:farm_barrel",
+    "passatempos:farm_cart"
   ]
 }

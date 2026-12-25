@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " W ",
+    "PCP",
+    "S S"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "W": "minecraft:red_wool",
+    "C": "minecraft:copper_ingot",
+    "P": "minecraft:oak_slab"
+  },
+  "result": {
+    "id": "passatempos:farm_bench",
+    "count": 1
+  }
+}

@@ -19,3 +19,18 @@ navigation:
 - [Oak Walkway](farm_path.md)
 - [Produce Display Crate](produce_crate.md)
 - [Crop Marker](crop_sign.md)
+
+## Furniture
+
+<GameScene zoom="2">
+  <Block id="passatempos:farm_table" x="0" y="0" z="0" />
+  <Block id="passatempos:farm_bench" x="-1" y="0" z="0" p:facing="east" />
+  <Block id="passatempos:farm_bench" x="1" y="0" z="0" p:facing="west" />
+  <Block id="passatempos:farm_barrel" x="-2" y="0" z="-1" />
+  <Block id="passatempos:farm_cart" x="2" y="0" z="-1" p:facing="west" />
+</GameScene>
+
+- [Farm Bench](farm_bench.md)
+- [Farm Table](farm_table.md)
+- [Farm Barrel](farm_barrel.md)
+- [Produce Cart](farm_cart.md)

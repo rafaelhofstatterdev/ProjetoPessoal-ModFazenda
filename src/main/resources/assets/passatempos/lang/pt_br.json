@@ -222,5 +222,10 @@
   "block.passatempos.farm_fence": "Cerca com cobre",
   "block.passatempos.farm_path": "Caminho de carvalho",
   "block.passatempos.produce_crate": "Caixa de hortaliças",
-  "block.passatempos.crop_sign": "Placa de cultivo"
+  "block.passatempos.crop_sign": "Placa de cultivo",
+  "block.passatempos.farm_bench": "Banco rural",
+  "block.passatempos.farm_table": "Mesa rural",
+  "block.passatempos.farm_barrel": "Barril rural",
+  "block.passatempos.farm_cart": "Carroça de hortaliças",
+  "entity.passatempos.bench_seat": "Assento do banco"
 }
