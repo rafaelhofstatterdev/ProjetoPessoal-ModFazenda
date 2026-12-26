@@ -52,7 +52,7 @@ final class RoostGoal extends Goal {
         // Open before computing a route. Otherwise a closed door makes the nest unreachable.
         if (!site.interior().contains(hen.position())) controller.entryUntil = level.getGameTime() + 40;
         target=dest;
-        // A hen behind the house is within 16 blocks but has to walk around to the doorway.
+        // Allow a detour around the house to the rear hatch.
         hen.getNavigation().setRequiredPathLength(48);
         return true;
     }
@@ -72,7 +72,7 @@ final class RoostGoal extends Goal {
                 // Reach 1 ends on the nest; reach 2 ends beside the taller feeder.
                 var site = Coop.layout(controller);
                 boolean entering = !site.interior().contains(hen.position());
-                var route = entering ? path.createPath(site.at(1,0,1),0) : path.createPath(target,sleep?1:2);
+                var route = entering ? path.createPath(site.at(0,0,5),0) : path.createPath(target,sleep?1:2);
                 // No path is computed mid-flutter; try again on the next tick.
                 if (route==null && !hen.onGround()) return;
                 if (route==null || !route.canReach()) {

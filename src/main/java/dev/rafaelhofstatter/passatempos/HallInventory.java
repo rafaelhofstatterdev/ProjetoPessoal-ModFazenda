@@ -38,11 +38,28 @@ final class HallInventory extends BaseContainerBlockEntity {
         return s.getMaxStackSize()==64 && (s.is(Items.WHEAT) || s.is(Items.CARROT) || s.is(Items.POTATO)
             || s.is(Items.BEETROOT) || s.is(Items.PUMPKIN) || Garden.CROPS.stream().anyMatch(c -> s.is(c.produce().get())));
     }
+    // The port owns the inventory. A damaged shell never prevents recovery of its contents.
+    boolean assembled() {
+        if (level==null) return true;
+        var center=worldPosition.relative(getBlockState().getValue(Greenhouse.INWARD).getOpposite());
+        var inlet=worldPosition.above();
+        for (var pos : BlockPos.betweenClosed(center.offset(-1,0,-1),center.offset(1,6,1))) {
+            if (pos.equals(worldPosition) || pos.equals(inlet)) continue;
+            if (!level.hasChunkAt(pos)) return false;
+            var state=level.getBlockState(pos);
+            if (!state.is(Greenhouse.BEAM.get())) return false;
+            switch (state.getValue(AlpineBeam.FORM)) {
+                case SILO_WALL, SILO_CAP, ROUND_LEFT, ROUND_RIGHT, CAP_LEFT, CAP_RIGHT -> {}
+                default -> { return false; }
+            }
+        }
+        return true;
+    }
     @Override public boolean canPlaceItem(int i,ItemStack s) {
         if (getBlockState().is(CRATE.get())) return true;
         if (getBlockState().is(TROUGH.get())) return s.is(Items.WHEAT);
         var first=sample();
-        return harvest(s) && (first.isEmpty() || ItemStack.isSameItemSameComponents(s,first));
+        return harvest(s) && (first.isEmpty() || ItemStack.isSameItemSameComponents(s,first)) && assembled();
     }
     ItemStack sample() {
         for (var s:items) if (!s.isEmpty()) return s;

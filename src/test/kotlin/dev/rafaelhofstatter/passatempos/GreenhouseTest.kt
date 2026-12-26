@@ -11,9 +11,9 @@ class GreenhouseTest {
     @Test
     fun billMatchesAll512PositionsIncludingController() {
         val bill = Blueprint.required()
-        assertEquals(157, bill[Greenhouse.BEAM.get().asItem()])
-        assertEquals(350, bill[Greenhouse.PANEL.get().asItem()])
-        assertEquals(4, bill[Greenhouse.DOOR.get().asItem()])
+        assertEquals(159, bill[Greenhouse.BEAM.get().asItem()])
+        assertEquals(349, bill[Greenhouse.PANEL.get().asItem()])
+        assertEquals(6, bill[Greenhouse.DOOR.get().asItem()])
         assertEquals(1, bill[Greenhouse.GABLED.get().asItem()])
         assertEquals(Greenhouse.OAK_SHELL.size, bill.values.sum())
     }
@@ -38,7 +38,7 @@ class GreenhouseTest {
             val cells = Greenhouse.OAK_SHELL
             val plan = cells.associateBy { it.at(BlockPos.ZERO, dir) }
             assertEquals(cells.size, plan.size)
-            assertEquals(4, cells.count { it.part() == Greenhouse.Part.SLIDER })
+            assertEquals(6, cells.count { it.part() == Greenhouse.Part.SLIDER })
             assertEquals(1, cells.count { it.part() == Greenhouse.Part.OAK_CONTROL })
             val center = BlockPos.ZERO.relative(dir, 6)
             for (x in -6..6) for (z in -6..6) {

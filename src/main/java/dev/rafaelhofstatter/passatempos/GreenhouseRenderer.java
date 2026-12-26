@@ -72,7 +72,7 @@ public final class GreenhouseRenderer extends PictureInPictureRenderer<Greenhous
                 return faces;
             });
             pose.pushPose();
-            pose.translate(-cell.x() - .5 + (coop ? 1 : 0), cell.y() - (coop ? 4 : 5.5), cell.z() - (coop ? 3.5 : yard ? 9 : view.project().hall() ? 5.5 : 6.5));
+            pose.translate(-cell.x() - .5, cell.y() - (coop ? 4 : yard ? 5 : 6), cell.z() - (coop ? 6 : yard ? 9 : view.project().hall() ? 7.5 : 6.5));
             for (var quad : quads) buffer.putBakedQuad(pose.last(), quad, light);
             pose.popPose();
         }

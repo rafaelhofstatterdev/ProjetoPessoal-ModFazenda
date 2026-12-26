@@ -25,7 +25,7 @@ public final class HallBlock extends Rural.Facing implements EntityBlock {
             var box=(CoopStorage)be;
             var server=(ServerLevel)level;
             if (box.building()) box.advance(server);
-            else if (state.is(STABLE.get()) && !box.herd.isEmpty() && Math.floorMod(level.getGameTime()+pos.asLong(),20)==0)
+            else if (state.is(STABLE.get()) && Math.floorMod(level.getGameTime()+pos.asLong(),20)==0)
                 StableRoutine.update(server,box);
         };
     }
@@ -42,7 +42,7 @@ public final class HallBlock extends Rural.Facing implements EntityBlock {
                     if (!stack.isEmpty() && !p.getInventory().add(stack)) p.drop(stack,false);
                 } else if (!hand.isEmpty()) {
                     if (!inv.canPlaceItem(0,hand)) {
-                        p.sendOverlayMessage(text("reject"));
+                        p.sendOverlayMessage(text(inv.assembled() ? "reject" : "shell"));
                         return InteractionResult.SUCCESS;
                     }
                     inv.deposit(p.hasInfiniteMaterials() ? hand.copy() : hand);
@@ -54,7 +54,7 @@ public final class HallBlock extends Rural.Facing implements EntityBlock {
             else {
                 var missing=HallLayout.missing(level,box);
                 if (missing!=null) p.sendOverlayMessage(text("missing",missing.toShortString()));
-                else if (state.is(STABLE.get())) StableRoutine.interact(p,box);
+                else if (state.is(STABLE.get())) p.sendOverlayMessage(text("herd",box.herd.size()));
                 else {
                     int crops=0,occupied=0;
                     var site=Coop.layout(box);

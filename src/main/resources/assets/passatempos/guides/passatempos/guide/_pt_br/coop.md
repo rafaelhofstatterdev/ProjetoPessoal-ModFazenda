@@ -7,7 +7,7 @@ navigation:
 
 # Galinheiro
 
-Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identificados, comedouro e coleta central de ovos. As galinhas cadastradas passam a compartilhar a amizade com a sua [fazenda](farm_desk.md).
+Um chalé de 13×14 com interior de 5×5 para seis galinhas, com ninhos identificados, comedouro e coleta central de ovos. As galinhas cadastradas passam a compartilhar a amizade com a sua [fazenda](farm_desk.md).
 
 <GameScene zoom="2" interactive={true}>
   <Block id="passatempos:oak_shingle" p:facing="south" p:profile="edge" x="4" y="3" z="-1" />
@@ -76,9 +76,9 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:oak_shingle" p:facing="south" p:profile="end" x="2" y="5" z="6" />
   <Block id="passatempos:oak_shingle" p:facing="south" p:profile="edge" x="2" y="5" z="7" />
   <Block id="passatempos:oak_shingle" p:facing="south" p:profile="edge" x="1" y="6" z="-1" />
-  <Block id="passatempos:sliding_door" p:coop_entry="true" p:facing="south" p:right="false" p:slide="0" p:top="false" x="1" y="0" z="0" />
-  <Block id="passatempos:sliding_door" p:coop_entry="true" p:facing="south" p:right="false" p:slide="0" p:top="true" x="1" y="1" z="0" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="wall" x="1" y="2" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="1" y="0" z="0" />
+  <Block id="passatempos:oak_shingle" p:facing="north" p:profile="window" x="1" y="1" z="0" />
+  <Block id="passatempos:oak_shingle" p:facing="north" p:profile="window" x="1" y="2" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="lintel" x="1" y="3" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="wall" x="1" y="4" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="wall" x="1" y="5" z="0" />
@@ -97,9 +97,9 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:oak_shingle" p:facing="south" p:profile="end" x="1" y="6" z="6" />
   <Block id="passatempos:oak_shingle" p:facing="south" p:profile="edge" x="1" y="6" z="7" />
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="cap" x="0" y="7" z="-1" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="0" y="0" z="0" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="post" x="0" y="1" z="0" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="post" x="0" y="2" z="0" />
+  <Block id="passatempos:sliding_door" p:coop_entry="true" p:facing="south" p:middle="false" p:right="false" p:slide="0" p:top="false" x="0" y="0" z="0" />
+  <Block id="passatempos:sliding_door" p:coop_entry="true" p:facing="south" p:middle="false" p:right="false" p:slide="0" p:top="true" x="0" y="1" z="0" />
+  <Block id="passatempos:coop_controller" p:facing="north" x="0" y="2" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="lintel" x="0" y="3" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="post" x="0" y="4" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="post" x="0" y="5" z="0" />
@@ -110,7 +110,7 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="ridge" x="0" y="7" z="3" />
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="ridge" x="0" y="7" z="4" />
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="ridge" x="0" y="7" z="5" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="0" y="0" z="6" />
+  <Block id="passatempos:sliding_door" p:coop_entry="true" p:facing="north" p:middle="false" p:right="true" p:slide="0" p:top="false" x="0" y="0" z="6" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="post" x="0" y="1" z="6" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="post" x="0" y="2" z="6" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="lintel" x="0" y="3" z="6" />
@@ -120,7 +120,7 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="ridge" x="0" y="7" z="6" />
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="cap" x="0" y="7" z="7" />
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="edge" x="-1" y="6" z="-1" />
-  <Block id="passatempos:sliding_door" p:coop_entry="true" p:facing="south" p:right="true" p:slide="0" p:top="false" x="-1" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-1" y="0" z="0" />
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="window" x="-1" y="1" z="0" />
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="window" x="-1" y="2" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="lintel" x="-1" y="3" z="0" />
@@ -141,7 +141,7 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="end" x="-1" y="6" z="6" />
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="edge" x="-1" y="6" z="7" />
   <Block id="passatempos:oak_shingle" p:facing="north" p:profile="edge" x="-2" y="5" z="-1" />
-  <Block id="passatempos:coop_controller" p:facing="north" x="-2" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-2" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="wall" x="-2" y="1" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="wall" x="-2" y="2" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="lintel" x="-2" y="3" z="0" />
@@ -212,8 +212,56 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="0" y="4" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="0" y="5" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="0" y="6" z="-1" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="ramp" x="-1" y="0" z="-1" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="flowers" x="-1" y="1" z="-1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="north" p:form="ramp" x="0" y="0" z="7" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="flowers" x="1" y="0" z="-1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="5" y="3" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="6" y="3" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="east" p:form="rail" x="6" y="1" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="6" y="2" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="rail" x="5" y="1" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="5" y="3" z="1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="6" y="3" z="1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="east" p:form="rail" x="6" y="1" z="1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="2" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="2" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="5" y="3" z="2" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="2" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="6" y="3" z="2" />
+  <Block id="passatempos:copper_oak_beam" p:facing="east" p:form="rail" x="6" y="1" z="2" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="3" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="3" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="5" y="3" z="3" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="3" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="6" y="3" z="3" />
+  <Block id="passatempos:copper_oak_beam" p:facing="east" p:form="rail" x="6" y="1" z="3" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="6" y="2" z="3" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="4" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="4" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="5" y="3" z="4" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="4" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="6" y="3" z="4" />
+  <Block id="passatempos:copper_oak_beam" p:facing="east" p:form="rail" x="6" y="1" z="4" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="5" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="5" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="5" y="3" z="5" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="5" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="6" y="3" z="5" />
+  <Block id="passatempos:copper_oak_beam" p:facing="east" p:form="rail" x="6" y="1" z="5" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="5" y="3" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="6" y="3" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="east" p:form="rail" x="6" y="1" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="6" y="2" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="rail" x="5" y="1" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="flowers" x="-1" y="0" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-4" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-5" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="canopy" x="-5" y="3" z="0" />
@@ -261,13 +309,30 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:copper_oak_beam" p:facing="east" p:form="rail" x="-6" y="1" z="6" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="-6" y="2" z="6" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="rail" x="-5" y="1" z="6" />
-  <Block id="passatempos:chicken_nest" p:facing="north" x="2" y="0" z="5" />
-  <Block id="passatempos:chicken_nest" p:facing="north" x="1" y="0" z="5" />
-  <Block id="passatempos:chicken_nest" p:facing="north" x="0" y="0" z="5" />
-  <Block id="passatempos:chicken_nest" p:facing="north" x="-1" y="0" z="5" />
-  <Block id="passatempos:chicken_nest" p:facing="north" x="-2" y="0" z="5" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="3" y="0" z="7" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="3" y="0" z="8" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="3" y="0" z="9" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="3" y="0" z="10" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="3" y="0" z="11" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="false" p:waterlogged="false" p:west="true" x="3" y="0" z="12" />
+  <Block id="minecraft:oak_fence" p:east="true" p:north="false" p:south="false" p:waterlogged="false" p:west="true" x="2" y="0" z="12" />
+  <Block id="minecraft:oak_fence" p:east="true" p:north="false" p:south="false" p:waterlogged="false" p:west="true" x="1" y="0" z="12" />
+  <Block id="minecraft:oak_fence_gate" p:facing="south" p:in_wall="false" p:open="false" p:powered="false" x="0" y="0" z="12" />
+  <Block id="minecraft:oak_fence" p:east="true" p:north="false" p:south="false" p:waterlogged="false" p:west="true" x="-1" y="0" z="12" />
+  <Block id="minecraft:oak_fence" p:east="true" p:north="false" p:south="false" p:waterlogged="false" p:west="true" x="-2" y="0" z="12" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="-3" y="0" z="7" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="-3" y="0" z="8" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="-3" y="0" z="9" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="-3" y="0" z="10" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="-3" y="0" z="11" />
+  <Block id="minecraft:oak_fence" p:east="true" p:north="true" p:south="false" p:waterlogged="false" p:west="false" x="-3" y="0" z="12" />
+  <Block id="passatempos:chicken_nest" p:facing="west" x="2" y="0" z="2" />
+  <Block id="passatempos:chicken_nest" p:facing="west" x="2" y="0" z="3" />
   <Block id="passatempos:chicken_nest" p:facing="west" x="2" y="0" z="4" />
-  <Block id="passatempos:coop_feeder" p:facing="west" x="2" y="0" z="2" />
+  <Block id="passatempos:chicken_nest" p:facing="east" x="-2" y="0" z="2" />
+  <Block id="passatempos:chicken_nest" p:facing="east" x="-2" y="0" z="3" />
+  <Block id="passatempos:chicken_nest" p:facing="east" x="-2" y="0" z="4" />
+  <Block id="passatempos:coop_feeder" p:facing="west" x="2" y="0" z="1" />
   <Block id="passatempos:egg_basket" p:facing="east" x="-2" y="0" z="1" />
 </GameScene>
 
@@ -291,13 +356,13 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="3" y="0" z="6" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="2" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="2" y="0" z="6" />
-  <Block id="passatempos:sliding_door" p:coop_entry="true" p:facing="south" p:right="false" p:slide="0" p:top="false" x="1" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="1" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="1" y="0" z="6" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="0" y="0" z="0" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="0" y="0" z="6" />
-  <Block id="passatempos:sliding_door" p:coop_entry="true" p:facing="south" p:right="true" p:slide="0" p:top="false" x="-1" y="0" z="0" />
+  <Block id="passatempos:sliding_door" p:coop_entry="true" p:facing="south" p:middle="false" p:right="false" p:slide="0" p:top="false" x="0" y="0" z="0" />
+  <Block id="passatempos:sliding_door" p:coop_entry="true" p:facing="north" p:middle="false" p:right="true" p:slide="0" p:top="false" x="0" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-1" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-1" y="0" z="6" />
-  <Block id="passatempos:coop_controller" p:facing="north" x="-2" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-2" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-2" y="0" z="6" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-3" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-3" y="0" z="1" />
@@ -306,7 +371,30 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-3" y="0" z="4" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-3" y="0" z="5" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-3" y="0" z="6" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="ramp" x="-1" y="0" z="-1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="north" p:form="ramp" x="0" y="0" z="7" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="flowers" x="1" y="0" z="-1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="1" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="2" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="2" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="2" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="3" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="3" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="3" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="4" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="4" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="4" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="5" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="5" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="5" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="4" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="5" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="6" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="flowers" x="-1" y="0" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-4" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-5" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-6" y="0" z="0" />
@@ -328,17 +416,34 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-4" y="0" z="6" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-5" y="0" z="6" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-6" y="0" z="6" />
-  <Block id="passatempos:chicken_nest" p:facing="north" x="2" y="0" z="5" />
-  <Block id="passatempos:chicken_nest" p:facing="north" x="1" y="0" z="5" />
-  <Block id="passatempos:chicken_nest" p:facing="north" x="0" y="0" z="5" />
-  <Block id="passatempos:chicken_nest" p:facing="north" x="-1" y="0" z="5" />
-  <Block id="passatempos:chicken_nest" p:facing="north" x="-2" y="0" z="5" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="3" y="0" z="7" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="3" y="0" z="8" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="3" y="0" z="9" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="3" y="0" z="10" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="3" y="0" z="11" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="false" p:waterlogged="false" p:west="true" x="3" y="0" z="12" />
+  <Block id="minecraft:oak_fence" p:east="true" p:north="false" p:south="false" p:waterlogged="false" p:west="true" x="2" y="0" z="12" />
+  <Block id="minecraft:oak_fence" p:east="true" p:north="false" p:south="false" p:waterlogged="false" p:west="true" x="1" y="0" z="12" />
+  <Block id="minecraft:oak_fence_gate" p:facing="south" p:in_wall="false" p:open="false" p:powered="false" x="0" y="0" z="12" />
+  <Block id="minecraft:oak_fence" p:east="true" p:north="false" p:south="false" p:waterlogged="false" p:west="true" x="-1" y="0" z="12" />
+  <Block id="minecraft:oak_fence" p:east="true" p:north="false" p:south="false" p:waterlogged="false" p:west="true" x="-2" y="0" z="12" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="-3" y="0" z="7" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="-3" y="0" z="8" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="-3" y="0" z="9" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="-3" y="0" z="10" />
+  <Block id="minecraft:oak_fence" p:east="false" p:north="true" p:south="true" p:waterlogged="false" p:west="false" x="-3" y="0" z="11" />
+  <Block id="minecraft:oak_fence" p:east="true" p:north="true" p:south="false" p:waterlogged="false" p:west="false" x="-3" y="0" z="12" />
+  <Block id="passatempos:chicken_nest" p:facing="west" x="2" y="0" z="2" />
+  <Block id="passatempos:chicken_nest" p:facing="west" x="2" y="0" z="3" />
   <Block id="passatempos:chicken_nest" p:facing="west" x="2" y="0" z="4" />
-  <Block id="passatempos:coop_feeder" p:facing="west" x="2" y="0" z="2" />
+  <Block id="passatempos:chicken_nest" p:facing="east" x="-2" y="0" z="2" />
+  <Block id="passatempos:chicken_nest" p:facing="east" x="-2" y="0" z="3" />
+  <Block id="passatempos:chicken_nest" p:facing="east" x="-2" y="0" z="4" />
+  <Block id="passatempos:coop_feeder" p:facing="west" x="2" y="0" z="1" />
   <Block id="passatempos:egg_basket" p:facing="east" x="-2" y="0" z="1" />
 </GameScene>
 
-Em piso firme, olhe para dentro e coloque o [controlador](coop_controller.md) dois blocos à direita do centro da fachada, no chão. Instale as vigas e as [telhas e janelas](oak_shingle.md) como na cena. Use dois [painéis](sliding_door.md) empilhados um bloco à esquerda do centro para a porta de madeira. Clique para abrir ou fechar. A entrada tem dois blocos de altura. Deixe o piso plano, sem degrau. Um painel à direita do centro forma a portinhola com uma viga à frente como rampa. Ela abre com galinhas por perto ou quando uma galinha registrada volta para comer ou dormir. Outras podem sair enquanto estiver aberta. A planta inclui os móveis e a varanda lateral.
+Olhe para dentro e coloque o [controlador](coop_controller.md) central dois blocos acima do piso. Empilhe dois [painéis](sliding_door.md) sob ele para a porta manual. Clique para abrir ou fechar. No centro dos fundos coloque o terceiro painel e uma viga do lado de fora para a rampa. A portinhola abre por aproximação ou no retorno das galinhas. Instale três ninhos de cada lado, voltados ao corredor, nas fileiras 2 a 4.
 
 ## Rotina das galinhas
 
@@ -364,3 +469,5 @@ Quebrar o controlador libera todas as galinhas e devolve os vínculos pessoais, 
 - [Amizade animal](livestock.md)
 - [Bancada de arquitetura](drawing_desk.md)
 - [Primeiros passos](index.md)
+
+A planta inclui o cercado e o portão. Você pode ampliar ou remover ambos sem desativar a construção. Animais soltos podem se perder. A mais de 16 blocos, traga-os de volta no laço.

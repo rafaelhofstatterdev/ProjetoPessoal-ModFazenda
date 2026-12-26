@@ -53,12 +53,13 @@ public final class SeedShop {
         TYPES.register("hall_inventory", () -> new BlockEntityType<>(HallInventory::new, SILO.get(), CRATE.get(), TROUGH.get()));
 
     public static final DeferredBlock<Coop> COOP = BLOCKS.registerBlock("coop_controller", Coop::new);
+    public static final DeferredBlock<Coop> BED = BLOCKS.registerBlock("straw_bed", Coop::new);
     public static final DeferredBlock<Coop> NEST = BLOCKS.registerBlock("chicken_nest", Coop::new);
     public static final DeferredBlock<Coop> FEED = BLOCKS.registerBlock("coop_feeder", Coop::new);
     public static final DeferredBlock<Coop> EGGS = BLOCKS.registerBlock("egg_basket", Coop::new);
     public static final DeferredItem<Blueprint> COOP_PLAN = ITEMS.registerItem("coop_plan", Blueprint::new);
     static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CoopStorage>> COOP_TYPE =
-        TYPES.register("coop", () -> new BlockEntityType<>(CoopStorage::new, COOP.get(), NEST.get(), FEED.get(), EGGS.get(), STABLE.get(), BARN.get()));
+        TYPES.register("coop", () -> new BlockEntityType<>(CoopStorage::new, COOP.get(), BED.get(), NEST.get(), FEED.get(), EGGS.get(), STABLE.get(), BARN.get()));
     static final DeferredHolder<MenuType<?>, MenuType<CoopMenu>> COOP_MENU = MENUS.register("coop",
         () -> IMenuTypeExtension.create((id, inv, buf) -> new CoopMenu(id, buf)));
     public static final DeferredBlock<FarmDesk> ADMIN = BLOCKS.registerBlock("farm_desk", FarmDesk::new);
@@ -89,7 +90,7 @@ public final class SeedShop {
         ITEMS.registerSimpleBlockItem(DESK);
         ITEMS.registerSimpleBlockItem(ADMIN);
         List.of(STABLE,BARN,SILO,CRATE,TROUGH).forEach(ITEMS::registerSimpleBlockItem);
-        List.of(COOP,NEST,FEED,EGGS).forEach(ITEMS::registerSimpleBlockItem);
+        List.of(COOP,BED,NEST,FEED,EGGS).forEach(ITEMS::registerSimpleBlockItem);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Coop::death);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(StableRoutine::death);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(RoostGoal::join);

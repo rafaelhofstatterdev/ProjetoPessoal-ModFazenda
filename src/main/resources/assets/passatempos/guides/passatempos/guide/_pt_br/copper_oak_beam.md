@@ -9,7 +9,7 @@ item_ids:
 
 # Viga de carvalho reforçada
 
-Separe 157 vigas reforçadas, 350 vidros quadriculados, 4 painéis de porta de correr e 1 controlador de estufa de carvalho. Essas quantidades são as peças prontas que ficam na estrutura.
+Separe 159 vigas reforçadas, 349 vidros quadriculados, 6 painéis de porta de correr e 1 controlador de estufa de carvalho. Essas quantidades são as peças prontas que ficam na estrutura.
 
 <GameScene zoom="2" interactive={true}>
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="flowers" x="5" y="0" z="-1" />
@@ -53,7 +53,7 @@ Separe 157 vigas reforçadas, 350 vidros quadriculados, 4 painéis de porta de c
 
 <Recipe id="passatempos:copper_oak_beam" />
 
-As vigas formam a armação da estufa. Fabrique vigas extras para os painéis e o controlador antes de guardar as 157 da estrutura.
+As vigas formam a armação da estufa. Fabrique vigas extras para os painéis e o controlador antes de guardar as 159 da estrutura.
 
 ## Veja também
 

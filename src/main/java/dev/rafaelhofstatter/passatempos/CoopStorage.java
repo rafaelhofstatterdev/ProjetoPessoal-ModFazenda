@@ -21,7 +21,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     private static final int[] SLOTS = java.util.stream.IntStream.range(0,9).toArray();
     private static final int[] NONE = {};
     private NonNullList<ItemStack> items = NonNullList.withSize(9,ItemStack.EMPTY);
-    final List<UUID> herd = new ArrayList<>();
+    final Map<Integer,UUID> herd = new HashMap<>();
     UUID farm;
     String label = "";
     int number;
@@ -162,7 +162,10 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     @Override protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
         herd.clear();
-        herd.addAll(in.read("herd",UUIDUtil.CODEC.listOf()).orElse(List.of()));
+        for (int slot=0;slot<8;slot++) {
+            UUID animal=in.read("bed"+slot,UUIDUtil.CODEC).orElse(null);
+            if (animal!=null) herd.put(slot,animal);
+        }
         farm=in.read("farm",UUIDUtil.CODEC).orElse(null);
         label=in.getStringOr("label","");
         number=in.getIntOr("number",0);
@@ -174,7 +177,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     }
     @Override protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
-        if (!herd.isEmpty()) out.store("herd",UUIDUtil.CODEC.listOf(),herd);
+        herd.forEach((slot,id) -> out.store("bed"+slot,UUIDUtil.CODEC,id));
         if (farm!=null) out.store("farm",UUIDUtil.CODEC,farm);
         if (building()) {
             out.putInt("elapsed",elapsed);

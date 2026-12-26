@@ -74,7 +74,7 @@ class Passatempos(bus: IEventBus) {
             event.accept(SeedShop.STABLE_PLAN.get())
             event.accept(SeedShop.BARN_PLAN.get())
             listOf(SeedShop.STABLE, SeedShop.BARN, SeedShop.SILO, SeedShop.CRATE, SeedShop.TROUGH).forEach { event.accept(it.get()) }
-            listOf(SeedShop.COOP, SeedShop.NEST, SeedShop.FEED, SeedShop.EGGS).forEach { event.accept(it.get()) }
+            listOf(SeedShop.COOP, SeedShop.BED, SeedShop.NEST, SeedShop.FEED, SeedShop.EGGS).forEach { event.accept(it.get()) }
             event.accept(Garden.TRELLIS.get())
             event.accept(Garden.PADDY.get())
             event.accept(Greenhouse.GABLED.get())
