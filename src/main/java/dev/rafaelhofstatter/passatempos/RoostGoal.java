@@ -70,7 +70,9 @@ final class RoostGoal extends Goal {
             if (path.isDone() || hen.tickCount%20==0) {
                 // Full-width blocks count as solid, so the game aims one block above them.
                 // Reach 1 ends on the nest; reach 2 ends beside the taller feeder.
-                var route=path.createPath(target,sleep?1:2);
+                var site = Coop.layout(controller);
+                boolean entering = !site.interior().contains(hen.position());
+                var route = entering ? path.createPath(site.at(1,0,1),0) : path.createPath(target,sleep?1:2);
                 // No path is computed mid-flutter; try again on the next tick.
                 if (route==null && !hen.onGround()) return;
                 if (route==null || !route.canReach()) {

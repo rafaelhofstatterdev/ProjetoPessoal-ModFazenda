@@ -1,7 +1,0 @@
-{
-  "parent": "passatempos:block/roof_high",
-  "textures": {
-    "lattice_glass": "minecraft:block/spruce_planks",
-    "particle": "minecraft:block/spruce_planks"
-  }
-}

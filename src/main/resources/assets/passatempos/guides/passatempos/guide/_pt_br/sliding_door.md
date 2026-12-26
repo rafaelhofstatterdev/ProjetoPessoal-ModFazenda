@@ -19,3 +19,5 @@ Se a luz ficar vermelha, clique no controlador à esquerda da entrada. Ele indic
 
 - [Bancada de arquitetura](drawing_desk.md)
 - [Estufa](greenhouse.md)
+
+No [galinheiro](coop.md), dois painéis formam a porta manual de madeira e o terceiro forma a portinhola automática das galinhas.

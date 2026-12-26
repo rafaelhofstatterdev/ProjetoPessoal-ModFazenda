@@ -1,6 +1,7 @@
 package dev.rafaelhofstatter.passatempos;
 
 import java.util.*;
+import static dev.rafaelhofstatter.passatempos.AlpineBeam.Form.*;
 import net.minecraft.core.*;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
@@ -12,15 +13,16 @@ import static dev.rafaelhofstatter.passatempos.SeedShop.*;
 
 // Coordinates are relative to the entrance, with positive z pointing into the house.
 record CoopLayout(BlockPos front, Direction inward) {
+    static final int CONTROL_X = 2;
     record Piece(int x, int y, int z, BlockState state) {}
     static CoopLayout from(BlockPos controller, BlockState state) {
         var inward = state.getValue(HORIZONTAL_FACING).getOpposite();
-        return new CoopLayout(controller.relative(inward.getCounterClockWise()),inward);
+        return new CoopLayout(controller.relative(inward.getCounterClockWise(),CONTROL_X),inward);
     }
     BlockPos at(int x,int y,int z) {
         return front.relative(inward,z).relative(inward.getClockWise(),x).above(y);
     }
-    BlockPos control() { return at(1,0,0); }
+    BlockPos control() { return at(CONTROL_X,0,0); }
     BlockPos feeder() { return at(-2,0,2); }
     BlockPos basket() { return at(2,0,1); }
     BlockPos nest(int i) { return i==5 ? at(-2,0,4) : at(i-2,0,5); }
@@ -29,23 +31,40 @@ record CoopLayout(BlockPos front, Direction inward) {
     }
     private static List<Piece> make(Direction dir) {
         var parts = new ArrayList<Piece>();
-        for (int x=-3;x<=3;x++) for (int z=0;z<=6;z++) {
+        for (int x=-4;x<=4;x++) for (int z=-1;z<=7;z++) {
             int span = Math.abs(x);
-            boolean end = z == 0 || z == 6;
-            int roof = 3 + (3 - span) / 2;
-            if (span == 3 || end) for (int y=0;y<roof;y++) {
-                boolean window = y == 1 && (span == 3 ? z % 3 != 0 : z == 6 || span == 2);
-                var state = window ? Greenhouse.TILE.get().defaultBlockState() : Greenhouse.BEAM.get().defaultBlockState();
-                if (z == 0 && y < 2 && (x == -1 || x == 0))
-                    state = new Greenhouse.Cell(x+1,y,z,Greenhouse.Part.SLIDER).state(dir);
-                if (z==0 && x==1 && y==0) state = COOP.get().defaultBlockState().setValue(HORIZONTAL_FACING,dir.getOpposite());
+            boolean end = z==0 || z==6;
+            int roof = 7-span;
+            if (span<=3 && z>=0 && z<=6 && (span==3 || end)) for (int y=0;y<roof;y++) {
+                var form = y==0 ? STONE : y==3 ? LINTEL :
+                    span==3 && z%3==0 || end && x==0 ? POST : WALL;
+                var state = AlpineBeam.of(form,dir);
+                if ((y==1 || y==2) && (span==3 ? z%3!=0 : z==6 && x!=0 || z==0 && x==1))
+                    state = Greenhouse.TILE.get().defaultBlockState();
+                if (z==0 && (x==-1 && y<2 || x==1 && y==0))
+                    state = Greenhouse.DOOR.get().defaultBlockState().setValue(Greenhouse.INWARD,dir)
+                        .setValue(SlidingDoor.COOP_ENTRY,true).setValue(SlidingDoor.RIGHT,x==1).setValue(SlidingDoor.TOP,y==1);
+                if (z==0 && x==CONTROL_X && y==0) state = COOP.get().defaultBlockState().setValue(HORIZONTAL_FACING,dir.getOpposite());
                 parts.add(new Piece(x,y,z,state));
             }
-            var profile = span == 0 ? (end ? RoofPanel.Profile.RIDGE_END : RoofPanel.Profile.RIDGE)
-                : span == 2 ? (end ? RoofPanel.Profile.HIGH_END : RoofPanel.Profile.HIGH)
-                : (end ? RoofPanel.Profile.LOW_END : RoofPanel.Profile.LOW);
-            parts.add(new Piece(x,roof,z,Greenhouse.TILE.get().defaultBlockState()
-                .setValue(RoofPanel.PROFILE,profile).setValue(Greenhouse.INWARD,x<0 ? dir : dir.getOpposite())));
+            parts.add(new Piece(x,roof,z,RoofPanel.roof(x,z,3,dir)));
+        }
+        for (int sign : new int[]{-1,1}) {
+            parts.add(new Piece(sign*3,2,-1,AlpineBeam.of(LAMP,dir)));
+            parts.add(new Piece(sign,4,-1,AlpineBeam.of(sign<0 ? LEFT : RIGHT,dir)));
+        }
+        for (int y=4;y<=6;y++) parts.add(new Piece(0,y,-1,AlpineBeam.of(STRUT,dir)));
+        parts.add(new Piece(-1,0,-1,AlpineBeam.of(STEP,dir)));
+        parts.add(new Piece(1,0,-1,AlpineBeam.of(RAMP,dir)));
+        parts.add(new Piece(1,1,-1,AlpineBeam.of(FLOWERS,dir)));
+        for (int z=0;z<=6;z++) {
+            for (int x=4;x<=6;x++) {
+                parts.add(new Piece(x,0,z,AlpineBeam.of(DECK,dir)));
+                if (x>4) parts.add(new Piece(x,3,z,AlpineBeam.of(CANOPY,dir)));
+            }
+            parts.add(new Piece(6,1,z,AlpineBeam.of(RAIL,dir.getCounterClockWise())));
+            if (z%3==0) parts.add(new Piece(6,2,z,AlpineBeam.of(STRUT,dir)));
+            if (z==0 || z==6) parts.add(new Piece(5,1,z,AlpineBeam.of(RAIL,dir)));
         }
         for (int i=0;i<6;i++) parts.add(new Piece(i==5?-2:i-2,0,i==5?4:5,
             NEST.get().defaultBlockState().setValue(HORIZONTAL_FACING,i==5?dir.getClockWise():dir.getOpposite())));
@@ -69,7 +88,7 @@ record CoopLayout(BlockPos front, Direction inward) {
             var actual = level.getBlockState(pos);
             if (!actual.is(p.state.getBlock())) return pos;
             if (actual.is(Greenhouse.DOOR.get()) && actual.setValue(SlidingDoor.SLIDE,0) != p.state) return pos;
-            if (actual.is(Greenhouse.TILE.get()) && actual != p.state) return pos;
+            if ((actual.is(Greenhouse.TILE.get()) || actual.is(Greenhouse.BEAM.get())) && actual != p.state) return pos;
         }
         return null;
     }
