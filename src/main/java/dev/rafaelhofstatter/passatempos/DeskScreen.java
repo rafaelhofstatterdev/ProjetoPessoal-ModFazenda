@@ -54,19 +54,17 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
             int have = menu.stored(item);
             String count = have + "/" + e.getValue();
             int color = have >= e.getValue() ? LEAF : 0xff963d21;
+            int y = coop ? 65 + index * 10 : 66 + index * 16;
             if (coop) {
-                // Seven kinds of part: icons with counts, names on hover.
-                int x = 145 + index % 4 * 39, y = 68 + index / 4 * 30;
-                g.item(item.getDefaultInstance(), x + 10, y);
-                g.centeredText(font, Component.literal(count), x + 18, y + 18, color);
-                if (mx - leftPos >= x && mx - leftPos < x + 37 && my - topPos >= y && my - topPos < y + 28)
-                    g.setTooltipForNextFrame(font, item.getDefaultInstance(), mx, my);
-            } else {
-                int y = 66 + index * 16;
-                g.item(item.getDefaultInstance(), 144, y);
-                g.text(font, label(item.getDescriptionId()), 163, y+4, INK, false);
-                g.text(font, count, 296-font.width(count), y+4, color, false);
-            }
+                g.pose().pushMatrix();
+                g.pose().translate(147, y);
+                g.pose().scale(0.625f, 0.625f);
+                g.item(item.getDefaultInstance(), 0, 0);
+                g.pose().popMatrix();
+            } else g.item(item.getDefaultInstance(), 144, y);
+            int baseline = y + (coop ? 1 : 4);
+            g.text(font, label(item.getDescriptionId()), 163, baseline, INK, false);
+            g.text(font, count, 296-font.width(count), baseline, color, false);
             index++;
         }
         g.text(font, Component.translatable("desk.passatempos.storage"), 187, 138, INK, false);

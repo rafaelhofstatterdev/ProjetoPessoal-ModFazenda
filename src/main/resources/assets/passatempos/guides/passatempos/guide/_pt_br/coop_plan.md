@@ -11,7 +11,7 @@ item_ids:
 
 A planta ergue o [galinheiro](coop.md) inteiro. Ela é feita somente na [bancada de arquitetura](drawing_desk.md): clique em **Trocar** até aparecer o galinheiro, guarde as peças, leve quatro papéis e uma bolsa de tinta e clique em **Fabricar**.
 
-Separe 84 tábuas de carvalho, 42 escadas de carvalho, 10 vidros, 6 [ninhos](chicken_nest.md), 1 [comedouro](coop_feeder.md), 1 [coletor](egg_basket.md) e 1 [controlador](coop_controller.md).
+Separe 58 [vigas](copper_oak_beam.md), 64 [painéis](oak_shingle.md) (49 telhas e 15 janelas), 4 [painéis de correr](sliding_door.md), 1 [controlador](coop_controller.md), 6 [ninhos](chicken_nest.md), 1 [comedouro](coop_feeder.md) e 1 [coletor](egg_basket.md).
 
 ## Como construir
 

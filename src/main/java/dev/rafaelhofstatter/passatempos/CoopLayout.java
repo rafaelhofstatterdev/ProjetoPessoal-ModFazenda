@@ -29,18 +29,23 @@ record CoopLayout(BlockPos front, Direction inward) {
     }
     private static List<Piece> make(Direction dir) {
         var parts = new ArrayList<Piece>();
-        var oak = Blocks.OAK_PLANKS.defaultBlockState();
         for (int x=-3;x<=3;x++) for (int z=0;z<=6;z++) {
-            int roof = 6-Math.abs(x);
-            if (Math.abs(x)==3 || z==0 || z==6) for (int y=0;y<roof;y++) {
-                if (z==0 && x==0 && y<2) continue;
-                var state = y==1 && (Math.abs(x)==3 && z>=2 && z<=4 || (z==0 || z==6) && Math.abs(x)==2)
-                    ? Blocks.GLASS.defaultBlockState() : oak;
+            int span = Math.abs(x);
+            boolean end = z == 0 || z == 6;
+            int roof = 3 + (3 - span) / 2;
+            if (span == 3 || end) for (int y=0;y<roof;y++) {
+                boolean window = y == 1 && (span == 3 ? z % 3 != 0 : z == 6 || span == 2);
+                var state = window ? Greenhouse.TILE.get().defaultBlockState() : Greenhouse.BEAM.get().defaultBlockState();
+                if (z == 0 && y < 2 && (x == -1 || x == 0))
+                    state = new Greenhouse.Cell(x+1,y,z,Greenhouse.Part.SLIDER).state(dir);
                 if (z==0 && x==1 && y==0) state = COOP.get().defaultBlockState().setValue(HORIZONTAL_FACING,dir.getOpposite());
                 parts.add(new Piece(x,y,z,state));
             }
-            parts.add(new Piece(x,roof,z,x==0 ? oak : Blocks.OAK_STAIRS.defaultBlockState()
-                .setValue(HORIZONTAL_FACING,x<0 ? dir.getClockWise() : dir.getCounterClockWise())));
+            var profile = span == 0 ? (end ? RoofPanel.Profile.RIDGE_END : RoofPanel.Profile.RIDGE)
+                : span == 2 ? (end ? RoofPanel.Profile.HIGH_END : RoofPanel.Profile.HIGH)
+                : (end ? RoofPanel.Profile.LOW_END : RoofPanel.Profile.LOW);
+            parts.add(new Piece(x,roof,z,Greenhouse.TILE.get().defaultBlockState()
+                .setValue(RoofPanel.PROFILE,profile).setValue(Greenhouse.INWARD,x<0 ? dir : dir.getOpposite())));
         }
         for (int i=0;i<6;i++) parts.add(new Piece(i==5?-2:i-2,0,i==5?4:5,
             NEST.get().defaultBlockState().setValue(HORIZONTAL_FACING,i==5?dir.getClockWise():dir.getOpposite())));
@@ -52,6 +57,8 @@ record CoopLayout(BlockPos front, Direction inward) {
     static List<Piece> parts(Direction dir) { return CACHE.computeIfAbsent(dir,CoopLayout::make); }
     static Map<Item,Integer> bill() {
         var items = new LinkedHashMap<Item,Integer>();
+        for (Block block : List.of(Greenhouse.BEAM.get(), Greenhouse.TILE.get(), Greenhouse.DOOR.get(), COOP.get()))
+            items.put(block.asItem(), 0);
         for (var part : parts(Direction.NORTH)) items.merge(part.state.getBlock().asItem(),1,Integer::sum);
         return items;
     }
@@ -60,8 +67,9 @@ record CoopLayout(BlockPos front, Direction inward) {
             var pos = at(p.x,p.y,p.z);
             if (!level.hasChunkAt(pos)) return pos;
             var actual = level.getBlockState(pos);
-            if (!actual.is(p.state.getBlock()) || actual.is(Blocks.OAK_STAIRS) &&
-                actual.getValue(HORIZONTAL_FACING)!=p.state.getValue(HORIZONTAL_FACING)) return pos;
+            if (!actual.is(p.state.getBlock())) return pos;
+            if (actual.is(Greenhouse.DOOR.get()) && actual.setValue(SlidingDoor.SLIDE,0) != p.state) return pos;
+            if (actual.is(Greenhouse.TILE.get()) && actual != p.state) return pos;
         }
         return null;
     }

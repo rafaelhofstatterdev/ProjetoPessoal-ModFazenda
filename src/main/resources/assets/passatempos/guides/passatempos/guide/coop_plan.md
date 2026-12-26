@@ -11,7 +11,7 @@ item_ids:
 
 The blueprint raises the whole [coop](coop.md). It is made only at the [Architecture Desk](drawing_desk.md): press **Switch** until the coop appears, store the parts, carry four paper and an ink sac and press **Craft**.
 
-Bring 84 oak planks, 42 oak stairs, 10 glass, 6 [nests](chicken_nest.md), 1 [feeder](coop_feeder.md), 1 [basket](egg_basket.md) and 1 [controller](coop_controller.md).
+Bring 58 [beams](copper_oak_beam.md), 64 [panels](oak_shingle.md) (49 shingles and 15 windows), 4 [sliding panels](sliding_door.md), 1 [controller](coop_controller.md), 6 [nests](chicken_nest.md), 1 [feeder](coop_feeder.md) and 1 [basket](egg_basket.md).
 
 ## Building
 

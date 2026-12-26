@@ -1,4 +1,10 @@
 {
+  "block.passatempos.oak_shingle": "Oak Shingle and Window Panel",
+  "desk.passatempos.block.passatempos.oak_shingle": "Roof and windows",
+  "desk.passatempos.block.passatempos.coop_controller": "Controller",
+  "desk.passatempos.block.passatempos.chicken_nest": "Nests",
+  "desk.passatempos.block.passatempos.coop_feeder": "Feeder",
+  "desk.passatempos.block.passatempos.egg_basket": "Basket",
   "passatempos.stall.9": "Rice",
   "block.passatempos.rice_crop": "Rice",
   "block.passatempos.wild_rice": "Wild Rice",
