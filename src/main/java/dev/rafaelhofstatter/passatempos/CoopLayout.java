@@ -54,7 +54,6 @@ record CoopLayout(BlockPos front, Direction inward) {
             parts.add(new Piece(sign,4,-1,AlpineBeam.of(sign<0 ? LEFT : RIGHT,dir)));
         }
         for (int y=4;y<=6;y++) parts.add(new Piece(0,y,-1,AlpineBeam.of(STRUT,dir)));
-        parts.add(new Piece(-1,0,-1,AlpineBeam.of(STEP,dir)));
         parts.add(new Piece(1,0,-1,AlpineBeam.of(RAMP,dir)));
         parts.add(new Piece(1,1,-1,AlpineBeam.of(FLOWERS,dir)));
         for (int z=0;z<=6;z++) {

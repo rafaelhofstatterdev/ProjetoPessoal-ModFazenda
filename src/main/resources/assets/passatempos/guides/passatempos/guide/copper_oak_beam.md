@@ -9,7 +9,7 @@ item_ids:
 
 # Copper-Braced Oak Beam
 
-Bring 159 copper-braced oak beams, 350 lattice glass, 4 sliding door panels and 1 oak greenhouse controller. These are the finished parts installed in the structure.
+Bring 157 copper-braced oak beams, 350 lattice glass, 4 sliding door panels and 1 oak greenhouse controller. These are the finished parts installed in the structure.
 
 <GameScene zoom="2" interactive={true}>
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="flowers" x="5" y="0" z="-1" />
@@ -53,7 +53,7 @@ Bring 159 copper-braced oak beams, 350 lattice glass, 4 sliding door panels and 
 
 <Recipe id="passatempos:copper_oak_beam" />
 
-Beams frame the greenhouse. Craft extra beams for the panels and controller before storing the 159 structural beams.
+Beams frame the greenhouse. Craft extra beams for the panels and controller before storing the 157 structural beams.
 
 ## See also
 

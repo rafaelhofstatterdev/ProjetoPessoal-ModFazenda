@@ -9,11 +9,11 @@ item_ids:
 
 # Planta da estufa
 
-Monte a bancada de arquitetura com dois papéis e um couro na linha superior, três tábuas no meio e uma tábua em cada canto inferior. Guarde as 514 peças na bancada. Leve quatro papéis e uma bolsa de tinta no inventário e clique em Fabricar para retirar a planta junto com as peças. Deixe espaço para doze pilhas. Para as vigas, cerque uma barra de cobre com oito tábuas de carvalho. Para o vidro quadriculado, cerque uma tábua de carvalho com oito vidros comuns.
+Monte a bancada de arquitetura com dois papéis e um couro na linha superior, três tábuas no meio e uma tábua em cada canto inferior. Guarde as 512 peças na bancada. Leve quatro papéis e uma bolsa de tinta no inventário e clique em Fabricar para retirar a planta junto com as peças. Deixe espaço para doze pilhas. Para as vigas, cerque uma barra de cobre com oito tábuas de carvalho. Para o vidro quadriculado, cerque uma tábua de carvalho com oito vidros comuns.
 
 Para os painéis da porta, coloque um vidro quadriculado entre duas vigas e, logo abaixo, uma barra de cobre entre dois vidros quadriculados. Para o controlador de carvalho, coloque uma lâmpada de redstone no centro, redstone dos dois lados, barras de cobre acima e abaixo e vigas nos cantos.
 
-Separe 159 vigas reforçadas, 350 vidros quadriculados, 4 painéis de porta de correr e 1 controlador de estufa de carvalho. Essas quantidades são as peças prontas que ficam na estrutura.
+Separe 157 vigas reforçadas, 350 vidros quadriculados, 4 painéis de porta de correr e 1 controlador de estufa de carvalho. Essas quantidades são as peças prontas que ficam na estrutura.
 
 Fique do lado de fora, olhe para dentro da horta e mire no chão no centro da fachada. A porta precisa de apoio firme nesse bloco e no da direita. Reserve sete blocos de cada lado, um atrás e treze à frente do ponto marcado. A estufa alpina mede 15×15 e chega a onze blocos de altura. A área interna de 11×11 comporta um aspersor central. A obra preserva as plantas e não cria o piso.
 
@@ -21,7 +21,7 @@ Com a planta na mão, a projeção verde indica espaço livre. A vermelha destac
 
 No modo sobrevivência, a confirmação consome a planta e reserva todas as peças de uma vez. O controlador aparece primeiro e a montagem segue da base ao telhado em 15 segundos. Mantenha a área carregada. Se algo bloquear a obra, clique no controlador para localizar o obstáculo. Retire-o para continuar. Quebrar o controlador interrompe a construção e devolve as peças reservadas ainda não instaladas.
 
-A porta abre ao se aproximar por qualquer lado. A luz verde indica 25% a mais de tentativas de crescimento natural nas 21 culturas plantadas no piso. Uma planta roxa com adubo de crescimento recebe em média 9,375× as tentativas normais. O bônus não afeta a farinha de osso nem dispensa luz.
+A porta abre ao se aproximar por qualquer lado. Mantenha a passagem de 2×2 nivelada, sem degraus. A luz verde indica 25% a mais de tentativas de crescimento natural nas 21 culturas plantadas no piso. Uma planta roxa com adubo de crescimento recebe em média 9,375× as tentativas normais. O bônus não afeta a farinha de osso nem dispensa luz.
 
 Se a luz ficar vermelha, clique no controlador à esquerda da entrada. Ele indica a primeira peça ausente e verifica a estrutura a cada segundo. Se faltar o controlador, recoloque-o primeiro, olhando para dentro. Use vidro quadriculado nas paredes e no telhado. A inclinação se ajusta à posição. Cada folha da porta usa dois painéis de correr, um sobre o outro.
 
