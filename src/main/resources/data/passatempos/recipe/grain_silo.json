@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OCO",
+    "OBO",
+    "OHO"
+  ],
+  "key": {
+    "O": "minecraft:oak_planks",
+    "C": "minecraft:copper_ingot",
+    "B": "minecraft:barrel",
+    "H": "minecraft:hopper"
+  },
+  "result": {
+    "id": "passatempos:grain_silo",
+    "count": 1
+  }
+}

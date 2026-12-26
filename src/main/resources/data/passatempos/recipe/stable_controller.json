@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OPO",
+    "OCO",
+    "OXO"
+  ],
+  "key": {
+    "O": "minecraft:oak_planks",
+    "P": "minecraft:paper",
+    "C": "minecraft:copper_ingot",
+    "X": "minecraft:wheat"
+  },
+  "result": {
+    "id": "passatempos:stable_controller",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "passatempos:block/cattle_trough",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "passatempos:block/cattle_trough",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "passatempos:block/cattle_trough",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "passatempos:block/cattle_trough",
+      "y": 270
+    }
+  }
+}

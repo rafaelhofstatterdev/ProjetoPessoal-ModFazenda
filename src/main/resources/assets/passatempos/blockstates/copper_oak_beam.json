@@ -53,4 +53,12 @@
   "facing=north,form=rail":{"model":"passatempos:block/alpine_rail","y":0},
   "facing=east,form=rail":{"model":"passatempos:block/alpine_rail","y":90},
   "facing=south,form=rail":{"model":"passatempos:block/alpine_rail","y":180},
-  "facing=west,form=rail":{"model":"passatempos:block/alpine_rail","y":270}}}
+  "facing=west,form=rail":{"model":"passatempos:block/alpine_rail","y":270},
+  "facing=north,form=horseshoe":{"model":"passatempos:block/alpine_horseshoe","y":0},
+  "facing=east,form=horseshoe":{"model":"passatempos:block/alpine_horseshoe","y":90},
+  "facing=south,form=horseshoe":{"model":"passatempos:block/alpine_horseshoe","y":180},
+  "facing=west,form=horseshoe":{"model":"passatempos:block/alpine_horseshoe","y":270},
+  "facing=north,form=sheaf":{"model":"passatempos:block/alpine_sheaf","y":0},
+  "facing=east,form=sheaf":{"model":"passatempos:block/alpine_sheaf","y":90},
+  "facing=south,form=sheaf":{"model":"passatempos:block/alpine_sheaf","y":180},
+  "facing=west,form=sheaf":{"model":"passatempos:block/alpine_sheaf","y":270}}}

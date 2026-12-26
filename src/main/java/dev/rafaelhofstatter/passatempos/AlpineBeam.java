@@ -11,7 +11,7 @@ import net.minecraft.world.phys.shapes.*;
 
 final class AlpineBeam extends Block {
     enum Form implements StringRepresentable {
-        POST, STONE, WALL, LINTEL, LEFT, RIGHT, FLOWERS, LAMP, LOGS, RAMP, DECK, RAIL, CANOPY, STRUT;
+        POST, STONE, WALL, LINTEL, LEFT, RIGHT, FLOWERS, LAMP, LOGS, RAMP, DECK, RAIL, CANOPY, STRUT, HORSESHOE, SHEAF;
         public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
     }
     static final EnumProperty<Form> FORM = EnumProperty.create("form", Form.class);

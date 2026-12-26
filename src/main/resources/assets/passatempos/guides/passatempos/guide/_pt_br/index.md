@@ -32,3 +32,6 @@ navigation:
 - [Mesa administrativa](farm_desk.md)
 
 [Amizade animal](livestock.md)
+
+- [Estábulo alpino](stable_controller.md)
+- [Celeiro alpino](barn_controller.md)
