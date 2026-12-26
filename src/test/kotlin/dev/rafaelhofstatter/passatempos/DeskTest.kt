@@ -35,7 +35,7 @@ class DeskTest {
         for (i in 2..35) inventory.setItem(i, ItemStack(Items.PAPER, 64))
         assertEquals("space", DeskMenu.assemble(inventory.items, desk))
         assertEquals(1, inventory.countItem(Items.INK_SAC))
-        assertEquals(261, desk.countItem(glass))
+        assertEquals(353, desk.countItem(glass))
         for (i in 2..35) inventory.removeItemNoUpdate(i)
         assertEquals("done", DeskMenu.assemble(inventory.items, desk))
         assertEquals(1, inventory.countItem(Greenhouse.PLAN.get()))

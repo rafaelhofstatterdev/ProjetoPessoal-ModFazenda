@@ -1,6 +1,7 @@
 package dev.rafaelhofstatter.passatempos;
 
 import java.util.*;
+import static dev.rafaelhofstatter.passatempos.AlpineBeam.Form.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -29,7 +30,7 @@ public final class Greenhouse extends Block implements EntityBlock {
     static final DeferredHolder<BlockEntityType<?>, BlockEntityType<GreenhouseBuild>> BUILD =
         TYPES.register("oak_controller", () -> new BlockEntityType<>(GreenhouseBuild::new, GABLED.get()));
     public static final DeferredBlock<Block> BEAM = BLOCKS.registerBlock("copper_oak_beam",
-        p -> new Block(p.strength(2).sound(SoundType.WOOD)));
+        AlpineBeam::new);
     public static final DeferredBlock<RoofPanel> PANEL = BLOCKS.registerBlock("lattice_glass", RoofPanel::new);
     public static final DeferredBlock<RoofPanel> TILE = BLOCKS.registerBlock("oak_shingle", p -> new RoofPanel(p, SoundType.WOOD));
     public static final DeferredBlock<SlidingDoor> DOOR = BLOCKS.registerBlock("sliding_door", SlidingDoor::new);
@@ -70,7 +71,9 @@ public final class Greenhouse extends Block implements EntityBlock {
     }
 
     enum Part { OAK_CONTROL, BEAM, SLIDER, WINDOW, ROOF }
-    record Cell(int x, int y, int z, Part part) {
+    record Cell(int x, int y, int z, Part part, AlpineBeam.Form form) {
+        Cell(int x, int y, int z, Part part) { this(x,y,z,part,null); }
+        Cell(int x, int y, int z, AlpineBeam.Form form) { this(x,y,z,Part.BEAM,form); }
         BlockPos at(BlockPos origin, Direction inward) {
             return origin.relative(inward, z).relative(inward.getClockWise(), x).above(y);
         }
@@ -78,11 +81,11 @@ public final class Greenhouse extends Block implements EntityBlock {
         BlockState state(Direction inward) {
             return switch (part) {
                 case OAK_CONTROL -> GABLED.get().defaultBlockState().setValue(INWARD, inward);
-                case BEAM -> BEAM.get().defaultBlockState();
+                case BEAM -> AlpineBeam.of(form, form == AlpineBeam.Form.LOGS ? inward.getCounterClockWise() : inward);
                 case SLIDER -> DOOR.get().defaultBlockState().setValue(INWARD, inward)
                     .setValue(SlidingDoor.RIGHT, x == 1).setValue(SlidingDoor.TOP, y == 1);
                 case WINDOW -> PANEL.get().defaultBlockState();
-                case ROOF -> RoofPanel.roof(x, z, inward);
+                case ROOF -> RoofPanel.roof(x, z, 6, inward);
             };
         }
 
@@ -104,19 +107,31 @@ public final class Greenhouse extends Block implements EntityBlock {
 
     private static List<Cell> oakPlan() {
         var cells = new ArrayList<Cell>();
-        for (int z = 0; z <= 12; z++) for (int x = -6; x <= 6; x++) {
+        for (int z=-1; z<=13; z++) for (int x=-7; x<=7; x++) {
+            int span = Math.abs(x);
+            int top = 10 - span;
             boolean end = z == 0 || z == 12;
-            int top = 4 + (6 - Math.abs(x)) / 2;
-            if (end || Math.abs(x) == 6) for (int y = 0; y < top; y++) {
-                boolean post = Math.abs(x) == 6 && z % 4 == 0 || end && Math.abs(x) == 4;
-                Part part = post || y == 0 || y == 3 ? Part.BEAM : Part.WINDOW;
-                if (z == 0 && y < 3 && x >= -1 && x <= 2) part = Part.BEAM;
-                if (z == 0 && y < 2 && (x == 0 || x == 1)) part = Part.SLIDER;
-                if (z == 0 && y == 1 && x == -2) part = Part.OAK_CONTROL;
-                cells.add(new Cell(x, y, z, part));
+            if (z>=0 && z<=12 && span<=6 && (end || span==6)) for (int y=0; y<top; y++) {
+                Cell cell = new Cell(x,y,z,Part.WINDOW);
+                if (y==0) cell = new Cell(x,y,z,STONE);
+                else if (y==3) cell = new Cell(x,y,z,LINTEL);
+                else if (span==6 && z%4==0 || end && (y<3 && span==4 || y>=4 && x==0))
+                    cell = new Cell(x,y,z,POST);
+                if (z==0 && y<3 && (x==-1 || x==2)) cell = new Cell(x,y,z,POST);
+                if (z==0 && y<2 && (x==0 || x==1)) cell = new Cell(x,y,z,Part.SLIDER);
+                if (z==0 && y==1 && x==-2) cell = new Cell(x,y,z,Part.OAK_CONTROL);
+                cells.add(cell);
             }
-            cells.add(new Cell(x, top, z, Part.ROOF));
+            cells.add(new Cell(x,top,z,Part.ROOF));
         }
+        for (int sign : new int[]{-1,1}) {
+            for (int i=1;i<=3;i++) cells.add(new Cell(sign*i,3+i,-1,sign<0 ? LEFT : RIGHT));
+            for (int x=3;x<=5;x++) cells.add(new Cell(sign*x,0,-1,FLOWERS));
+            cells.add(new Cell(sign*6,2,-1,LAMP));
+        }
+        for (int y=4;y<=9;y++) cells.add(new Cell(0,y,-1,STRUT));
+        for (int x=0;x<=1;x++) cells.add(new Cell(x,0,-1,STEP));
+        for (int z=1;z<=3;z++) cells.add(new Cell(7,0,z,LOGS));
         cells.sort(Comparator.comparingInt(Cell::y).thenComparingInt(Cell::z).thenComparingInt(Cell::x));
         return List.copyOf(cells);
     }
@@ -125,10 +140,10 @@ public final class Greenhouse extends Block implements EntityBlock {
     static BlockState replacement(BlockPlaceContext ctx, Block block) {
         var level = ctx.getLevel();
         var pos = ctx.getClickedPos();
-        if (block == TILE.get() || block == DOOR.get()) {
+        if (block == TILE.get() || block == DOOR.get() || block == BEAM.get()) {
             for (var dir : Direction.Plane.HORIZONTAL) for (var part : CoopLayout.parts(dir)) {
                 if (!part.state().is(block)) continue;
-                var anchor = pos.below(part.y()).relative(dir, -part.z()).relative(dir.getClockWise(), 1-part.x());
+                var anchor = pos.below(part.y()).relative(dir, -part.z()).relative(dir.getClockWise(), CoopLayout.CONTROL_X-part.x());
                 if (!level.hasChunkAt(anchor)) continue;
                 var state = level.getBlockState(anchor);
                 if (state.is(SeedShop.COOP.get()) && state.getValue(INWARD) == dir.getOpposite()) return part.state();
@@ -136,7 +151,7 @@ public final class Greenhouse extends Block implements EntityBlock {
             if (block == TILE.get()) return block.defaultBlockState();
         }
         for (var cell : OAK_SHELL) {
-            if (block == DOOR.get() ? cell.part != Part.SLIDER : cell.part != Part.ROOF && cell.part != Part.WINDOW) continue;
+            if (!cell.state(Direction.NORTH).is(block)) continue;
             for (var dir : Direction.Plane.HORIZONTAL) {
                 var front = pos.below(cell.y).relative(dir, -cell.z).relative(dir.getClockWise(), -cell.x);
                 var controller = controllerAt(front, dir);

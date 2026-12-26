@@ -96,7 +96,7 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
     }
 
     private void preview(GuiGraphicsExtractor g, int x, int y, int w, int h) {
-        float scale = Math.min(w/(menu.coop() ? 11f : 20f), h/(menu.coop() ? 9f : 17f)) * (expanded ? camera.zoom : 1);
+        float scale = Math.min(w/(menu.coop() ? 14f : 22f), h/(menu.coop() ? 13f : 19f)) * (expanded ? camera.zoom : 1);
         g.submitPictureInPictureRenderState(new GreenhouseRenderer.View(x,y,x+w,y+h,scale,camera.angle(),camera.pitch,menu.coop()));
     }
 

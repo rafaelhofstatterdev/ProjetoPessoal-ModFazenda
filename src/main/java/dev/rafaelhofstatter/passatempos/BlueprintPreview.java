@@ -65,7 +65,7 @@ public final class BlueprintPreview {
         });
         if (!close) return;
         for (var step : steps) {
-            if (step.roof() != null) roof(step.pos(), site.inward(), step.roof(), coop, tint);
+            if (step.roof() != null) roof(step.pos(), site.inward(), step.roof(), tint);
             else Gizmos.cuboid(new AABB(step.pos()).deflate(0.012),
                 GizmoStyle.strokeAndFill(0x66000000 | tint, 1f, (step.frame() ? 0x35000000 : 0x14000000) | tint));
         }
@@ -73,13 +73,13 @@ public final class BlueprintPreview {
             Gizmos.cuboid(new AABB(pos).inflate(0.015), GizmoStyle.strokeAndFill(0xffffcf38, 3, 0xc0ff3424)).setAlwaysOnTop();
     }
 
-    private static void roof(BlockPos pos, Direction inward, int x, boolean coop, int tint) {
+    private static void roof(BlockPos pos, Direction inward, int x, int tint) {
         var right = Vec3.atLowerCornerOf(inward.getClockWise().getUnitVec3i());
         var depth = Vec3.atLowerCornerOf(inward.getUnitVec3i());
         var corner = Vec3.atBottomCenterOf(pos).subtract(right.scale(0.5)).subtract(depth.scale(0.5));
-        double low = x == 0 ? (coop ? 0.75 : 0.25) : (Math.abs(x) + (coop ? 1 : 0)) % 2 * 0.5;
-        var a = corner.add(0, low + (x > 0 ? 0.5 : 0), 0);
-        var b = corner.add(right).add(0, low + (x < 0 ? 0.5 : 0), 0);
+        double low = x == 0 ? 0.35 : 0;
+        var a = corner.add(0, low + (x > 0 ? 1 : 0), 0);
+        var b = corner.add(right).add(0, low + (x < 0 ? 1 : 0), 0);
         var style = GizmoStyle.strokeAndFill(0x99000000 | tint, 1, 0x41000000 | tint);
         Gizmos.rect(a, b, b.add(depth), a.add(depth), style);
         Gizmos.rect(a.add(depth), b.add(depth), b, a, style);

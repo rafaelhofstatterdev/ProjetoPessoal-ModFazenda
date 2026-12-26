@@ -9,10 +9,10 @@ import org.junit.jupiter.api.Test
 
 class GreenhouseTest {
     @Test
-    fun billMatchesAll391PositionsIncludingController() {
+    fun billMatchesAll514PositionsIncludingController() {
         val bill = Blueprint.required()
-        assertEquals(128, bill[Greenhouse.BEAM.get().asItem()])
-        assertEquals(258, bill[Greenhouse.PANEL.get().asItem()])
+        assertEquals(159, bill[Greenhouse.BEAM.get().asItem()])
+        assertEquals(350, bill[Greenhouse.PANEL.get().asItem()])
         assertEquals(4, bill[Greenhouse.DOOR.get().asItem()])
         assertEquals(1, bill[Greenhouse.GABLED.get().asItem()])
         assertEquals(Greenhouse.OAK_SHELL.size, bill.values.sum())
@@ -42,10 +42,10 @@ class GreenhouseTest {
             assertEquals(1, cells.count { it.part() == Greenhouse.Part.OAK_CONTROL })
             val center = BlockPos.ZERO.relative(dir, 6)
             for (x in -6..6) for (z in -6..6) {
-                val column = (0..7).mapNotNull { plan[center.offset(x, it, z)] }
+                val column = (0..10).mapNotNull { plan[center.offset(x, it, z)] }
                 val roof = column.last()
                 assertEquals(Greenhouse.Part.ROOF, roof.part())
-                assertEquals(4 + (6 - kotlin.math.abs(roof.x())) / 2, roof.y())
+                assertEquals(10 - kotlin.math.abs(roof.x()), roof.y())
                 assertEquals(if (x in -5..5 && z in -5..5) 1 else roof.y() + 1, column.size)
             }
             for (cell in cells) {

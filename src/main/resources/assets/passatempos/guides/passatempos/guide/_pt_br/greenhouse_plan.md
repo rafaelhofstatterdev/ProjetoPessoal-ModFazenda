@@ -9,13 +9,13 @@ item_ids:
 
 # Planta da estufa
 
-Monte a bancada de arquitetura com dois papéis e um couro na linha superior, três tábuas no meio e uma tábua em cada canto inferior. Guarde as 391 peças na bancada. Leve quatro papéis e uma bolsa de tinta no inventário e clique em Fabricar para retirar a planta junto com as peças. Deixe espaço para dez pilhas. Para as vigas, cerque uma barra de cobre com oito tábuas de carvalho. Para o vidro quadriculado, cerque uma tábua de carvalho com oito vidros comuns.
+Monte a bancada de arquitetura com dois papéis e um couro na linha superior, três tábuas no meio e uma tábua em cada canto inferior. Guarde as 514 peças na bancada. Leve quatro papéis e uma bolsa de tinta no inventário e clique em Fabricar para retirar a planta junto com as peças. Deixe espaço para doze pilhas. Para as vigas, cerque uma barra de cobre com oito tábuas de carvalho. Para o vidro quadriculado, cerque uma tábua de carvalho com oito vidros comuns.
 
 Para os painéis da porta, coloque um vidro quadriculado entre duas vigas e, logo abaixo, uma barra de cobre entre dois vidros quadriculados. Para o controlador de carvalho, coloque uma lâmpada de redstone no centro, redstone dos dois lados, barras de cobre acima e abaixo e vigas nos cantos.
 
-Separe 128 vigas reforçadas, 258 vidros quadriculados, 4 painéis de porta de correr e 1 controlador de estufa de carvalho. Essas quantidades são as peças prontas que ficam na estrutura.
+Separe 159 vigas reforçadas, 350 vidros quadriculados, 4 painéis de porta de correr e 1 controlador de estufa de carvalho. Essas quantidades são as peças prontas que ficam na estrutura.
 
-Fique do lado de fora, olhe para dentro da horta e mire no chão no centro da fachada. A porta precisa de apoio firme nesse bloco e no da direita. Reserve seis blocos de cada lado e doze à frente. A estufa mede 13×13 por fora e chega a oito blocos de altura. A área interna de 11×11 comporta um aspersor central. A obra preserva as plantas e não cria o piso.
+Fique do lado de fora, olhe para dentro da horta e mire no chão no centro da fachada. A porta precisa de apoio firme nesse bloco e no da direita. Reserve sete blocos de cada lado, um atrás e treze à frente do ponto marcado. A estufa alpina mede 15×15 e chega a onze blocos de altura. A área interna de 11×11 comporta um aspersor central. A obra preserva as plantas e não cria o piso.
 
 Com a planta na mão, a projeção verde indica espaço livre. A vermelha destaca os obstáculos. O painel mostra o estoque e a quantidade necessária. Clique com o botão direito para fixar a posição. Afaste-se para conferir a projeção. Agache e clique para desfazer a marcação ou clique novamente sem agachar para construir.
 

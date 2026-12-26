@@ -19,3 +19,5 @@ If the light turns red, click the controller to the left of the entrance to loca
 
 - [Architecture Desk](drawing_desk.md)
 - [Greenhouse](greenhouse.md)
+
+In the [coop](coop.md), two panels form the manual wooden door and a third becomes the automatic chicken hatch.
