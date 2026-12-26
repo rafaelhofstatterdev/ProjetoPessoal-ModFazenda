@@ -21,9 +21,12 @@ Separe 157 vigas reforçadas, 350 vidros quadriculados, 4 painéis de porta de c
 
 ## Planta do galinheiro
 
-O botão **Trocar**, no alto, alterna entre a estufa e o [galinheiro](coop.md). As 12 posições de estoque servem para as duas obras, e o custo da [planta](coop_plan.md) também é de quatro papéis e uma bolsa de tinta.
+O botão **Trocar**, no alto, alterna entre estufa, [galinheiro](coop.md), estábulo e celeiro. As 12 posições de estoque servem para as quatro obras, e o custo da [planta](coop_plan.md) também é de quatro papéis e uma bolsa de tinta.
 
 ## Veja também
 
 - [Planta da estufa](greenhouse_plan.md)
 - [Estufa](greenhouse.md)
+
+- [Estábulo alpino](stable_controller.md)
+- [Celeiro alpino](barn_controller.md)

@@ -40,8 +40,9 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
         for (int x = 14; x < 137; x += 9) g.verticalLine(x, 29, 128, 0xff24495a);
         for (int y = 32; y < 129; y += 9) g.horizontalLine(11, 136, y, 0xff24495a);
         g.fill(11, 29, 137, 41, LEAF);
-        boolean coop = menu.coop();
-        String prefix = coop ? "coop." : "";
+        var project = menu.project();
+        boolean compact = project != Blueprint.Project.GREENHOUSE;
+        String prefix = compact ? project.name().toLowerCase(java.util.Locale.ROOT)+"." : "";
         g.centeredText(font, label(prefix + "crops"), 74, 31, CREAM);
         g.centeredText(font, label("open"), 74, 118, CREAM);
         preview(g, leftPos+11, topPos+42, 126, 74);
@@ -49,20 +50,20 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
         g.text(font, label(prefix + "size"), 145, 42, INK, false);
         g.text(font, label(prefix + "bonus"), 145, 54, LEAF, false);
         int index = 0;
-        for (var e : Blueprint.required(coop).entrySet()) {
+        for (var e : Blueprint.required(project).entrySet()) {
             var item = e.getKey();
             int have = menu.stored(item);
             String count = have + "/" + e.getValue();
             int color = have >= e.getValue() ? LEAF : 0xff963d21;
-            int y = coop ? 65 + index * 10 : 66 + index * 16;
-            if (coop) {
+            int y = compact ? 65 + index * 10 : 66 + index * 16;
+            if (compact) {
                 g.pose().pushMatrix();
                 g.pose().translate(147, y);
                 g.pose().scale(0.625f, 0.625f);
                 g.item(item.getDefaultInstance(), 0, 0);
                 g.pose().popMatrix();
             } else g.item(item.getDefaultInstance(), 144, y);
-            int baseline = y + (coop ? 1 : 4);
+            int baseline = y + (compact ? 1 : 4);
             g.text(font, label(item.getDescriptionId()), 163, baseline, INK, false);
             g.text(font, count, 296-font.width(count), baseline, color, false);
             index++;
@@ -74,7 +75,7 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
     private Component label(String key) { return Component.translatable("desk.passatempos." + key); }
 
     private net.minecraft.world.item.ItemStack plan() {
-        return new net.minecraft.world.item.ItemStack(menu.coop() ? SeedShop.COOP_PLAN.get() : Greenhouse.PLAN.get());
+        return new net.minecraft.world.item.ItemStack(menu.project().item());
     }
 
     private Button control(String key, int offset, Runnable action) {
@@ -96,8 +97,10 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
     }
 
     private void preview(GuiGraphicsExtractor g, int x, int y, int w, int h) {
-        float scale = Math.min(w/(menu.coop() ? 14f : 22f), h/(menu.coop() ? 13f : 19f)) * (expanded ? camera.zoom : 1);
-        g.submitPictureInPictureRenderState(new GreenhouseRenderer.View(x,y,x+w,y+h,scale,camera.angle(),camera.pitch,menu.coop()));
+        var project = menu.project();
+        boolean small = project == Blueprint.Project.COOP;
+        float scale = Math.min(w/(small ? 14f : 23f), h/(small ? 13f : 20f)) * (expanded ? camera.zoom : 1);
+        g.submitPictureInPictureRenderState(new GreenhouseRenderer.View(x,y,x+w,y+h,scale,camera.angle(),camera.pitch,project));
     }
 
     @Override public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float delta) {

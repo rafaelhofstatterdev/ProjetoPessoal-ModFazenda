@@ -21,6 +21,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     private static final int[] SLOTS = java.util.stream.IntStream.range(0,9).toArray();
     private static final int[] NONE = {};
     private NonNullList<ItemStack> items = NonNullList.withSize(9,ItemStack.EMPTY);
+    final List<UUID> herd = new ArrayList<>();
     UUID farm;
     String label = "";
     int number;
@@ -40,6 +41,9 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
             .sorted(Comparator.comparingInt(CoopLayout.Piece::y).thenComparingInt(CoopLayout.Piece::z)
                 .thenComparingInt(CoopLayout.Piece::x)).toList();
     }
+    private List<CoopLayout.Piece> buildOrder(Direction dir) {
+        return getBlockState().is(COOP.get()) ? order(dir) : HallLayout.order(HallLayout.project(getBlockState()),dir);
+    }
     void begin(boolean paid) {
         this.paid=paid;
         elapsed=placed=0;
@@ -52,7 +56,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     }
     void advance(ServerLevel server) {
         var site=Coop.layout(this);
-        var order=order(site.inward());
+        var order=buildOrder(site.inward());
         int due=(elapsed+1)*order.size()/DURATION;
         while (placed<due) {
             var part=order.get(placed);
@@ -71,7 +75,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     }
     private void refund(ServerLevel server,BlockPos pos) {
         paid=false;
-        var order=order(Coop.layout(this).inward());
+        var order=buildOrder(Coop.layout(this).inward());
         var bill=new java.util.LinkedHashMap<Item,Integer>();
         for (int i=placed;i<order.size();i++) bill.merge(order.get(i).state().getBlock().asItem(),1,Integer::sum);
         bill.forEach((item,count) -> {
@@ -157,6 +161,8 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     }
     @Override protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
+        herd.clear();
+        herd.addAll(in.read("herd",UUIDUtil.CODEC.listOf()).orElse(List.of()));
         farm=in.read("farm",UUIDUtil.CODEC).orElse(null);
         label=in.getStringOr("label","");
         number=in.getIntOr("number",0);
@@ -168,6 +174,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     }
     @Override protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
+        if (!herd.isEmpty()) out.store("herd",UUIDUtil.CODEC.listOf(),herd);
         if (farm!=null) out.store("farm",UUIDUtil.CODEC,farm);
         if (building()) {
             out.putInt("elapsed",elapsed);
@@ -179,8 +186,8 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
         ContainerHelper.saveAllItems(out,items);
     }
     @Override public void preRemoveSideEffects(BlockPos pos,BlockState state) {
+        if (paid && building() && level instanceof ServerLevel server) refund(server,pos);
         if (getBlockState().is(COOP.get()) && level instanceof ServerLevel server) {
-            if (paid && building()) refund(server,pos);
             var data=Coop.registry(server);
             for (var h : data.flock(Coop.dim(server),pos)) data.release(h.hen());
         }

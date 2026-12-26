@@ -32,3 +32,6 @@ navigation:
 - [Farm Office Desk](farm_desk.md)
 
 [Animal friendship](livestock.md)
+
+- [Alpine stable](stable_controller.md)
+- [Alpine barn](barn_controller.md)

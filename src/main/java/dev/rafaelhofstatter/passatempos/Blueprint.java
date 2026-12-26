@@ -39,7 +39,40 @@ public final class Blueprint extends Item {
     /** roof is the greenhouse column of a sloped panel, or null for a full cube preview. */
     record Step(BlockPos pos, net.minecraft.world.level.block.state.BlockState state, boolean support, Integer roof, boolean frame) {}
 
-    static boolean coop(ItemStack plan) { return plan.is(SeedShop.COOP_PLAN.get()); }
+    enum Project {
+        GREENHOUSE, COOP, STABLE, BARN;
+        boolean hall() { return this == STABLE || this == BARN; }
+        Item item() {
+            return switch (this) {
+                case GREENHOUSE -> Greenhouse.PLAN.get();
+                case COOP -> SeedShop.COOP_PLAN.get();
+                case STABLE -> SeedShop.STABLE_PLAN.get();
+                case BARN -> SeedShop.BARN_PLAN.get();
+            };
+        }
+        static Project of(ItemStack stack) {
+            for (var project : values()) if (stack.is(project.item())) return project;
+            throw new IllegalArgumentException("Unknown blueprint");
+        }
+    }
+
+    static Map<Item,Integer> required(Project project) {
+        if (!project.hall()) return required(project == Project.COOP);
+        var bill = new LinkedHashMap<Item,Integer>();
+        for (var block : List.of(Greenhouse.BEAM.get(),Greenhouse.TILE.get(),Greenhouse.DOOR.get(),HallLayout.controller(project)))
+            bill.put(block.asItem(),0);
+        for (var p : HallLayout.parts(project,Direction.NORTH))
+            bill.merge(p.state().getBlock().asItem(),1,Integer::sum);
+        return bill;
+    }
+
+    static List<Step> steps(Project project, BlockPos front, Direction inward) {
+        if (!project.hall()) return steps(project == Project.COOP,front,inward);
+        var site = new CoopLayout(front,inward);
+        return HallLayout.parts(project,inward).stream().map(p -> new Step(site.at(p.x(),p.y(),p.z()), p.state(),
+            p.y()==0, p.y()>=3 && p.state().is(Greenhouse.TILE.get()) ? p.x() : null,
+            p.state().is(Greenhouse.BEAM.get()))).toList();
+    }
 
     static List<Step> steps(boolean coop, BlockPos front, Direction inward) {
         if (coop) {
@@ -118,14 +151,15 @@ public final class Blueprint extends Item {
             return InteractionResult.SUCCESS;
         }
         if (!player.blockPosition().closerThan(site.front, 24)) return fail(player, "far");
-        boolean coop = coop(plan);
-        for (var step : steps(coop, site.front, site.inward)) {
+        var project = Project.of(plan);
+        boolean coop = project != Project.GREENHOUSE;
+        for (var step : steps(project, site.front, site.inward)) {
             var pos = step.pos;
             if (!clear(server, pos, step.support) || !server.mayInteract(player, pos) || !player.mayUseItemAt(pos, Direction.UP, plan))
                 return fail(player, "blocked", pos.toShortString());
         }
         var inventory = player.getInventory().getNonEquipmentItems();
-        var bill = required(coop);
+        var bill = required(project);
         boolean paid = !player.hasInfiniteMaterials();
         if (paid) for (var entry : bill.entrySet()) {
             int missing = entry.getValue() - available(inventory, entry.getKey());
@@ -134,7 +168,7 @@ public final class Blueprint extends Item {
         var layout = new CoopLayout(site.front, site.inward);
         var anchor = coop ? layout.control() : Greenhouse.controllerAt(site.front, site.inward);
         var controller = coop
-            ? SeedShop.COOP.get().defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, site.inward.getOpposite())
+            ? (project.hall() ? HallLayout.controller(project) : SeedShop.COOP.get()).defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, site.inward.getOpposite())
             : Greenhouse.GABLED.get().defaultBlockState().setValue(Greenhouse.INWARD, site.inward);
         if (!server.setBlockAndUpdate(anchor, controller)) return fail(player, "blocked", anchor.toShortString());
         var entity = server.getBlockEntity(anchor);

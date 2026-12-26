@@ -11,7 +11,7 @@ import java.util.List;
 
 final class DeskMenu extends AbstractContainerMenu {
     private final Container box;
-    private final DataSlot coop = DataSlot.standalone();
+    private final DataSlot selected = DataSlot.standalone();
 
     DeskMenu(int id, Inventory inv, Container box) {
         super(SeedShop.DESK_MENU.get(), id);
@@ -22,16 +22,19 @@ final class DeskMenu extends AbstractContainerMenu {
             });
         }
         addStandardInventorySlots(inv, 13, 147);
-        addDataSlot(coop);
+        addDataSlot(selected);
     }
 
-    boolean coop() { return coop.get() == 1; }
+    Blueprint.Project project() { return Blueprint.Project.values()[selected.get()]; }
 
     static final int SIZE = 12;
     static boolean accepts(ItemStack stack) {
         return stack.is(Greenhouse.BEAM.get().asItem()) || stack.is(Greenhouse.PANEL.get().asItem())
             || stack.is(Greenhouse.DOOR.get().asItem()) || stack.is(Greenhouse.GABLED.get().asItem())
-            || CoopLayout.bill().containsKey(stack.getItem());
+            || CoopLayout.bill().containsKey(stack.getItem())
+            || stack.is(SeedShop.STABLE.get().asItem()) || stack.is(SeedShop.BARN.get().asItem())
+            || stack.is(SeedShop.TROUGH.get().asItem()) || stack.is(SeedShop.SILO.get().asItem())
+            || stack.is(SeedShop.CRATE.get().asItem()) || stack.is(Items.OAK_FENCE) || stack.is(Items.OAK_FENCE_GATE);
     }
 
     int stored(Item item) { return box.countItem(item); }
@@ -44,14 +47,18 @@ final class DeskMenu extends AbstractContainerMenu {
     }
 
     static String assemble(List<ItemStack> inventory, Container storage, boolean coop) {
-        var bill = Blueprint.required(coop);
+        return assemble(inventory,storage,coop ? Blueprint.Project.COOP : Blueprint.Project.GREENHOUSE);
+    }
+
+    static String assemble(List<ItemStack> inventory, Container storage, Blueprint.Project project) {
+        var bill = Blueprint.required(project);
         for (var e : bill.entrySet()) if (storage.countItem(e.getKey()) < e.getValue()) return "parts";
         var cost = Map.of(Items.PAPER, 4, Items.INK_SAC, 1);
         for (var e : cost.entrySet()) if (Blueprint.available(inventory, e.getKey()) < e.getValue()) return "cost";
         var result = new SimpleContainer(inventory.size());
         for (int i = 0; i < inventory.size(); i++) result.setItem(i, inventory.get(i).copy());
         Blueprint.take(result.getItems(), cost);
-        if (!result.addItem(new ItemStack(coop ? SeedShop.COOP_PLAN.get() : Greenhouse.PLAN.get())).isEmpty()) return "space";
+        if (!result.addItem(new ItemStack(project.item())).isEmpty()) return "space";
         var remaining = new SimpleContainer(storage.getContainerSize());
         for (int i = 0; i < storage.getContainerSize(); i++) {
             var stack = storage.getItem(i).copy();
@@ -71,11 +78,11 @@ final class DeskMenu extends AbstractContainerMenu {
     @Override public boolean clickMenuButton(Player player, int id) {
         if (id < 0 || id > 1 || player.level().isClientSide() || player.isSpectator() || !stillValid(player)) return false;
         if (id == 1) {
-            coop.set(1 - coop.get());
+            selected.set((selected.get()+1) % Blueprint.Project.values().length);
             broadcastChanges();
             return true;
         }
-        String status = assemble(player.getInventory().getNonEquipmentItems(), box, coop());
+        String status = assemble(player.getInventory().getNonEquipmentItems(), box, project());
         player.sendOverlayMessage(Component.translatable("desk.passatempos." + status));
         player.getInventory().setChanged();
         broadcastChanges();

@@ -147,6 +147,8 @@ public final class Greenhouse extends Block implements EntityBlock {
                 var state = level.getBlockState(anchor);
                 if (state.is(SeedShop.COOP.get()) && state.getValue(INWARD) == dir.getOpposite()) return part.state();
             }
+            var hall = HallLayout.replacement(level,pos,block);
+            if (hall != null) return hall;
             if (block == TILE.get()) return block.defaultBlockState();
         }
         for (var cell : OAK_SHELL) {

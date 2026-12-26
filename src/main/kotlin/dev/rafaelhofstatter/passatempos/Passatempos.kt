@@ -71,6 +71,9 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(Greenhouse.PLAN.get())
             event.accept(SeedShop.COOP_PLAN.get())
+            event.accept(SeedShop.STABLE_PLAN.get())
+            event.accept(SeedShop.BARN_PLAN.get())
+            listOf(SeedShop.STABLE, SeedShop.BARN, SeedShop.SILO, SeedShop.CRATE, SeedShop.TROUGH).forEach { event.accept(it.get()) }
             listOf(SeedShop.COOP, SeedShop.NEST, SeedShop.FEED, SeedShop.EGGS).forEach { event.accept(it.get()) }
             event.accept(Garden.TRELLIS.get())
             event.accept(Garden.PADDY.get())

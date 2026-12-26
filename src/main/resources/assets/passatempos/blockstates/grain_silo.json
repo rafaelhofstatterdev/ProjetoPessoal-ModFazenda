@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "passatempos:block/grain_silo",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "passatempos:block/grain_silo",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "passatempos:block/grain_silo",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "passatempos:block/grain_silo",
+      "y": 270
+    }
+  }
+}

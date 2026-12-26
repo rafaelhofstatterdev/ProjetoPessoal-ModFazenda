@@ -31,7 +31,7 @@ public final class RoofPanel extends TransparentBlock {
         boolean end = z==0 || z==2*radius;
         Profile profile = x==0 ? (edge ? Profile.CAP : Profile.RIDGE)
             : edge ? Profile.EDGE : end && Math.abs(x)<=radius ? Profile.END : Profile.SLOPE;
-        return (radius==3 ? Greenhouse.TILE : Greenhouse.PANEL).get().defaultBlockState()
+        return (radius!=6 ? Greenhouse.TILE : Greenhouse.PANEL).get().defaultBlockState()
             .setValue(PROFILE,profile).setValue(Greenhouse.INWARD,x<0 ? inward : inward.getOpposite());
     }
 

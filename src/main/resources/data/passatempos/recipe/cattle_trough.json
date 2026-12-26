@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "O O",
+    "OWO",
+    "III"
+  ],
+  "key": {
+    "O": "minecraft:oak_planks",
+    "W": "minecraft:wheat",
+    "I": "minecraft:iron_nugget"
+  },
+  "result": {
+    "id": "passatempos:cattle_trough",
+    "count": 1
+  }
+}

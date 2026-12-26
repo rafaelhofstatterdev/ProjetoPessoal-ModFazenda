@@ -21,9 +21,12 @@ Bring 157 copper-braced oak beams, 350 lattice glass, 4 sliding door panels and 
 
 ## Coop blueprint
 
-The **Switch** button at the top switches between the greenhouse and the [coop](coop.md). The 12 storage slots serve both, and the [blueprint](coop_plan.md) also costs four paper and an ink sac.
+The **Switch** button at the top cycles through the greenhouse, [coop](coop.md), stable and barn. The 12 storage slots serve all four builds, and the [blueprint](coop_plan.md) also costs four paper and an ink sac.
 
 ## See also
 
 - [Greenhouse Blueprint](greenhouse_plan.md)
 - [Greenhouse](greenhouse.md)
+
+- [Alpine stable](stable_controller.md)
+- [Alpine barn](barn_controller.md)

@@ -11,8 +11,8 @@ class AlpineGuideTest {
     @Test
     fun guideScenesMatchActualStructures() {
         val root = File(System.getProperty("passatempos.resources"), "assets/passatempos/guides/passatempos/guide")
-        for (coop in listOf(true, false)) {
-            val page = if (coop) "coop.md" else "greenhouse.md"
+        for (coop in Blueprint.Project.values()) {
+            val page = coop.name.lowercase() + if (coop.hall()) "_controller.md" else ".md"
             val blocks = Blueprint.steps(coop, BlockPos.ZERO, Direction.SOUTH).map { step ->
                 val p = step.pos()
                 val state = step.state()

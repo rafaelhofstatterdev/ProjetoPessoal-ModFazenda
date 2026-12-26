@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
 
 public final class GreenhouseRenderer extends PictureInPictureRenderer<GreenhouseRenderer.View> {
-    record View(int x0, int y0, int x1, int y1, float scale, float yaw, float pitch, boolean coop) implements PictureInPictureRenderState {
+    record View(int x0, int y0, int x1, int y1, float scale, float yaw, float pitch, Blueprint.Project project) implements PictureInPictureRenderState {
         public ScreenRectangle scissorArea() { return null; }
         public ScreenRectangle bounds() { return PictureInPictureRenderState.getBounds(x0,y0,x1,y1,null); }
     }
@@ -50,8 +50,10 @@ public final class GreenhouseRenderer extends PictureInPictureRenderer<Greenhous
         light.setColor(-1);
         light.setLightCoords(15728880);
         light.setOverlayCoords(OverlayTexture.NO_OVERLAY);
-        var cells = view.coop()
-            ? CoopLayout.parts(Direction.SOUTH).stream().map(p -> {
+        boolean coop = view.project()==Blueprint.Project.COOP;
+        boolean yard = view.project()==Blueprint.Project.STABLE;
+        var cells = view.project()!=Blueprint.Project.GREENHOUSE
+            ? (coop ? CoopLayout.parts(Direction.SOUTH) : HallLayout.parts(view.project(),Direction.SOUTH)).stream().map(p -> {
                 // The layout's x axis runs clockwise from the depth axis, as in the greenhouse plan.
                 return new Model(p.x(), p.y(), p.z(), p.state());
             }).toList()
@@ -70,7 +72,7 @@ public final class GreenhouseRenderer extends PictureInPictureRenderer<Greenhous
                 return faces;
             });
             pose.pushPose();
-            pose.translate(-cell.x() - .5 + (view.coop() ? 1 : 0), cell.y() - (view.coop() ? 4 : 5.5), cell.z() - (view.coop() ? 3.5 : 6.5));
+            pose.translate(-cell.x() - .5 + (coop ? 1 : 0), cell.y() - (coop ? 4 : 5.5), cell.z() - (coop ? 3.5 : yard ? 9 : view.project().hall() ? 5.5 : 6.5));
             for (var quad : quads) buffer.putBakedQuad(pose.last(), quad, light);
             pose.popPose();
         }

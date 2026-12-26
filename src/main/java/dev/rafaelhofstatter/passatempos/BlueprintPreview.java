@@ -48,8 +48,8 @@ public final class BlueprintPreview {
             site = new Blueprint.Site(hit.getBlockPos().above(), player.getDirection());
         }
         var obstacles = new ArrayList<BlockPos>();
-        boolean coop = Blueprint.coop(stack);
-        var steps = Blueprint.steps(coop, site.front(), site.inward());
+        var project = Blueprint.Project.of(stack);
+        var steps = Blueprint.steps(project, site.front(), site.inward());
         for (var step : steps) if (!Blueprint.clear(level, step.pos(), step.support())) obstacles.add(step.pos());
         boolean close = player.blockPosition().closerThan(site.front(), 24);
         boolean clear = obstacles.isEmpty() && close;
@@ -58,7 +58,7 @@ public final class BlueprintPreview {
         if (!close) lines.add(Component.translatable("plan.passatempos.far"));
         if (!obstacles.isEmpty()) lines.add(Component.translatable("plan.passatempos.obstacles", obstacles.size(),
             obstacles.getFirst().toShortString()).withColor(0xffab72));
-        if (!player.hasInfiniteMaterials()) Blueprint.required(coop).forEach((item, count) -> {
+        if (!player.hasInfiniteMaterials()) Blueprint.required(project).forEach((item, count) -> {
             int held = Blueprint.available(player.getInventory().getNonEquipmentItems(), item);
             lines.add(Component.literal(held + "/" + count + "  ").append(new ItemStack(item).getHoverName())
                 .withColor(held >= count ? 0xc9ffcc : 0xffbd85));
