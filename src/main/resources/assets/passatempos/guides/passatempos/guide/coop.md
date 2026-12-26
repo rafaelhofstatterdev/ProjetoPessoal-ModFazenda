@@ -212,7 +212,6 @@ An 11×9 chalet with a 5×5 interior for six hens with name plates, a feeder and
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="0" y="4" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="0" y="5" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="0" y="6" z="-1" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="step" x="1" y="0" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="ramp" x="-1" y="0" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="flowers" x="-1" y="1" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-4" y="0" z="0" />
@@ -307,7 +306,6 @@ An 11×9 chalet with a 5×5 interior for six hens with name plates, a feeder and
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-3" y="0" z="4" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-3" y="0" z="5" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-3" y="0" z="6" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="step" x="1" y="0" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="ramp" x="-1" y="0" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-4" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-5" y="0" z="0" />
@@ -340,7 +338,7 @@ An 11×9 chalet with a 5×5 interior for six hens with name plates, a feeder and
   <Block id="passatempos:egg_basket" p:facing="east" x="-2" y="0" z="1" />
 </GameScene>
 
-On solid ground, face inward and set the [controller](coop_controller.md) at ground level two blocks right of the facade center. Add beams and [shingles and windows](oak_shingle.md) as shown. Stack two [panels](sliding_door.md) one block left of center for the wooden door. Click to open or close. Place one panel one block right of center for the hatch and a beam in front for the ramp. It opens for nearby chickens or when a registered hen returns to eat or sleep. Other hens can leave while it is open. The blueprint includes the furniture and side porch.
+On solid ground, face inward and set the [controller](coop_controller.md) at ground level two blocks right of the facade center. Add beams and [shingles and windows](oak_shingle.md) as shown. Stack two [panels](sliding_door.md) one block left of center for the wooden door. Click to open or close. Keep the two-block-high entrance level and clear of steps. Place one panel one block right of center for the hatch and a beam in front for the ramp. It opens for nearby chickens or when a registered hen returns to eat or sleep. Other hens can leave while it is open. The blueprint includes the furniture and side porch.
 
 ## Daily routine
 

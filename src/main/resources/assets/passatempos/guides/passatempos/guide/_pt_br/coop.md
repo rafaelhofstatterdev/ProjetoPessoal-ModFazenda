@@ -212,7 +212,6 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="0" y="4" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="0" y="5" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="strut" x="0" y="6" z="-1" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="step" x="1" y="0" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="ramp" x="-1" y="0" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="flowers" x="-1" y="1" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-4" y="0" z="0" />
@@ -307,7 +306,6 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-3" y="0" z="4" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-3" y="0" z="5" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="stone" x="-3" y="0" z="6" />
-  <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="step" x="1" y="0" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="ramp" x="-1" y="0" z="-1" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-4" y="0" z="0" />
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="deck" x="-5" y="0" z="0" />
@@ -340,7 +338,7 @@ Um chalé de 11×9 com interior de 5×5 para seis galinhas, com ninhos identific
   <Block id="passatempos:egg_basket" p:facing="east" x="-2" y="0" z="1" />
 </GameScene>
 
-Em piso firme, olhe para dentro e coloque o [controlador](coop_controller.md) dois blocos à direita do centro da fachada, no chão. Instale as vigas e as [telhas e janelas](oak_shingle.md) como na cena. Use dois [painéis](sliding_door.md) empilhados um bloco à esquerda do centro para a porta de madeira. Clique para abrir ou fechar. Um painel à direita do centro forma a portinhola com uma viga à frente como rampa. Ela abre com galinhas por perto ou quando uma galinha registrada volta para comer ou dormir. Outras podem sair enquanto estiver aberta. A planta inclui os móveis e a varanda lateral.
+Em piso firme, olhe para dentro e coloque o [controlador](coop_controller.md) dois blocos à direita do centro da fachada, no chão. Instale as vigas e as [telhas e janelas](oak_shingle.md) como na cena. Use dois [painéis](sliding_door.md) empilhados um bloco à esquerda do centro para a porta de madeira. Clique para abrir ou fechar. A entrada tem dois blocos de altura. Deixe o piso plano, sem degrau. Um painel à direita do centro forma a portinhola com uma viga à frente como rampa. Ela abre com galinhas por perto ou quando uma galinha registrada volta para comer ou dormir. Outras podem sair enquanto estiver aberta. A planta inclui os móveis e a varanda lateral.
 
 ## Rotina das galinhas
 

@@ -130,7 +130,6 @@ public final class Greenhouse extends Block implements EntityBlock {
             cells.add(new Cell(sign*6,2,-1,LAMP));
         }
         for (int y=4;y<=9;y++) cells.add(new Cell(0,y,-1,STRUT));
-        for (int x=0;x<=1;x++) cells.add(new Cell(x,0,-1,STEP));
         for (int z=1;z<=3;z++) cells.add(new Cell(7,0,z,LOGS));
         cells.sort(Comparator.comparingInt(Cell::y).thenComparingInt(Cell::z).thenComparingInt(Cell::x));
         return List.copyOf(cells);

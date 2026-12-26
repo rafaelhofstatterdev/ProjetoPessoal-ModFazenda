@@ -11,7 +11,7 @@ import net.minecraft.world.phys.shapes.*;
 
 final class AlpineBeam extends Block {
     enum Form implements StringRepresentable {
-        POST, STONE, WALL, LINTEL, LEFT, RIGHT, FLOWERS, LAMP, LOGS, STEP, RAMP, DECK, RAIL, CANOPY, STRUT;
+        POST, STONE, WALL, LINTEL, LEFT, RIGHT, FLOWERS, LAMP, LOGS, RAMP, DECK, RAIL, CANOPY, STRUT;
         public String getSerializedName() { return name().toLowerCase(java.util.Locale.ROOT); }
     }
     static final EnumProperty<Form> FORM = EnumProperty.create("form", Form.class);
@@ -32,7 +32,7 @@ final class AlpineBeam extends Block {
     }
     @Override protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return switch (s.getValue(FORM)) {
-            case STEP, DECK -> Block.box(0,0,0,16,6,16);
+            case DECK -> Block.box(0,0,0,16,6,16);
             case RAMP -> Block.box(0,0,0,16,3,16);
             case RAIL -> Block.box(0,0,0,16,12,16);
             case LAMP -> Block.box(4,1,4,12,16,12);

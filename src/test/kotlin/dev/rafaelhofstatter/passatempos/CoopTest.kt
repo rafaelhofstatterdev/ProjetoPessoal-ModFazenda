@@ -34,7 +34,7 @@ class CoopTest {
             assertEquals(parts.size-1,CoopStorage.order(dir).size)
         }
         assertEquals(CoopLayout.parts(Direction.NORTH).size,CoopLayout.bill().values.sum())
-        assertEquals(listOf(141,107,3,1,6,1,1),CoopLayout.bill().values.toList())
+        assertEquals(listOf(140,107,3,1,6,1,1),CoopLayout.bill().values.toList())
         assertEquals(6,CoopLayout.bill()[SeedShop.NEST.get().asItem()])
     }
 

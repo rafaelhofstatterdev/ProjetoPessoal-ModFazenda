@@ -9,9 +9,9 @@ import org.junit.jupiter.api.Test
 
 class GreenhouseTest {
     @Test
-    fun billMatchesAll514PositionsIncludingController() {
+    fun billMatchesAll512PositionsIncludingController() {
         val bill = Blueprint.required()
-        assertEquals(159, bill[Greenhouse.BEAM.get().asItem()])
+        assertEquals(157, bill[Greenhouse.BEAM.get().asItem()])
         assertEquals(350, bill[Greenhouse.PANEL.get().asItem()])
         assertEquals(4, bill[Greenhouse.DOOR.get().asItem()])
         assertEquals(1, bill[Greenhouse.GABLED.get().asItem()])
