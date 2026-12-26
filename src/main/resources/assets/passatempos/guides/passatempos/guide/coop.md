@@ -10,151 +10,141 @@ navigation:
 A 7×7 house for six hens with name plates, a feeder and central egg collection. Registered hens share their friendship with your [farm](farm_desk.md).
 
 <GameScene zoom="2" interactive={true}>
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="0" />
-  <Block id="minecraft:oak_planks" x="-3" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="-3" y="2" z="0" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-3" y="3" z="0" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-1" />
-  <Block id="minecraft:oak_planks" x="-3" y="1" z="-1" />
-  <Block id="minecraft:oak_planks" x="-3" y="2" z="-1" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-3" y="3" z="-1" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-2" />
-  <Block id="minecraft:glass" x="-3" y="1" z="-2" />
-  <Block id="minecraft:oak_planks" x="-3" y="2" z="-2" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-3" y="3" z="-2" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-3" />
-  <Block id="minecraft:glass" x="-3" y="1" z="-3" />
-  <Block id="minecraft:oak_planks" x="-3" y="2" z="-3" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-3" y="3" z="-3" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-4" />
-  <Block id="minecraft:glass" x="-3" y="1" z="-4" />
-  <Block id="minecraft:oak_planks" x="-3" y="2" z="-4" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-3" y="3" z="-4" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-5" />
-  <Block id="minecraft:oak_planks" x="-3" y="1" z="-5" />
-  <Block id="minecraft:oak_planks" x="-3" y="2" z="-5" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-3" y="3" z="-5" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-6" />
-  <Block id="minecraft:oak_planks" x="-3" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="-3" y="2" z="-6" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-3" y="3" z="-6" />
-  <Block id="minecraft:oak_planks" x="-2" y="0" z="0" />
-  <Block id="minecraft:glass" x="-2" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="-2" y="2" z="0" />
-  <Block id="minecraft:oak_planks" x="-2" y="3" z="0" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-2" y="4" z="0" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-2" y="4" z="-1" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-2" y="4" z="-2" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-2" y="4" z="-3" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-2" y="4" z="-4" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-2" y="4" z="-5" />
-  <Block id="minecraft:oak_planks" x="-2" y="0" z="-6" />
-  <Block id="minecraft:glass" x="-2" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="-2" y="2" z="-6" />
-  <Block id="minecraft:oak_planks" x="-2" y="3" z="-6" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-2" y="4" z="-6" />
-  <Block id="minecraft:oak_planks" x="-1" y="0" z="0" />
-  <Block id="minecraft:oak_planks" x="-1" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="-1" y="2" z="0" />
-  <Block id="minecraft:oak_planks" x="-1" y="3" z="0" />
-  <Block id="minecraft:oak_planks" x="-1" y="4" z="0" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-1" y="5" z="0" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-1" y="5" z="-1" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-1" y="5" z="-2" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-1" y="5" z="-3" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-1" y="5" z="-4" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-1" y="5" z="-5" />
-  <Block id="minecraft:oak_planks" x="-1" y="0" z="-6" />
-  <Block id="minecraft:oak_planks" x="-1" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="-1" y="2" z="-6" />
-  <Block id="minecraft:oak_planks" x="-1" y="3" z="-6" />
-  <Block id="minecraft:oak_planks" x="-1" y="4" z="-6" />
-  <Block id="minecraft:oak_stairs" p:facing="east" x="-1" y="5" z="-6" />
-  <Block id="minecraft:oak_planks" x="0" y="2" z="0" />
-  <Block id="minecraft:oak_planks" x="0" y="3" z="0" />
-  <Block id="minecraft:oak_planks" x="0" y="4" z="0" />
-  <Block id="minecraft:oak_planks" x="0" y="5" z="0" />
-  <Block id="minecraft:oak_planks" x="0" y="6" z="0" />
-  <Block id="minecraft:oak_planks" x="0" y="6" z="-1" />
-  <Block id="minecraft:oak_planks" x="0" y="6" z="-2" />
-  <Block id="minecraft:oak_planks" x="0" y="6" z="-3" />
-  <Block id="minecraft:oak_planks" x="0" y="6" z="-4" />
-  <Block id="minecraft:oak_planks" x="0" y="6" z="-5" />
-  <Block id="minecraft:oak_planks" x="0" y="0" z="-6" />
-  <Block id="minecraft:oak_planks" x="0" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="0" y="2" z="-6" />
-  <Block id="minecraft:oak_planks" x="0" y="3" z="-6" />
-  <Block id="minecraft:oak_planks" x="0" y="4" z="-6" />
-  <Block id="minecraft:oak_planks" x="0" y="5" z="-6" />
-  <Block id="minecraft:oak_planks" x="0" y="6" z="-6" />
-  <Block id="passatempos:coop_controller" p:facing="south" x="1" y="0" z="0" />
-  <Block id="minecraft:oak_planks" x="1" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="1" y="2" z="0" />
-  <Block id="minecraft:oak_planks" x="1" y="3" z="0" />
-  <Block id="minecraft:oak_planks" x="1" y="4" z="0" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="1" y="5" z="0" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="1" y="5" z="-1" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="1" y="5" z="-2" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="1" y="5" z="-3" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="1" y="5" z="-4" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="1" y="5" z="-5" />
-  <Block id="minecraft:oak_planks" x="1" y="0" z="-6" />
-  <Block id="minecraft:oak_planks" x="1" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="1" y="2" z="-6" />
-  <Block id="minecraft:oak_planks" x="1" y="3" z="-6" />
-  <Block id="minecraft:oak_planks" x="1" y="4" z="-6" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="1" y="5" z="-6" />
-  <Block id="minecraft:oak_planks" x="2" y="0" z="0" />
-  <Block id="minecraft:glass" x="2" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="2" y="2" z="0" />
-  <Block id="minecraft:oak_planks" x="2" y="3" z="0" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="2" y="4" z="0" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="2" y="4" z="-1" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="2" y="4" z="-2" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="2" y="4" z="-3" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="2" y="4" z="-4" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="2" y="4" z="-5" />
-  <Block id="minecraft:oak_planks" x="2" y="0" z="-6" />
-  <Block id="minecraft:glass" x="2" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="2" y="2" z="-6" />
-  <Block id="minecraft:oak_planks" x="2" y="3" z="-6" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="2" y="4" z="-6" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="0" />
-  <Block id="minecraft:oak_planks" x="3" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="3" y="2" z="0" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="3" y="3" z="0" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-1" />
-  <Block id="minecraft:oak_planks" x="3" y="1" z="-1" />
-  <Block id="minecraft:oak_planks" x="3" y="2" z="-1" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="3" y="3" z="-1" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-2" />
-  <Block id="minecraft:glass" x="3" y="1" z="-2" />
-  <Block id="minecraft:oak_planks" x="3" y="2" z="-2" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="3" y="3" z="-2" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-3" />
-  <Block id="minecraft:glass" x="3" y="1" z="-3" />
-  <Block id="minecraft:oak_planks" x="3" y="2" z="-3" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="3" y="3" z="-3" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-4" />
-  <Block id="minecraft:glass" x="3" y="1" z="-4" />
-  <Block id="minecraft:oak_planks" x="3" y="2" z="-4" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="3" y="3" z="-4" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-5" />
-  <Block id="minecraft:oak_planks" x="3" y="1" z="-5" />
-  <Block id="minecraft:oak_planks" x="3" y="2" z="-5" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="3" y="3" z="-5" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-6" />
-  <Block id="minecraft:oak_planks" x="3" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="3" y="2" z="-6" />
-  <Block id="minecraft:oak_stairs" p:facing="west" x="3" y="3" z="-6" />
-  <Block id="passatempos:chicken_nest" p:facing="south" x="-2" y="0" z="-5" />
-  <Block id="passatempos:chicken_nest" p:facing="south" x="-1" y="0" z="-5" />
-  <Block id="passatempos:chicken_nest" p:facing="south" x="0" y="0" z="-5" />
-  <Block id="passatempos:chicken_nest" p:facing="south" x="1" y="0" z="-5" />
-  <Block id="passatempos:chicken_nest" p:facing="south" x="2" y="0" z="-5" />
-  <Block id="passatempos:chicken_nest" p:facing="east" x="-2" y="0" z="-4" />
-  <Block id="passatempos:coop_feeder" p:facing="east" x="-2" y="0" z="-2" />
-  <Block id="passatempos:egg_basket" p:facing="west" x="2" y="0" z="-1" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="1" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="2" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="low_end" p:facing="south" x="3" y="3" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="1" />
+  <Block id="passatempos:oak_shingle" x="3" y="1" z="1" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="2" z="1" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="south" x="3" y="3" z="1" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="2" />
+  <Block id="passatempos:oak_shingle" x="3" y="1" z="2" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="2" z="2" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="south" x="3" y="3" z="2" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="3" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="1" z="3" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="2" z="3" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="south" x="3" y="3" z="3" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="4" />
+  <Block id="passatempos:oak_shingle" x="3" y="1" z="4" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="2" z="4" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="south" x="3" y="3" z="4" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="5" />
+  <Block id="passatempos:oak_shingle" x="3" y="1" z="5" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="2" z="5" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="south" x="3" y="3" z="5" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="1" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="2" z="6" />
+  <Block id="passatempos:oak_shingle" p:profile="low_end" p:facing="south" x="3" y="3" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="2" y="0" z="0" />
+  <Block id="passatempos:oak_shingle" x="2" y="1" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="2" y="2" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="high_end" p:facing="south" x="2" y="3" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="high" p:facing="south" x="2" y="3" z="1" />
+  <Block id="passatempos:oak_shingle" p:profile="high" p:facing="south" x="2" y="3" z="2" />
+  <Block id="passatempos:oak_shingle" p:profile="high" p:facing="south" x="2" y="3" z="3" />
+  <Block id="passatempos:oak_shingle" p:profile="high" p:facing="south" x="2" y="3" z="4" />
+  <Block id="passatempos:oak_shingle" p:profile="high" p:facing="south" x="2" y="3" z="5" />
+  <Block id="passatempos:copper_oak_beam" x="2" y="0" z="6" />
+  <Block id="passatempos:oak_shingle" x="2" y="1" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="2" y="2" z="6" />
+  <Block id="passatempos:oak_shingle" p:profile="high_end" p:facing="south" x="2" y="3" z="6" />
+  <Block id="passatempos:sliding_door" p:facing="south" p:right="false" p:top="false" x="1" y="0" z="0" />
+  <Block id="passatempos:sliding_door" p:facing="south" p:right="false" p:top="true" x="1" y="1" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="1" y="2" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="1" y="3" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="low_end" p:facing="south" x="1" y="4" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="south" x="1" y="4" z="1" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="south" x="1" y="4" z="2" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="south" x="1" y="4" z="3" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="south" x="1" y="4" z="4" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="south" x="1" y="4" z="5" />
+  <Block id="passatempos:copper_oak_beam" x="1" y="0" z="6" />
+  <Block id="passatempos:oak_shingle" x="1" y="1" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="1" y="2" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="1" y="3" z="6" />
+  <Block id="passatempos:oak_shingle" p:profile="low_end" p:facing="south" x="1" y="4" z="6" />
+  <Block id="passatempos:sliding_door" p:facing="south" p:right="true" p:top="false" x="0" y="0" z="0" />
+  <Block id="passatempos:sliding_door" p:facing="south" p:right="true" p:top="true" x="0" y="1" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="0" y="2" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="0" y="3" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="ridge_end" p:facing="north" x="0" y="4" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="ridge" p:facing="north" x="0" y="4" z="1" />
+  <Block id="passatempos:oak_shingle" p:profile="ridge" p:facing="north" x="0" y="4" z="2" />
+  <Block id="passatempos:oak_shingle" p:profile="ridge" p:facing="north" x="0" y="4" z="3" />
+  <Block id="passatempos:oak_shingle" p:profile="ridge" p:facing="north" x="0" y="4" z="4" />
+  <Block id="passatempos:oak_shingle" p:profile="ridge" p:facing="north" x="0" y="4" z="5" />
+  <Block id="passatempos:copper_oak_beam" x="0" y="0" z="6" />
+  <Block id="passatempos:oak_shingle" x="0" y="1" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="0" y="2" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="0" y="3" z="6" />
+  <Block id="passatempos:oak_shingle" p:profile="ridge_end" p:facing="north" x="0" y="4" z="6" />
+  <Block id="passatempos:coop_controller" p:facing="north" x="-1" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="-1" y="1" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="-1" y="2" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="-1" y="3" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="low_end" p:facing="north" x="-1" y="4" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="north" x="-1" y="4" z="1" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="north" x="-1" y="4" z="2" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="north" x="-1" y="4" z="3" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="north" x="-1" y="4" z="4" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="north" x="-1" y="4" z="5" />
+  <Block id="passatempos:copper_oak_beam" x="-1" y="0" z="6" />
+  <Block id="passatempos:oak_shingle" x="-1" y="1" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="-1" y="2" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="-1" y="3" z="6" />
+  <Block id="passatempos:oak_shingle" p:profile="low_end" p:facing="north" x="-1" y="4" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="-2" y="0" z="0" />
+  <Block id="passatempos:oak_shingle" x="-2" y="1" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="-2" y="2" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="high_end" p:facing="north" x="-2" y="3" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="high" p:facing="north" x="-2" y="3" z="1" />
+  <Block id="passatempos:oak_shingle" p:profile="high" p:facing="north" x="-2" y="3" z="2" />
+  <Block id="passatempos:oak_shingle" p:profile="high" p:facing="north" x="-2" y="3" z="3" />
+  <Block id="passatempos:oak_shingle" p:profile="high" p:facing="north" x="-2" y="3" z="4" />
+  <Block id="passatempos:oak_shingle" p:profile="high" p:facing="north" x="-2" y="3" z="5" />
+  <Block id="passatempos:copper_oak_beam" x="-2" y="0" z="6" />
+  <Block id="passatempos:oak_shingle" x="-2" y="1" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="-2" y="2" z="6" />
+  <Block id="passatempos:oak_shingle" p:profile="high_end" p:facing="north" x="-2" y="3" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="1" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="2" z="0" />
+  <Block id="passatempos:oak_shingle" p:profile="low_end" p:facing="north" x="-3" y="3" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="1" />
+  <Block id="passatempos:oak_shingle" x="-3" y="1" z="1" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="2" z="1" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="north" x="-3" y="3" z="1" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="2" />
+  <Block id="passatempos:oak_shingle" x="-3" y="1" z="2" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="2" z="2" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="north" x="-3" y="3" z="2" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="3" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="1" z="3" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="2" z="3" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="north" x="-3" y="3" z="3" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="4" />
+  <Block id="passatempos:oak_shingle" x="-3" y="1" z="4" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="2" z="4" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="north" x="-3" y="3" z="4" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="5" />
+  <Block id="passatempos:oak_shingle" x="-3" y="1" z="5" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="2" z="5" />
+  <Block id="passatempos:oak_shingle" p:profile="low" p:facing="north" x="-3" y="3" z="5" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="1" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="2" z="6" />
+  <Block id="passatempos:oak_shingle" p:profile="low_end" p:facing="north" x="-3" y="3" z="6" />
+  <Block id="passatempos:chicken_nest" p:facing="north" x="2" y="0" z="5" />
+  <Block id="passatempos:chicken_nest" p:facing="north" x="1" y="0" z="5" />
+  <Block id="passatempos:chicken_nest" p:facing="north" x="0" y="0" z="5" />
+  <Block id="passatempos:chicken_nest" p:facing="north" x="-1" y="0" z="5" />
+  <Block id="passatempos:chicken_nest" p:facing="north" x="-2" y="0" z="5" />
+  <Block id="passatempos:chicken_nest" p:facing="west" x="2" y="0" z="4" />
+  <Block id="passatempos:coop_feeder" p:facing="west" x="2" y="0" z="2" />
+  <Block id="passatempos:egg_basket" p:facing="east" x="-2" y="0" z="1" />
 </GameScene>
 
 ## Getting started
@@ -168,63 +158,41 @@ A 7×7 house for six hens with name plates, a feeder and central egg collection.
 ## Floor plan without the roof
 
 <GameScene zoom="3" interactive={true}>
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="0" />
-  <Block id="minecraft:oak_planks" x="-3" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-1" />
-  <Block id="minecraft:oak_planks" x="-3" y="1" z="-1" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-2" />
-  <Block id="minecraft:glass" x="-3" y="1" z="-2" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-3" />
-  <Block id="minecraft:glass" x="-3" y="1" z="-3" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-4" />
-  <Block id="minecraft:glass" x="-3" y="1" z="-4" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-5" />
-  <Block id="minecraft:oak_planks" x="-3" y="1" z="-5" />
-  <Block id="minecraft:oak_planks" x="-3" y="0" z="-6" />
-  <Block id="minecraft:oak_planks" x="-3" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="-2" y="0" z="0" />
-  <Block id="minecraft:glass" x="-2" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="-2" y="0" z="-6" />
-  <Block id="minecraft:glass" x="-2" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="-1" y="0" z="0" />
-  <Block id="minecraft:oak_planks" x="-1" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="-1" y="0" z="-6" />
-  <Block id="minecraft:oak_planks" x="-1" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="0" y="0" z="-6" />
-  <Block id="minecraft:oak_planks" x="0" y="1" z="-6" />
-  <Block id="passatempos:coop_controller" p:facing="south" x="1" y="0" z="0" />
-  <Block id="minecraft:oak_planks" x="1" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="1" y="0" z="-6" />
-  <Block id="minecraft:oak_planks" x="1" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="2" y="0" z="0" />
-  <Block id="minecraft:glass" x="2" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="2" y="0" z="-6" />
-  <Block id="minecraft:glass" x="2" y="1" z="-6" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="0" />
-  <Block id="minecraft:oak_planks" x="3" y="1" z="0" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-1" />
-  <Block id="minecraft:oak_planks" x="3" y="1" z="-1" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-2" />
-  <Block id="minecraft:glass" x="3" y="1" z="-2" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-3" />
-  <Block id="minecraft:glass" x="3" y="1" z="-3" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-4" />
-  <Block id="minecraft:glass" x="3" y="1" z="-4" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-5" />
-  <Block id="minecraft:oak_planks" x="3" y="1" z="-5" />
-  <Block id="minecraft:oak_planks" x="3" y="0" z="-6" />
-  <Block id="minecraft:oak_planks" x="3" y="1" z="-6" />
-  <Block id="passatempos:chicken_nest" p:facing="south" x="-2" y="0" z="-5" />
-  <Block id="passatempos:chicken_nest" p:facing="south" x="-1" y="0" z="-5" />
-  <Block id="passatempos:chicken_nest" p:facing="south" x="0" y="0" z="-5" />
-  <Block id="passatempos:chicken_nest" p:facing="south" x="1" y="0" z="-5" />
-  <Block id="passatempos:chicken_nest" p:facing="south" x="2" y="0" z="-5" />
-  <Block id="passatempos:chicken_nest" p:facing="east" x="-2" y="0" z="-4" />
-  <Block id="passatempos:coop_feeder" p:facing="east" x="-2" y="0" z="-2" />
-  <Block id="passatempos:egg_basket" p:facing="west" x="2" y="0" z="-1" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="1" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="2" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="3" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="4" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="5" />
+  <Block id="passatempos:copper_oak_beam" x="3" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="2" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="2" y="0" z="6" />
+  <Block id="passatempos:sliding_door" p:facing="south" p:right="false" p:top="false" x="1" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="1" y="0" z="6" />
+  <Block id="passatempos:sliding_door" p:facing="south" p:right="true" p:top="false" x="0" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="0" y="0" z="6" />
+  <Block id="passatempos:coop_controller" p:facing="north" x="-1" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="-1" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="-2" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="-2" y="0" z="6" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="0" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="1" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="2" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="3" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="4" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="5" />
+  <Block id="passatempos:copper_oak_beam" x="-3" y="0" z="6" />
+  <Block id="passatempos:chicken_nest" p:facing="north" x="2" y="0" z="5" />
+  <Block id="passatempos:chicken_nest" p:facing="north" x="1" y="0" z="5" />
+  <Block id="passatempos:chicken_nest" p:facing="north" x="0" y="0" z="5" />
+  <Block id="passatempos:chicken_nest" p:facing="north" x="-1" y="0" z="5" />
+  <Block id="passatempos:chicken_nest" p:facing="north" x="-2" y="0" z="5" />
+  <Block id="passatempos:chicken_nest" p:facing="west" x="2" y="0" z="4" />
+  <Block id="passatempos:coop_feeder" p:facing="west" x="2" y="0" z="2" />
+  <Block id="passatempos:egg_basket" p:facing="east" x="-2" y="0" z="1" />
 </GameScene>
 
-The doorway is at the front, one block wide and two high. Seen from outside, the controller is to its right. The six nests line the back and left side; the feeder is on the left and the basket on the right near the entrance. Choose any floor: construction needs solid support under the first layer. The doorway does not require a door, but you may add a door or gate so hens stay in.
+On solid ground, face inward and place the controller to the right of the entrance. Fit four [sliding panels](sliding_door.md) in a 2×2 square. The door opens when a player approaches. It also opens when a registered hen returns to eat or sleep. Other hens can leave while it is open. Fit the [shingles and windows](oak_shingle.md) as shown. The blueprint installs the furniture too.
 
 ## Daily routine
 

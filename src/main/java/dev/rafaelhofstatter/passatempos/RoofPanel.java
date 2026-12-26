@@ -18,7 +18,11 @@ public final class RoofPanel extends TransparentBlock {
     static final EnumProperty<Profile> PROFILE = EnumProperty.create("profile", Profile.class);
 
     RoofPanel(Properties p) {
-        super(p.strength(0.6f).noOcclusion().sound(SoundType.GLASS));
+        this(p, SoundType.GLASS);
+    }
+
+    RoofPanel(Properties p, SoundType sound) {
+        super(p.strength(0.6f).noOcclusion().sound(sound));
         registerDefaultState(defaultBlockState().setValue(PROFILE, Profile.WINDOW).setValue(Greenhouse.INWARD, Direction.NORTH));
     }
 
@@ -44,7 +48,11 @@ public final class RoofPanel extends TransparentBlock {
             case LOW, LOW_END -> Block.box(0, 0, 0, 16, 9, 16);
             case HIGH -> Block.box(0, 7, 0, 16, 16, 16);
             case HIGH_END -> Shapes.block();
-            case RIDGE, RIDGE_END -> Block.box(0, 0, 0, 16, 6, 16);
+            case RIDGE, RIDGE_END -> {
+                // The odd-width coop reaches the ridge half a block above the last course.
+                if (!state.is(Greenhouse.TILE.get())) yield Block.box(0, 0, 0, 16, 6, 16);
+                yield Block.box(0, state.getValue(PROFILE) == Profile.RIDGE_END ? 0 : 8, 0, 16, 14, 16);
+            }
         };
     }
 }

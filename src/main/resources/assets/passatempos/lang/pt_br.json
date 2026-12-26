@@ -1,4 +1,10 @@
 {
+  "block.passatempos.oak_shingle": "Telha de carvalho com janela",
+  "desk.passatempos.block.passatempos.oak_shingle": "Telhas e janelas",
+  "desk.passatempos.block.passatempos.coop_controller": "Controlador",
+  "desk.passatempos.block.passatempos.chicken_nest": "Ninhos",
+  "desk.passatempos.block.passatempos.coop_feeder": "Comedouro",
+  "desk.passatempos.block.passatempos.egg_basket": "Coletor",
   "passatempos.stall.9": "Arroz",
   "block.passatempos.rice_crop": "Arroz",
   "block.passatempos.wild_rice": "Arroz silvestre",

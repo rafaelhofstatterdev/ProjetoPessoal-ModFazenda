@@ -44,7 +44,10 @@ public final class SlidingDoor extends Block {
         boolean blocked = !level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
             opening.inflate(0.2), e -> e.isAlive() && !e.isSpectator()).isEmpty();
         int slide = state.getValue(SLIDE);
-        int next = Math.clamp(slide + (near || blocked ? 1 : -1), 0, 4);
+        var coop = Coop.control(level, second.relative(facing.getClockWise()));
+        boolean returning = coop != null && coop.entryUntil > level.getGameTime()
+            && Coop.layout(coop).front().equals(second);
+        int next = Math.clamp(slide + (near || blocked || returning ? 1 : -1), 0, 4);
         for (var part : BlockPos.betweenClosed(pos, second.above())) {
             var leaf = level.getBlockState(part);
             if (leaf.is(this) && leaf.getValue(Greenhouse.INWARD) == facing && leaf.getValue(SLIDE) != next)

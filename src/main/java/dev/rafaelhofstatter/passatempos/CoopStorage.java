@@ -24,6 +24,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     UUID farm;
     String label = "";
     int number;
+    long entryUntil; // Short-lived request from a returning hen, never persisted.
     final Map<UUID,String> status = new HashMap<>();
     CoopStorage(BlockPos pos, BlockState state) { super(COOP_TYPE.get(),pos,state); }
 

@@ -31,6 +31,7 @@ public final class Greenhouse extends Block implements EntityBlock {
     public static final DeferredBlock<Block> BEAM = BLOCKS.registerBlock("copper_oak_beam",
         p -> new Block(p.strength(2).sound(SoundType.WOOD)));
     public static final DeferredBlock<RoofPanel> PANEL = BLOCKS.registerBlock("lattice_glass", RoofPanel::new);
+    public static final DeferredBlock<RoofPanel> TILE = BLOCKS.registerBlock("oak_shingle", p -> new RoofPanel(p, SoundType.WOOD));
     public static final DeferredBlock<SlidingDoor> DOOR = BLOCKS.registerBlock("sliding_door", SlidingDoor::new);
     public static final DeferredItem<Blueprint> PLAN = ITEMS.registerItem("greenhouse_plan", Blueprint::new);
     static final EnumProperty<Direction> INWARD = BlockStateProperties.HORIZONTAL_FACING;
@@ -44,6 +45,7 @@ public final class Greenhouse extends Block implements EntityBlock {
         ITEMS.registerSimpleBlockItem(GABLED);
         ITEMS.registerSimpleBlockItem(BEAM);
         ITEMS.registerSimpleBlockItem(PANEL);
+        ITEMS.registerSimpleBlockItem(TILE);
         ITEMS.registerSimpleBlockItem(DOOR);
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -123,6 +125,16 @@ public final class Greenhouse extends Block implements EntityBlock {
     static BlockState replacement(BlockPlaceContext ctx, Block block) {
         var level = ctx.getLevel();
         var pos = ctx.getClickedPos();
+        if (block == TILE.get() || block == DOOR.get()) {
+            for (var dir : Direction.Plane.HORIZONTAL) for (var part : CoopLayout.parts(dir)) {
+                if (!part.state().is(block)) continue;
+                var anchor = pos.below(part.y()).relative(dir, -part.z()).relative(dir.getClockWise(), 1-part.x());
+                if (!level.hasChunkAt(anchor)) continue;
+                var state = level.getBlockState(anchor);
+                if (state.is(SeedShop.COOP.get()) && state.getValue(INWARD) == dir.getOpposite()) return part.state();
+            }
+            if (block == TILE.get()) return block.defaultBlockState();
+        }
         for (var cell : OAK_SHELL) {
             if (block == DOOR.get() ? cell.part != Part.SLIDER : cell.part != Part.ROOF && cell.part != Part.WINDOW) continue;
             for (var dir : Direction.Plane.HORIZONTAL) {

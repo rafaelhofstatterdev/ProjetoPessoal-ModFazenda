@@ -49,6 +49,8 @@ final class RoostGoal extends Goal {
         }
         var dest=sleep?site.nest(home.slot()):site.feeder();
         if (!dest.closerToCenterThan(hen.position(),16)) return status("far");
+        // Open before computing a route. Otherwise a closed door makes the nest unreachable.
+        if (!site.interior().contains(hen.position())) controller.entryUntil = level.getGameTime() + 40;
         target=dest;
         // A hen behind the house is within 16 blocks but has to walk around to the doorway.
         hen.getNavigation().setRequiredPathLength(48);

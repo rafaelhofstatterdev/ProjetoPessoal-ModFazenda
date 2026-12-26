@@ -28,13 +28,31 @@ class CoopTest {
             assertTrue(at.getValue(site.basket()).state().`is`(SeedShop.EGGS.get()))
             assertEquals(6,(0..5).map { site.nest(it) }.distinct().size)
             for (i in 0..5) assertTrue(at.getValue(site.nest(i)).state().`is`(SeedShop.NEST.get()))
-            assertFalse(BlockPos.ZERO in at)
-            assertFalse(BlockPos.ZERO.above() in at)
+            assertTrue(at.getValue(BlockPos.ZERO).state().getValue(SlidingDoor.RIGHT))
+            assertTrue(at.getValue(BlockPos.ZERO.above()).state().getValue(SlidingDoor.TOP))
             assertEquals(site,CoopLayout.from(site.control(),at.getValue(site.control()).state()))
             assertEquals(parts.size-1,CoopStorage.order(dir).size)
         }
         assertEquals(CoopLayout.parts(Direction.NORTH).size,CoopLayout.bill().values.sum())
+        assertEquals(listOf(58,64,4,1,6,1,1),CoopLayout.bill().values.toList())
         assertEquals(6,CoopLayout.bill()[SeedShop.NEST.get().asItem()])
+    }
+
+    @Test fun coopDeskReturnsExactlyTheSevenListedMaterials() {
+        val bill = Blueprint.required(true)
+        bind(*bill.keys.toTypedArray(), Items.PAPER, Items.INK_SAC, SeedShop.COOP_PLAN.get())
+        val desk = net.minecraft.world.SimpleContainer(DeskMenu.SIZE)
+        val inventory = net.minecraft.world.SimpleContainer(36)
+        inventory.setItem(0, ItemStack(Items.PAPER, 4))
+        inventory.setItem(1, ItemStack(Items.INK_SAC))
+        for ((item, count) in bill) {
+            assertTrue(DeskMenu.accepts(ItemStack(item)))
+            assertTrue(desk.addItem(ItemStack(item, count)).isEmpty)
+        }
+        assertEquals("done", DeskMenu.assemble(inventory.items, desk, true))
+        assertTrue(desk.isEmpty)
+        assertEquals(1, inventory.countItem(SeedShop.COOP_PLAN.get()))
+        for ((item, count) in bill) assertEquals(count, inventory.countItem(item))
     }
 
     @Test fun registrationIsLimitedToMembersAndFreeNests() {

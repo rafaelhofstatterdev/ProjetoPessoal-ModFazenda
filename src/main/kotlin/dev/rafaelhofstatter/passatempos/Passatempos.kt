@@ -77,6 +77,7 @@ class Passatempos(bus: IEventBus) {
             event.accept(Greenhouse.GABLED.get())
             event.accept(Greenhouse.BEAM.get())
             event.accept(Greenhouse.PANEL.get())
+            event.accept(Greenhouse.TILE.get())
             event.accept(Greenhouse.DOOR.get())
         }
         if (event.tabKey == CreativeModeTabs.TOOLS_AND_UTILITIES) {

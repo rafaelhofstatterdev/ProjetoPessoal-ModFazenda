@@ -45,7 +45,8 @@ public final class Blueprint extends Item {
         if (coop) {
             var site = new CoopLayout(front, inward);
             return CoopLayout.parts(inward).stream().map(p -> new Step(site.at(p.x(), p.y(), p.z()), p.state(),
-                p.y() == 0, null, p.state().is(SeedShop.COOP.get()))).toList();
+                p.y() == 0, p.y() >= 3 && p.state().is(Greenhouse.TILE.get()) ? p.x() : null,
+                p.state().is(SeedShop.COOP.get()) || p.state().is(Greenhouse.BEAM.get()))).toList();
         }
         return Greenhouse.OAK_SHELL.stream().map(cell -> new Step(cell.at(front, inward), cell.state(inward),
             cell.part() == Greenhouse.Part.SLIDER && cell.y() == 0,
