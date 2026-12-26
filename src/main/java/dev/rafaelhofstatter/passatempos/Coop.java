@@ -31,7 +31,7 @@ public final class Coop extends Rural.Facing implements EntityBlock {
     static String custom(Chicken hen) { return hen.hasCustomName()?hen.getCustomName().getString():""; }
     @Override public CoopStorage newBlockEntity(BlockPos pos,BlockState state) { return new CoopStorage(pos,state); }
     @Override protected VoxelShape getShape(BlockState s,net.minecraft.world.level.BlockGetter l,BlockPos pos,CollisionContext c) {
-        return s.is(COOP.get()) ? Shapes.block() : Block.box(0,0,0,16,s.is(NEST.get())?5:10,16);
+        return s.is(COOP.get()) ? Shapes.block() : Block.box(0,0,0,16,s.is(NEST.get()) || s.is(BED.get()) ? 5 : 10,16);
     }
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level l,BlockState s,BlockEntityType<T> type) {
         if (l.isClientSide() || !s.is(COOP.get()) || type!=COOP_TYPE.get()) return null;
@@ -43,7 +43,8 @@ public final class Coop extends Rural.Facing implements EntityBlock {
     }
     /** Sneaking with a lead or other item in hand would otherwise skip the nest. */
     static void sneakOnNest(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
-        if (e.getEntity().isShiftKeyDown() && e.getLevel().getBlockState(e.getPos()).is(NEST.get())) {
+        var state=e.getLevel().getBlockState(e.getPos());
+        if (e.getEntity().isShiftKeyDown() && (state.is(NEST.get()) || state.is(BED.get()))) {
             e.setUseBlock(net.minecraft.util.TriState.TRUE);
             e.setUseItem(net.minecraft.util.TriState.FALSE);
         }
@@ -95,6 +96,7 @@ public final class Coop extends Rural.Facing implements EntityBlock {
         var l=p.level();
         if (!(level.getBlockEntity(pos) instanceof CoopStorage box)) return InteractionResult.FAIL;
         if (state.is(FEED.get()) || state.is(EGGS.get())) p.openMenu(box);
+        else if (state.is(BED.get())) StableRoutine.select(p,pos);
         else if (state.is(COOP.get())) {
             if (box.building()) p.sendOverlayMessage(box.progress());
             else CoopMenu.open(p,box,-1,null);

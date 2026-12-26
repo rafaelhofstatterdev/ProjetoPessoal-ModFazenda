@@ -22,19 +22,19 @@ class CoopTest {
             val parts = CoopLayout.parts(dir)
             val at = parts.associateBy { site.at(it.x(),it.y(),it.z()) }
             assertEquals(parts.size,at.size)
-            assertTrue(parts.all { it.x() in -4..6 && it.z() in -1..7 })
+            assertTrue(parts.all { it.x() in -6..6 && it.z() in -1..12 })
             assertTrue(at.getValue(site.control()).state().`is`(SeedShop.COOP.get()))
             assertTrue(at.getValue(site.feeder()).state().`is`(SeedShop.FEED.get()))
             assertTrue(at.getValue(site.basket()).state().`is`(SeedShop.EGGS.get()))
             assertEquals(6,(0..5).map { site.nest(it) }.distinct().size)
             for (i in 0..5) assertTrue(at.getValue(site.nest(i)).state().`is`(SeedShop.NEST.get()))
-            assertTrue(at.getValue(site.at(1,0,0)).state().getValue(SlidingDoor.RIGHT))
-            assertTrue(at.getValue(site.at(-1,1,0)).state().getValue(SlidingDoor.TOP))
+            assertTrue(at.getValue(site.at(0,0,6)).state().getValue(SlidingDoor.RIGHT))
+            assertTrue(at.getValue(site.at(0,1,0)).state().getValue(SlidingDoor.TOP))
             assertEquals(site,CoopLayout.from(site.control(),at.getValue(site.control()).state()))
             assertEquals(parts.size-1,CoopStorage.order(dir).size)
         }
         assertEquals(CoopLayout.parts(Direction.NORTH).size,CoopLayout.bill().values.sum())
-        assertEquals(listOf(140,107,3,1,6,1,1),CoopLayout.bill().values.toList())
+        assertEquals(listOf(186,109,3,1,16,1,6,1,1),CoopLayout.bill().values.toList())
         assertEquals(6,CoopLayout.bill()[SeedShop.NEST.get().asItem()])
     }
 

@@ -9,7 +9,7 @@ item_ids:
 
 # Vidro quadriculado
 
-Se a luz ficar vermelha, clique no controlador à esquerda da entrada. Ele indica a primeira peça ausente e verifica a estrutura a cada segundo. Se faltar o controlador, recoloque-o primeiro, olhando para dentro. Use vidro quadriculado nas paredes e no telhado. A inclinação se ajusta à posição. Cada folha da porta usa dois painéis de correr, um sobre o outro.
+Se a luz ficar vermelha, clique no controlador acima da entrada. Ele indica a primeira peça ausente e verifica a estrutura a cada segundo. Se faltar o controlador, recoloque-o primeiro, olhando para dentro. Use vidro quadriculado nas paredes e no telhado. A inclinação se ajusta à posição. Cada folha da porta usa dois painéis de correr, um sobre o outro.
 
 <GameScene zoom="2" interactive={true}>
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="flowers" x="5" y="0" z="-1" />

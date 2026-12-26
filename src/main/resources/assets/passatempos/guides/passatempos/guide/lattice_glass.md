@@ -9,7 +9,7 @@ item_ids:
 
 # Lattice Glass
 
-If the light turns red, click the controller to the left of the entrance to locate the first missing piece. It checks once per second. Replace a missing controller first, facing inward. Lattice glass automatically adjusts to walls and roof slopes. Each sliding leaf takes two door panels stacked vertically.
+If the light turns red, click the controller above the entrance to locate the first missing piece. It checks once per second. Replace a missing controller first, facing inward. Lattice glass automatically adjusts to walls and roof slopes. Each sliding leaf takes two door panels stacked vertically.
 
 <GameScene zoom="2" interactive={true}>
   <Block id="passatempos:copper_oak_beam" p:facing="south" p:form="flowers" x="5" y="0" z="-1" />

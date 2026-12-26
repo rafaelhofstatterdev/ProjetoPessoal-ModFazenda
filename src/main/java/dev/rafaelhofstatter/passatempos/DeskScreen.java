@@ -13,7 +13,7 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
     private Button craft, reset, rotate, back, swap;
 
     DeskScreen(DeskMenu menu, Inventory inv, Component title) {
-        super(menu, inv, title, 308, 232);
+        super(menu, inv, title, 380, 232);
         inventoryLabelX = 13;
     }
 
@@ -30,7 +30,7 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
         back = control("back", 50, () -> expand(false));
         swap = addRenderableWidget(Button.builder(label("swap"), b ->
             minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 1))
-            .bounds(leftPos + 226, topPos + 5, 58, 16).build());
+            .bounds(leftPos + 296, topPos + 5, 58, 16).build());
         updateControls();
     }
 
@@ -47,25 +47,25 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
         g.centeredText(font, label("open"), 74, 118, CREAM);
         preview(g, leftPos+11, topPos+42, 126, 74);
         g.text(font, plan().getHoverName(), 145, 30, LEAF, false);
-        g.text(font, label(prefix + "size"), 145, 42, INK, false);
-        g.text(font, label(prefix + "bonus"), 145, 54, LEAF, false);
+        g.text(font, label(prefix + "size"), 260, 30, INK, false);
+        g.text(font, label(prefix + "bonus"), 145, 42, LEAF, false);
         int index = 0;
         for (var e : Blueprint.required(project).entrySet()) {
             var item = e.getKey();
             int have = menu.stored(item);
             String count = have + "/" + e.getValue();
             int color = have >= e.getValue() ? LEAF : 0xff963d21;
-            int y = compact ? 65 + index * 10 : 66 + index * 16;
+            int y = compact ? 53 + index * 9 : 66 + index * 16;
             if (compact) {
                 g.pose().pushMatrix();
                 g.pose().translate(147, y);
-                g.pose().scale(0.625f, 0.625f);
+                g.pose().scale(0.55f, 0.55f);
                 g.item(item.getDefaultInstance(), 0, 0);
                 g.pose().popMatrix();
             } else g.item(item.getDefaultInstance(), 144, y);
             int baseline = y + (compact ? 1 : 4);
             g.text(font, label(item.getDescriptionId()), 163, baseline, INK, false);
-            g.text(font, count, 296-font.width(count), baseline, color, false);
+            g.text(font, count, 366-font.width(count), baseline, color, false);
             index++;
         }
         g.text(font, Component.translatable("desk.passatempos.storage"), 187, 138, INK, false);
@@ -99,7 +99,7 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
     private void preview(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         var project = menu.project();
         boolean small = project == Blueprint.Project.COOP;
-        float scale = Math.min(w/(small ? 14f : 23f), h/(small ? 13f : 20f)) * (expanded ? camera.zoom : 1);
+        float scale = Math.min(w/(small ? 19f : 26f), h/(small ? 17f : 22f)) * (expanded ? camera.zoom : 1);
         g.submitPictureInPictureRenderState(new GreenhouseRenderer.View(x,y,x+w,y+h,scale,camera.angle(),camera.pitch,project));
     }
 

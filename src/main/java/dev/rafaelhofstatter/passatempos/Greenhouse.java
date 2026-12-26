@@ -81,9 +81,9 @@ public final class Greenhouse extends Block implements EntityBlock {
         BlockState state(Direction inward) {
             return switch (part) {
                 case OAK_CONTROL -> GABLED.get().defaultBlockState().setValue(INWARD, inward);
-                case BEAM -> AlpineBeam.of(form, form == AlpineBeam.Form.LOGS ? inward.getCounterClockWise() : inward);
+                case BEAM -> AlpineBeam.of(form, form == AlpineBeam.Form.LOGS ? (x<0 ? inward.getClockWise() : inward.getCounterClockWise()) : inward);
                 case SLIDER -> DOOR.get().defaultBlockState().setValue(INWARD, inward)
-                    .setValue(SlidingDoor.RIGHT, x == 1).setValue(SlidingDoor.TOP, y == 1);
+                    .setValue(SlidingDoor.MIDDLE,x==0).setValue(SlidingDoor.RIGHT, x == 1).setValue(SlidingDoor.TOP, y == 1);
                 case WINDOW -> PANEL.get().defaultBlockState();
                 case ROOF -> RoofPanel.roof(x, z, 6, inward);
             };
@@ -98,9 +98,9 @@ public final class Greenhouse extends Block implements EntityBlock {
         }
     }
 
-    // Keep the indicator clear of the track when both leaves slide out.
+    // The controller is the keystone above the central passage.
     static BlockPos controllerAt(BlockPos front, Direction inward) {
-        return front.relative(inward.getCounterClockWise(), 2).above();
+        return front.above(2);
     }
 
     static final List<Cell> OAK_SHELL = oakPlan();
@@ -117,9 +117,9 @@ public final class Greenhouse extends Block implements EntityBlock {
                 else if (y==3) cell = new Cell(x,y,z,LINTEL);
                 else if (span==6 && z%4==0 || end && (y<3 && span==4 || y>=4 && x==0))
                     cell = new Cell(x,y,z,POST);
-                if (z==0 && y<3 && (x==-1 || x==2)) cell = new Cell(x,y,z,POST);
-                if (z==0 && y<2 && (x==0 || x==1)) cell = new Cell(x,y,z,Part.SLIDER);
-                if (z==0 && y==1 && x==-2) cell = new Cell(x,y,z,Part.OAK_CONTROL);
+                if (z==0 && y<3 && (span==2)) cell = new Cell(x,y,z,POST);
+                if (z==0 && y<2 && span<=1) cell = new Cell(x,y,z,Part.SLIDER);
+                if (z==0 && y==2 && x==0) cell = new Cell(x,y,z,Part.OAK_CONTROL);
                 cells.add(cell);
             }
             cells.add(new Cell(x,top,z,Part.ROOF));
@@ -130,7 +130,7 @@ public final class Greenhouse extends Block implements EntityBlock {
             cells.add(new Cell(sign*6,2,-1,LAMP));
         }
         for (int y=4;y<=9;y++) cells.add(new Cell(0,y,-1,STRUT));
-        for (int z=1;z<=3;z++) cells.add(new Cell(7,0,z,LOGS));
+        for (int z=1;z<=3;z++) for (int sign : new int[]{-1,1}) cells.add(new Cell(sign*7,0,z,LOGS));
         cells.sort(Comparator.comparingInt(Cell::y).thenComparingInt(Cell::z).thenComparingInt(Cell::x));
         return List.copyOf(cells);
     }
@@ -142,7 +142,7 @@ public final class Greenhouse extends Block implements EntityBlock {
         if (block == TILE.get() || block == DOOR.get() || block == BEAM.get()) {
             for (var dir : Direction.Plane.HORIZONTAL) for (var part : CoopLayout.parts(dir)) {
                 if (!part.state().is(block)) continue;
-                var anchor = pos.below(part.y()).relative(dir, -part.z()).relative(dir.getClockWise(), CoopLayout.CONTROL_X-part.x());
+                var anchor = pos.above(CoopLayout.CONTROL_Y-part.y()).relative(dir, -part.z()).relative(dir.getClockWise(), -part.x());
                 if (!level.hasChunkAt(anchor)) continue;
                 var state = level.getBlockState(anchor);
                 if (state.is(SeedShop.COOP.get()) && state.getValue(INWARD) == dir.getOpposite()) return part.state();
@@ -165,7 +165,7 @@ public final class Greenhouse extends Block implements EntityBlock {
     }
 
     static BlockPos facade(BlockPos controller, BlockState state) {
-        return controller.below().relative(state.getValue(INWARD).getClockWise(), 2);
+        return controller.below(2);
     }
 
     @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState previous, boolean moved) {

@@ -64,6 +64,15 @@ public final class BlueprintPreview {
                 .withColor(held >= count ? 0xc9ffcc : 0xffbd85));
         });
         if (!close) return;
+        if (project==Blueprint.Project.GREENHOUSE) {
+            var center=site.front().relative(site.inward(),Greenhouse.RADIUS);
+            var source=center.below();
+            var area=new AABB(center).inflate(Irrigation.SPRINKLER_RADIUS,0,Irrigation.SPRINKLER_RADIUS);
+            Gizmos.cuboid(new AABB(area.minX,area.minY+.025,area.minZ,area.maxX,area.minY+.075,area.maxZ),
+                GizmoStyle.strokeAndFill(0xff42caff,2,0x322db4ff)).setAlwaysOnTop();
+            Gizmos.cuboid(new AABB(center).deflate(.12),GizmoStyle.strokeAndFill(0xffffdf65,3,0x8affc231)).setAlwaysOnTop();
+            lines.add(Component.translatable("plan.passatempos.sprinkler",source.toShortString()).withColor(0x70dcff));
+        }
         for (var step : steps) {
             if (step.roof() != null) roof(step.pos(), site.inward(), step.roof(), tint);
             else Gizmos.cuboid(new AABB(step.pos()).deflate(0.012),

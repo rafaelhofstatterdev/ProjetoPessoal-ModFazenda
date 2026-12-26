@@ -15,23 +15,24 @@ import net.minecraft.world.phys.shapes.*;
 
 public final class SlidingDoor extends Block {
     static final BooleanProperty COOP_ENTRY = BooleanProperty.create("coop_entry");
+    static final BooleanProperty MIDDLE = BooleanProperty.create("middle");
     static final BooleanProperty RIGHT = BooleanProperty.create("right");
     static final BooleanProperty TOP = BooleanProperty.create("top");
     static final IntegerProperty SLIDE = IntegerProperty.create("slide", 0, 4);
 
     SlidingDoor(Properties p) {
         super(p.strength(1.5f).sound(SoundType.WOOD).noOcclusion().pushReaction(PushReaction.BLOCK));
-        registerDefaultState(defaultBlockState().setValue(SLIDE, 0).setValue(COOP_ENTRY,false).setValue(RIGHT,false).setValue(TOP,false));
+        registerDefaultState(defaultBlockState().setValue(SLIDE, 0).setValue(COOP_ENTRY,false).setValue(MIDDLE,false).setValue(RIGHT,false).setValue(TOP,false));
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(Greenhouse.INWARD, RIGHT, TOP, SLIDE, COOP_ENTRY);
+        builder.add(Greenhouse.INWARD, RIGHT, TOP, SLIDE, COOP_ENTRY, MIDDLE);
     }
 
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) { return Greenhouse.replacement(ctx, this); }
 
     @Override protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moved) {
-        if (!level.isClientSide() && !old.is(this) && state.getValue(RIGHT)==state.getValue(COOP_ENTRY) && !state.getValue(TOP))
+        if (!level.isClientSide() && !old.is(this) && !state.getValue(MIDDLE) && state.getValue(RIGHT)==state.getValue(COOP_ENTRY) && !state.getValue(TOP))
             level.scheduleTick(pos, this, 1);
     }
 
@@ -55,9 +56,9 @@ public final class SlidingDoor extends Block {
         var facing = state.getValue(Greenhouse.INWARD);
         if (state.getValue(COOP_ENTRY)) {
             if (!state.getValue(RIGHT)) return;
-            var coop = Coop.control(level,pos.relative(facing.getClockWise()));
+            var coop = Coop.control(level,pos.relative(facing,6).above(2));
             boolean returning = coop != null && coop.entryUntil > level.getGameTime()
-                && Coop.layout(coop).at(1,0,0).equals(pos);
+                && Coop.layout(coop).at(0,0,6).equals(pos);
             boolean nearby = !level.getEntitiesOfClass(net.minecraft.world.entity.animal.chicken.Chicken.class,
                 new AABB(pos).inflate(1.25,0.25,1.25)).isEmpty();
             int slide = returning || nearby ? 4 : 0;
@@ -65,7 +66,7 @@ public final class SlidingDoor extends Block {
             level.scheduleTick(pos,this,4);
             return;
         }
-        var second = pos.relative(facing.getClockWise());
+        var second = pos.relative(facing.getClockWise(),2);
         var opening = new AABB(pos).minmax(new AABB(second.above()));
         var sensor = opening.inflate(2, 0.25, 2);
         boolean near = level.players().stream().anyMatch(p -> !p.isSpectator() && p.isAlive()
@@ -96,6 +97,7 @@ public final class SlidingDoor extends Block {
                 default -> Block.box(0,0,14,16,16,16);
             };
         }
+        if (state.getValue(MIDDLE)) return shift>=8 ? Shapes.empty() : Shapes.block();
         int start = state.getValue(RIGHT) ? shift : 0, end = state.getValue(RIGHT) ? 16 : 16 - shift;
         return switch (state.getValue(Greenhouse.INWARD)) {
             case NORTH -> Block.box(start, 0, 13, end, 16, 16);

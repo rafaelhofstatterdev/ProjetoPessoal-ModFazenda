@@ -17,7 +17,7 @@ final class DeskMenu extends AbstractContainerMenu {
         super(SeedShop.DESK_MENU.get(), id);
         this.box = box;
         for (int i = 0; i < SIZE; i++) {
-            addSlot(new Slot(box, i, 188 + i % 6 * 18, 147 + i / 6 * 18) {
+            addSlot(new Slot(box, i, 188 + i % 10 * 18, 147 + i / 10 * 18) {
                 @Override public boolean mayPlace(ItemStack stack) { return accepts(stack); }
             });
         }
@@ -27,13 +27,13 @@ final class DeskMenu extends AbstractContainerMenu {
 
     Blueprint.Project project() { return Blueprint.Project.values()[selected.get()]; }
 
-    static final int SIZE = 12;
+    static final int SIZE = 20;
     static boolean accepts(ItemStack stack) {
         return stack.is(Greenhouse.BEAM.get().asItem()) || stack.is(Greenhouse.PANEL.get().asItem())
             || stack.is(Greenhouse.DOOR.get().asItem()) || stack.is(Greenhouse.GABLED.get().asItem())
             || CoopLayout.bill().containsKey(stack.getItem())
             || stack.is(SeedShop.STABLE.get().asItem()) || stack.is(SeedShop.BARN.get().asItem())
-            || stack.is(SeedShop.TROUGH.get().asItem()) || stack.is(SeedShop.SILO.get().asItem())
+            || stack.is(SeedShop.BED.get().asItem()) || stack.is(SeedShop.TROUGH.get().asItem()) || stack.is(SeedShop.SILO.get().asItem())
             || stack.is(SeedShop.CRATE.get().asItem()) || stack.is(Items.OAK_FENCE) || stack.is(Items.OAK_FENCE_GATE);
     }
 

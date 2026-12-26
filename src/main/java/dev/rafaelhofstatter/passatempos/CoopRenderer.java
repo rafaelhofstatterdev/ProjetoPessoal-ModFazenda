@@ -38,8 +38,8 @@ record CoopRenderer(ItemModelResolver resolver) implements BlockEntityRenderer<C
         var state=box.getBlockState();
         s.angle=-state.getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot();
         s.plate=null;
-        if (state.is(SeedShop.NEST.get()) && box.number>0) {
-            var name=Coop.name(box.number,box.label);
+        if ((state.is(SeedShop.NEST.get()) || state.is(SeedShop.BED.get())) && box.number>0) {
+            var name=state.is(SeedShop.BED.get()) ? net.minecraft.network.chat.Component.literal(box.number+" · "+box.label) : Coop.name(box.number,box.label);
             s.plate=name.getVisualOrderText();
             s.width=Minecraft.getInstance().font.width(name);
         }
@@ -54,9 +54,9 @@ record CoopRenderer(ItemModelResolver resolver) implements BlockEntityRenderer<C
     @Override public void submit(State s, PoseStack pose, SubmitNodeCollector nodes, CameraRenderState camera) {
         if (s.plate!=null) {
             pose.pushPose();
-            pose.translate(.5,.2,.5);
+            pose.translate(.5,.21,.5);
             pose.mulPose(Axis.YP.rotationDegrees(s.angle));
-            pose.translate(0,0,.503);
+            pose.translate(0,0,.51);
             float scale=Math.min(1/96f,.8f/Math.max(1,s.width));
             pose.scale(scale,-scale,scale);
             nodes.submitText(pose,-s.width/2f,-4,s.plate,false,Font.DisplayMode.POLYGON_OFFSET,s.lightCoords,

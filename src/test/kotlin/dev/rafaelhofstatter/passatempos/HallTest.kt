@@ -18,6 +18,7 @@ class HallTest {
         for (project in listOf(Blueprint.Project.STABLE, Blueprint.Project.BARN)) {
             val bill = Blueprint.required(project)
             if (project == Blueprint.Project.STABLE) {
+                assertEquals(8,bill[SeedShop.BED.get().asItem()])
                 assertEquals(24,bill[Items.OAK_FENCE])
                 assertEquals(1,bill[Items.OAK_FENCE_GATE])
                 assertEquals(1,bill[SeedShop.TROUGH.get().asItem()])
@@ -42,6 +43,41 @@ class HallTest {
                 val steps = Blueprint.steps(project,BlockPos.ZERO,dir)
                 assertEquals(bill.values.sum(),steps.map { it.pos() }.distinct().size)
                 assertEquals(steps.size-1,HallLayout.order(project,dir).size)
+            }
+        }
+    }
+
+    @Test fun fourTowersLeaveTheAisleAndHopperInputsClear() {
+        for (dir in Direction.Plane.HORIZONTAL) {
+            val site = CoopLayout(BlockPos.ZERO, dir)
+            val parts = Blueprint.steps(Blueprint.Project.BARN, BlockPos.ZERO, dir).associateBy { it.pos() }
+            for (sign in listOf(-1, 1)) for (row in listOf(4, 10)) {
+                val port = site.at(sign * 2, 0, row)
+                assertTrue(parts.getValue(port).state().`is`(SeedShop.SILO.get()))
+                assertFalse(parts.containsKey(port.above()))
+                assertFalse(parts.containsKey(site.at(sign, 0, row)))
+                for (x in 2..4) for (z in row-1..row+1) for (y in 0..6) {
+                    val pos = site.at(sign * x, y, z)
+                    if (pos != port && pos != port.above())
+                        assertTrue(parts.getValue(pos).state().`is`(Greenhouse.BEAM.get()))
+                }
+            }
+        }
+    }
+
+    @Test fun namedPlacesFaceTheAisleAndFencesAreOptional() {
+        for (dir in Direction.Plane.HORIZONTAL) for (stable in listOf(true, false)) {
+            val site = CoopLayout(BlockPos.ZERO, dir)
+            val parts = if (stable) HallLayout.parts(Blueprint.Project.STABLE, dir) else CoopLayout.parts(dir)
+            val byPos = parts.associateBy { site.at(it.x(), it.y(), it.z()) }
+            assertEquals(if (stable) 25 else 17, parts.count { HallLayout.optional(it) })
+            val count = if (stable) 8 else 6
+            for (i in 0 until count) {
+                val pos = if (stable) HallLayout.bed(site, i) else site.nest(i)
+                val state = byPos.getValue(pos).state()
+                val facing = if (i < count/2) dir.clockWise else dir.counterClockWise
+                assertEquals(facing, state.getValue(Greenhouse.INWARD))
+                assertFalse(byPos.containsKey(pos.relative(facing)))
             }
         }
     }
