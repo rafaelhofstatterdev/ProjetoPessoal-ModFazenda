@@ -14,6 +14,7 @@ navigation:
 - [Copper Sprinkler](sprinkler.md)
 - [Sales Box](sales_box.md)
 - [Order Board](order_board.md)
+- [Market Trader](market_trader.md): a rare visit with decorations, starred seeds and supplies
 - [Gnome Mine](mine_controller.md): copper and other ores every night
 
 ## See also

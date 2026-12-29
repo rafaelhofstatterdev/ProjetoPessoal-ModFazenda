@@ -14,6 +14,7 @@ navigation:
 - [Aspersor de cobre](sprinkler.md)
 - [Caixa de vendas](sales_box.md)
 - [Quadro de encomendas](order_board.md)
+- [Feirante](market_trader.md): uma visita rara com decorações, sementes com estrela e materiais
 - [Mina dos gnomos](mine_controller.md): cobre e outros minérios toda noite
 
 ## Veja também

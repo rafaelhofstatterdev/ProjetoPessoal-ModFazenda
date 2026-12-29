@@ -25,6 +25,7 @@ Per emerald, sell 16 coffee beans, 8 roasted or ground coffees, 4 filter coffees
 
 ## See also
 
+- [Market Trader](market_trader.md)
 - [Seed Stall](seed_stall.md)
 - [Kitchen](kitchen.md)
 - [Equipment and trade](tools.md)

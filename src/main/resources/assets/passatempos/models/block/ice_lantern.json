@@ -1,0 +1,42 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/packed_ice",
+    "snow": "minecraft:block/snow",
+    "blue_ice": "minecraft:block/blue_ice",
+    "shroomlight": "minecraft:block/shroomlight",
+    "packed_ice": "minecraft:block/packed_ice"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        24,
+        205,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ],
+      "translation": [
+        0,
+        1.6,
+        0
+      ]
+    }
+  },
+  "elements": [
+    {"from": [4.4, 0, 4.4], "to": [11.6, 1.2, 11.6], "faces": {"north": {"texture": "#snow", "uv": [0, 0, 7.2, 1.2]}, "south": {"texture": "#snow", "uv": [0, 0, 7.2, 1.2]}, "east": {"texture": "#snow", "uv": [0, 0, 7.2, 1.2]}, "west": {"texture": "#snow", "uv": [0, 0, 7.2, 1.2]}, "up": {"texture": "#snow", "uv": [0, 0, 7.2, 7.2]}, "down": {"texture": "#snow", "uv": [0, 0, 7.2, 7.2]}}},
+    {"from": [5, 1.2, 5], "to": [11, 8.6, 11], "faces": {"north": {"texture": "#blue_ice", "uv": [0, 0, 6, 7.4]}, "south": {"texture": "#blue_ice", "uv": [0, 0, 6, 7.4]}, "east": {"texture": "#blue_ice", "uv": [0, 0, 6, 7.4]}, "west": {"texture": "#blue_ice", "uv": [0, 0, 6, 7.4]}, "up": {"texture": "#blue_ice", "uv": [0, 0, 6, 6]}, "down": {"texture": "#blue_ice", "uv": [0, 0, 6, 6]}}},
+    {"from": [6.4, 1.6, 4.9], "to": [9.6, 7.8, 11.1], "faces": {"north": {"texture": "#shroomlight", "uv": [0, 0, 3.2, 6.2]}, "south": {"texture": "#shroomlight", "uv": [0, 0, 3.2, 6.2]}, "east": {"texture": "#shroomlight", "uv": [0, 0, 6.2, 6.2]}, "west": {"texture": "#shroomlight", "uv": [0, 0, 6.2, 6.2]}, "up": {"texture": "#shroomlight", "uv": [0, 0, 3.2, 6.2]}, "down": {"texture": "#shroomlight", "uv": [0, 0, 3.2, 6.2]}}},
+    {"from": [4.9, 1.6, 6.4], "to": [11.1, 7.8, 9.6], "faces": {"north": {"texture": "#shroomlight", "uv": [0, 0, 6.2, 6.2]}, "south": {"texture": "#shroomlight", "uv": [0, 0, 6.2, 6.2]}, "east": {"texture": "#shroomlight", "uv": [0, 0, 3.2, 6.2]}, "west": {"texture": "#shroomlight", "uv": [0, 0, 3.2, 6.2]}, "up": {"texture": "#shroomlight", "uv": [0, 0, 6.2, 3.2]}, "down": {"texture": "#shroomlight", "uv": [0, 0, 6.2, 3.2]}}},
+    {"from": [4.6, 1, 4.6], "to": [6, 9, 6], "faces": {"north": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "south": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "east": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "west": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "up": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 1.4]}, "down": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 1.4]}}},
+    {"from": [10, 1, 4.6], "to": [11.4, 9, 6], "faces": {"north": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "south": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "east": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "west": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "up": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 1.4]}, "down": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 1.4]}}},
+    {"from": [4.6, 1, 10], "to": [6, 9, 11.4], "faces": {"north": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "south": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "east": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "west": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "up": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 1.4]}, "down": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 1.4]}}},
+    {"from": [10, 1, 10], "to": [11.4, 9, 11.4], "faces": {"north": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "south": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "east": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "west": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 8]}, "up": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 1.4]}, "down": {"texture": "#packed_ice", "uv": [0, 0, 1.4, 1.4]}}},
+    {"from": [4.2, 8.6, 4.2], "to": [11.8, 9.8, 11.8], "faces": {"north": {"texture": "#snow", "uv": [0, 0, 7.6, 1.2]}, "south": {"texture": "#snow", "uv": [0, 0, 7.6, 1.2]}, "east": {"texture": "#snow", "uv": [0, 0, 7.6, 1.2]}, "west": {"texture": "#snow", "uv": [0, 0, 7.6, 1.2]}, "up": {"texture": "#snow", "uv": [0, 0, 7.6, 7.6]}, "down": {"texture": "#snow", "uv": [0, 0, 7.6, 7.6]}}},
+    {"from": [5.6, 9.8, 5.6], "to": [10.4, 10.8, 10.4], "faces": {"north": {"texture": "#snow", "uv": [0, 0, 4.8, 1]}, "south": {"texture": "#snow", "uv": [0, 0, 4.8, 1]}, "east": {"texture": "#snow", "uv": [0, 0, 4.8, 1]}, "west": {"texture": "#snow", "uv": [0, 0, 4.8, 1]}, "up": {"texture": "#snow", "uv": [0, 0, 4.8, 4.8]}, "down": {"texture": "#snow", "uv": [0, 0, 4.8, 4.8]}}},
+    {"from": [7, 10.8, 7], "to": [9, 12, 9], "faces": {"north": {"texture": "#packed_ice", "uv": [0, 0, 2, 1.2]}, "south": {"texture": "#packed_ice", "uv": [0, 0, 2, 1.2]}, "east": {"texture": "#packed_ice", "uv": [0, 0, 2, 1.2]}, "west": {"texture": "#packed_ice", "uv": [0, 0, 2, 1.2]}, "up": {"texture": "#packed_ice", "uv": [0, 0, 2, 2]}, "down": {"texture": "#packed_ice", "uv": [0, 0, 2, 2]}}}
+  ]
+}

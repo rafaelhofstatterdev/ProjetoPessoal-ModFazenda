@@ -512,5 +512,15 @@
   "gift.passatempos.favorite.0": "Pizza! With tomato, and that is my name! I cried a little, but it was the onion.",
   "gift.passatempos.favorite.1": "Just like my grandmother's cabbage soup. She is 412 years old and sends a hug.",
   "gift.passatempos.favorite.2": "Strawberry pie! Tell nobody, but I would change my name for it.",
-  "gift.passatempos.favorite.3": "Cornbread! It is yellow, it is fluffy and it matches my hat."
+  "gift.passatempos.favorite.3": "Cornbread! It is yellow, it is fluffy and it matches my hat.",
+  "block.passatempos.bird_house": "Bird House",
+  "block.passatempos.flower_barrow": "Flower Wheelbarrow",
+  "block.passatempos.lemonade_tray": "Lemonade Tray",
+  "block.passatempos.market_parasol": "Market Parasol",
+  "block.passatempos.apple_basket": "Apple Basket",
+  "block.passatempos.mushroom_log": "Mushroom Log",
+  "block.passatempos.scarf_snowman": "Scarf Snowman",
+  "block.passatempos.ice_lantern": "Ice Lantern",
+  "entity.passatempos.market_trader": "Market Trader",
+  "market.passatempos.arrived": "A bell in the distance: a market cart is on its way!"
 }

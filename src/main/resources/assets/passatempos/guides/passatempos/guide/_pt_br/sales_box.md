@@ -25,6 +25,7 @@ Por esmeralda, venda 16 grãos de café, 8 cafés torrados ou moídos, 4 coados 
 
 ## Veja também
 
+- [Feirante](market_trader.md)
 - [Banca de sementes](seed_stall.md)
 - [Cozinha](kitchen.md)
 - [Equipamentos e comércio](tools.md)

@@ -49,7 +49,7 @@ public final class Rural {
     static final DeferredBlock<Linen.Curtain> CURTAIN = BLOCKS.registerBlock("cotton_curtain", Linen.Curtain::new);
     static final DeferredBlock<Linen.Cushion> CUSHION = BLOCKS.registerBlock("cotton_cushion", Linen.Cushion::new);
     static final DeferredBlock<BeerBarrel> BREWERY = BLOCKS.registerBlock("beer_barrel", BeerBarrel::new);
-    private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ID);
+    static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ID);
     static final DeferredHolder<EntityType<?>, EntityType<Bench.Seat>> SEAT = ENTITIES.register("bench_seat", id ->
         EntityType.Builder.<Bench.Seat>of(Bench.Seat::new, MobCategory.MISC).sized(.1f,.1f).noSummon()
             .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
@@ -73,6 +73,8 @@ public final class Rural {
         GnomeMine.init();
         GnomeGift.init();
         GnomeDinner.init();
+        MarketTrader.init(bus);
+        MarketTrader.GOODS.forEach(ITEMS::registerSimpleBlockItem);
         ITEMS.registerSimpleBlockItem(GnomeDinner.TABLE);
         bus.addListener(GnomeGift::network);
         GnomeGift.KEEPSAKES.forEach(ITEMS::registerSimpleBlockItem);

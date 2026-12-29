@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "passatempos:block/flower_barrow",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "passatempos:block/flower_barrow",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "passatempos:block/flower_barrow",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "passatempos:block/flower_barrow",
+      "y": 270
+    }
+  }
+}
