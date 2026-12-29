@@ -20,6 +20,8 @@ navigation:
 - [Produce Display Crate](produce_crate.md)
 - [Crop Marker](crop_sign.md)
 
+- [Order Board Decorations](order_prizes.md)
+
 ## Furniture
 
 <GameScene zoom="2">

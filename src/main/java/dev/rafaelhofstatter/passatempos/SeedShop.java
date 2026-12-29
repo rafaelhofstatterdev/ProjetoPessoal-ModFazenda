@@ -65,6 +65,9 @@ public final class SeedShop {
     public static final DeferredBlock<FarmDesk> ADMIN = BLOCKS.registerBlock("farm_desk", FarmDesk::new);
     static final DeferredHolder<MenuType<?>, MenuType<FarmDesk.Menu>> ADMIN_MENU = MENUS.register("farm_desk",
         () -> IMenuTypeExtension.create((id, inv, buf) -> new FarmDesk.Menu(id, buf)));
+    static final DeferredBlock<OrderBoard> ORDERS = BLOCKS.registerBlock("order_board", OrderBoard::new);
+    static final DeferredHolder<MenuType<?>, MenuType<OrderBoard.Menu>> ORDER_MENU = MENUS.register("order_board",
+        () -> IMenuTypeExtension.create(OrderBoard.Menu::new));
     public static final DeferredBlock<DrawingDesk> DESK = BLOCKS.registerBlock("drawing_desk", DrawingDesk::new);
     static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DrawingDeskEntity>> DESK_TYPE =
         TYPES.register("drawing_desk", () -> new BlockEntityType<>(DrawingDeskEntity::new, DESK.get()));
@@ -89,6 +92,7 @@ public final class SeedShop {
         ITEMS.registerSimpleBlockItem(BOX);
         ITEMS.registerSimpleBlockItem(DESK);
         ITEMS.registerSimpleBlockItem(ADMIN);
+        ITEMS.registerSimpleBlockItem(ORDERS);
         List.of(STABLE,BARN,SILO,CRATE,TROUGH).forEach(ITEMS::registerSimpleBlockItem);
         List.of(COOP,BED,NEST,FEED,EGGS).forEach(ITEMS::registerSimpleBlockItem);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(Coop::death);

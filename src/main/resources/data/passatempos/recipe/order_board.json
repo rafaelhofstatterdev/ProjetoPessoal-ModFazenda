@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "OCO",
+    "AAA",
+    "S S"
+  ],
+  "key": {
+    "O": "minecraft:oak_planks",
+    "C": "minecraft:copper_ingot",
+    "A": "minecraft:paper",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "passatempos:order_board",
+    "count": 1
+  }
+}

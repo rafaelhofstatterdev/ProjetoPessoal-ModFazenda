@@ -19,6 +19,7 @@ navigation:
   <Block id="minecraft:wheat" p:age="7" x="2" y="1" z="0" />
 </GameScene>
 
+- [Order Board](order_board.md)
 - [Farm Calendar](wall_calendar.md)
 - [Crops](crops.md)
 - [Stars and evolution](quality.md)

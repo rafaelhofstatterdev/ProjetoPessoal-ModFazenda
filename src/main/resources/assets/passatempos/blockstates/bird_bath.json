@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "passatempos:block/bird_bath",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "passatempos:block/bird_bath",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "passatempos:block/bird_bath",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "passatempos:block/bird_bath",
+      "y": 270
+    }
+  }
+}

@@ -13,6 +13,7 @@ navigation:
 - [Copper Watering Can](watering_can.md)
 - [Copper Sprinkler](sprinkler.md)
 - [Sales Box](sales_box.md)
+- [Order Board](order_board.md)
 
 ## See also
 
