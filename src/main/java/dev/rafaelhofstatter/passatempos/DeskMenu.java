@@ -34,7 +34,8 @@ final class DeskMenu extends AbstractContainerMenu {
             || CoopLayout.bill().containsKey(stack.getItem())
             || stack.is(SeedShop.STABLE.get().asItem()) || stack.is(SeedShop.BARN.get().asItem())
             || stack.is(SeedShop.BED.get().asItem()) || stack.is(SeedShop.TROUGH.get().asItem()) || stack.is(SeedShop.SILO.get().asItem())
-            || stack.is(SeedShop.CRATE.get().asItem()) || stack.is(Items.OAK_FENCE) || stack.is(Items.OAK_FENCE_GATE);
+            || stack.is(SeedShop.CRATE.get().asItem()) || GnomeMine.ALL.stream().anyMatch(b -> stack.is(b.asItem()))
+            || stack.is(Items.OAK_FENCE) || stack.is(Items.OAK_FENCE_GATE);
     }
 
     int stored(Item item) { return box.countItem(item); }

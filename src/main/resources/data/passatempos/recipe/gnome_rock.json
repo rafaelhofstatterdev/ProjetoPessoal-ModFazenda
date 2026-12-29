@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CCC",
+    "CDC",
+    "CCC"
+  ],
+  "key": {
+    "C": "minecraft:cobblestone",
+    "D": "minecraft:dirt"
+  },
+  "result": {
+    "id": "passatempos:gnome_rock",
+    "count": 8
+  }
+}

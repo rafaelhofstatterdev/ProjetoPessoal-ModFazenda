@@ -21,7 +21,7 @@ Bring 159 copper-braced oak beams, 349 lattice glass, 6 sliding door panels and 
 
 ## Coop blueprint
 
-The **Switch** button at the top cycles through the greenhouse, [coop](coop.md), stable and barn. The 12 storage slots serve all four builds, and the [blueprint](coop_plan.md) also costs four paper and an ink sac.
+The **Switch** button at the top cycles through the greenhouse, [coop](coop.md), stable, barn and [gnome mine](mine_controller.md). The 12 storage slots serve all five builds, and the [blueprint](coop_plan.md) also costs four paper and an ink sac.
 
 ## See also
 
@@ -30,3 +30,4 @@ The **Switch** button at the top cycles through the greenhouse, [coop](coop.md),
 
 - [Alpine stable](stable_controller.md)
 - [Alpine barn](barn_controller.md)
+- [Mine Blueprint](mine_plan.md)

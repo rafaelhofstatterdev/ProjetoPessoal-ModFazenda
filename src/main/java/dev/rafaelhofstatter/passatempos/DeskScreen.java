@@ -98,8 +98,8 @@ final class DeskScreen extends SeedScreens.Panel<DeskMenu> {
 
     private void preview(GuiGraphicsExtractor g, int x, int y, int w, int h) {
         var project = menu.project();
-        boolean small = project == Blueprint.Project.COOP;
-        float scale = Math.min(w/(small ? 19f : 26f), h/(small ? 17f : 22f)) * (expanded ? camera.zoom : 1);
+        boolean small = project == Blueprint.Project.COOP, mine = project == Blueprint.Project.MINE;
+        float scale = Math.min(w/(mine ? 10f : small ? 19f : 26f), h/(mine ? 7.5f : small ? 17f : 22f)) * (expanded ? camera.zoom : 1);
         g.submitPictureInPictureRenderState(new GreenhouseRenderer.View(x,y,x+w,y+h,scale,camera.angle(),camera.pitch,project));
     }
 

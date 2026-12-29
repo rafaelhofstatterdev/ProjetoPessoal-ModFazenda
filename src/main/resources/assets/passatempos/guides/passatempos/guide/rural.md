@@ -22,6 +22,8 @@ navigation:
 
 - [Order Board Decorations](order_prizes.md)
 
+Varied decorations near the [gnome mine](mine_controller.md) attract more residents.
+
 ## Furniture
 
 <GameScene zoom="2">

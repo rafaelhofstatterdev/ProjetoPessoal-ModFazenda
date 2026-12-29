@@ -14,6 +14,7 @@ navigation:
 - [Copper Sprinkler](sprinkler.md)
 - [Sales Box](sales_box.md)
 - [Order Board](order_board.md)
+- [Gnome Mine](mine_controller.md): copper and other ores every night
 
 ## See also
 

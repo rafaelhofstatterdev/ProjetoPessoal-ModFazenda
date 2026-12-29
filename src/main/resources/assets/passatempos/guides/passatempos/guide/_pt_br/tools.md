@@ -14,6 +14,7 @@ navigation:
 - [Aspersor de cobre](sprinkler.md)
 - [Caixa de vendas](sales_box.md)
 - [Quadro de encomendas](order_board.md)
+- [Mina dos gnomos](mine_controller.md): cobre e outros minérios toda noite
 
 ## Veja também
 

@@ -22,6 +22,8 @@ navigation:
 
 - [Decorações do quadro](order_prizes.md)
 
+Enfeites variados perto da [mina dos gnomos](mine_controller.md) atraem mais moradores.
+
 ## Mobiliário
 
 <GameScene zoom="2">

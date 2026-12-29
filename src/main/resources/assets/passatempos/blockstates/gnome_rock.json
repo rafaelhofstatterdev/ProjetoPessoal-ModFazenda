@@ -1,0 +1,100 @@
+{
+  "variants": {
+    "facing=north,form=core": {
+      "model": "passatempos:block/gnome_rock_core",
+      "y": 0
+    },
+    "facing=north,form=ledge": {
+      "model": "passatempos:block/gnome_rock_ledge",
+      "y": 0
+    },
+    "facing=north,form=vein": {
+      "model": "passatempos:block/gnome_rock_vein",
+      "y": 0
+    },
+    "facing=north,form=flowers": {
+      "model": "passatempos:block/gnome_rock_flowers",
+      "y": 0
+    },
+    "facing=north,form=corner": {
+      "model": "passatempos:block/gnome_rock_corner",
+      "y": 0
+    },
+    "facing=north,form=tunnel": {
+      "model": "passatempos:block/gnome_rock_tunnel",
+      "y": 0
+    },
+    "facing=east,form=core": {
+      "model": "passatempos:block/gnome_rock_core",
+      "y": 90
+    },
+    "facing=east,form=ledge": {
+      "model": "passatempos:block/gnome_rock_ledge",
+      "y": 90
+    },
+    "facing=east,form=vein": {
+      "model": "passatempos:block/gnome_rock_vein",
+      "y": 90
+    },
+    "facing=east,form=flowers": {
+      "model": "passatempos:block/gnome_rock_flowers",
+      "y": 90
+    },
+    "facing=east,form=corner": {
+      "model": "passatempos:block/gnome_rock_corner",
+      "y": 90
+    },
+    "facing=east,form=tunnel": {
+      "model": "passatempos:block/gnome_rock_tunnel",
+      "y": 90
+    },
+    "facing=south,form=core": {
+      "model": "passatempos:block/gnome_rock_core",
+      "y": 180
+    },
+    "facing=south,form=ledge": {
+      "model": "passatempos:block/gnome_rock_ledge",
+      "y": 180
+    },
+    "facing=south,form=vein": {
+      "model": "passatempos:block/gnome_rock_vein",
+      "y": 180
+    },
+    "facing=south,form=flowers": {
+      "model": "passatempos:block/gnome_rock_flowers",
+      "y": 180
+    },
+    "facing=south,form=corner": {
+      "model": "passatempos:block/gnome_rock_corner",
+      "y": 180
+    },
+    "facing=south,form=tunnel": {
+      "model": "passatempos:block/gnome_rock_tunnel",
+      "y": 180
+    },
+    "facing=west,form=core": {
+      "model": "passatempos:block/gnome_rock_core",
+      "y": 270
+    },
+    "facing=west,form=ledge": {
+      "model": "passatempos:block/gnome_rock_ledge",
+      "y": 270
+    },
+    "facing=west,form=vein": {
+      "model": "passatempos:block/gnome_rock_vein",
+      "y": 270
+    },
+    "facing=west,form=flowers": {
+      "model": "passatempos:block/gnome_rock_flowers",
+      "y": 270
+    },
+    "facing=west,form=corner": {
+      "model": "passatempos:block/gnome_rock_corner",
+      "y": 270
+    },
+    "facing=west,form=tunnel": {
+      "model": "passatempos:block/gnome_rock_tunnel",
+      "y": 270
+    }
+  }
+}

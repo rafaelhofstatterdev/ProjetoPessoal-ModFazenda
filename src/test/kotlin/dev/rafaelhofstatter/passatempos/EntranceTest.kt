@@ -19,6 +19,7 @@ class EntranceTest {
                 val mirror = steps.getValue(site.at(-offset, pos.y, depth))
                 assertEquals(part.state().block, mirror.state().block, "$project $dir $pos")
             }
+            if (project == Blueprint.Project.MINE) continue // The gnomes' tunnel has no player door.
             for (column in if (coop) 0..0 else -1..1) for (height in 0..1) {
                 val pos = BlockPos.ZERO.relative(dir.clockWise, column).above(height)
                 val leaf = steps.getValue(pos).state()

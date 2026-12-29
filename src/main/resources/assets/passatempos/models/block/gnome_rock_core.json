@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "minecraft:block/mossy_cobblestone",
+    "mossy_cobblestone": "minecraft:block/mossy_cobblestone",
+    "moss_block": "minecraft:block/moss_block"
+  },
+  "elements": [
+    {"from": [0, 0, 0], "to": [16, 13, 16], "faces": {"north": {"texture": "#mossy_cobblestone", "uv": [0, 0, 16, 13]}, "south": {"texture": "#mossy_cobblestone", "uv": [0, 0, 16, 13]}, "east": {"texture": "#mossy_cobblestone", "uv": [0, 0, 16, 13]}, "west": {"texture": "#mossy_cobblestone", "uv": [0, 0, 16, 13]}, "up": {"texture": "#mossy_cobblestone", "uv": [0, 0, 16, 16]}, "down": {"texture": "#mossy_cobblestone", "uv": [0, 0, 16, 16]}}},
+    {"from": [0, 13, 0], "to": [16, 16, 16], "faces": {"north": {"texture": "#moss_block", "uv": [0, 0, 16, 3]}, "south": {"texture": "#moss_block", "uv": [0, 0, 16, 3]}, "east": {"texture": "#moss_block", "uv": [0, 0, 16, 3]}, "west": {"texture": "#moss_block", "uv": [0, 0, 16, 3]}, "up": {"texture": "#moss_block", "uv": [0, 0, 16, 16]}, "down": {"texture": "#moss_block", "uv": [0, 0, 16, 16]}}}
+  ]
+}

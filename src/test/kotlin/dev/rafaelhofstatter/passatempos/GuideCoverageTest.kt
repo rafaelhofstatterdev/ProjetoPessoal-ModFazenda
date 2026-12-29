@@ -15,7 +15,8 @@ class GuideCoverageTest {
 
     @Test
     fun bilingualWiki() {
-        val items = ids(assets.resolve("items"))
+        // Files under parts/ are pieces of animated scenes, not items a player can hold.
+        val items = ids(assets.resolve("items")).filterNot { it.startsWith("parts/") }.toSet()
         val recipes = ids(resources.resolve("data/passatempos/recipe"))
         assertTrue(items.isNotEmpty() && recipes.isNotEmpty())
         val pages = guide.listFiles()!!.filter { it.extension == "md" }.map { it.name }.toSet()

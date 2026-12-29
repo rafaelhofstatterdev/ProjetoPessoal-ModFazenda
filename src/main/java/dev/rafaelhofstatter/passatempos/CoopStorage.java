@@ -29,7 +29,13 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     long supplied = Long.MIN_VALUE; // Last day a barn filled this feeder.
     long entryUntil; // Short-lived request from a returning hen, never persisted.
     final Map<UUID,String> status = new HashMap<>();
-    CoopStorage(BlockPos pos, BlockState state) { super(COOP_TYPE.get(),pos,state); }
+    int work; // Eighths of an ore the gnomes still owe.
+    CoopStorage(BlockPos pos, BlockState state) { this(COOP_TYPE.get(),pos,state); }
+    CoopStorage(net.minecraft.world.level.block.entity.BlockEntityType<?> type,BlockPos pos,BlockState state) { super(type,pos,state); }
+    /** Collected goods that hoppers may take from below. */
+    private boolean output() { return getBlockState().is(EGGS.get()) || getBlockState().is(GnomeMine.CART.get()); }
+    /** Blocks whose contents are visible in the world. */
+    private boolean shown() { return output() || getBlockState().is(FEED.get()) || getBlockState().is(GnomeMine.MINE.get()); }
 
     static final int DURATION = 15 * 20;
     private int elapsed = DURATION;
@@ -107,13 +113,13 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
         return getBlockState().is(FEED.get()) && (stack.is(ItemTags.CHICKEN_FOOD) || stack.is(Garden.FEED.get()) || Supply.grain(stack) || Passatempos.Companion.getSeeds().contains(stack.getItem()));
     }
     @Override public int[] getSlotsForFace(Direction face) {
-        return (face==Direction.DOWN ? getBlockState().is(EGGS.get()) : getBlockState().is(FEED.get())) ? SLOTS : NONE;
+        return (face==Direction.DOWN ? output() : getBlockState().is(FEED.get())) ? SLOTS : NONE;
     }
     @Override public boolean canPlaceItemThroughFace(int i,ItemStack stack,Direction face) {
         return face!=Direction.DOWN && canPlaceItem(i,stack);
     }
     @Override public boolean canTakeItemThroughFace(int i,ItemStack stack,Direction face) {
-        return face==Direction.DOWN && getBlockState().is(EGGS.get());
+        return face==Direction.DOWN && output();
     }
     // Soy feed first, then grain, then the plainest seeds.
     private static int rank(ItemStack meal) {
@@ -151,8 +157,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
         var tag=new CompoundTag();
         tag.putString("label",label);
         tag.putInt("number",number);
-        // The feeder and basket show their contents.
-        if (getBlockState().is(FEED.get()) || getBlockState().is(EGGS.get())) {
+        if (shown()) {
             var out=TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING,registries);
             ContainerHelper.saveAllItems(out,items);
             tag.merge(out.buildResult());
@@ -161,7 +166,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     }
     @Override public void setChanged() {
         super.setChanged();
-        if (level!=null && !level.isClientSide() && (getBlockState().is(FEED.get()) || getBlockState().is(EGGS.get())))
+        if (level!=null && !level.isClientSide() && shown())
             level.sendBlockUpdated(worldPosition,getBlockState(),getBlockState(),2);
     }
     @Override protected void loadAdditional(ValueInput in) {
@@ -173,6 +178,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
         }
         reach=Math.clamp(in.getIntOr("reach",0),0,Supply.MAX_LEVEL);
         supplied=in.getLongOr("supplied",Long.MIN_VALUE);
+        work=Math.clamp(in.getIntOr("work",0),0,7);
         farm=in.read("farm",UUIDUtil.CODEC).orElse(null);
         label=in.getStringOr("label","");
         number=in.getIntOr("number",0);
@@ -187,6 +193,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
         herd.forEach((slot,id) -> out.store("bed"+slot,UUIDUtil.CODEC,id));
         if (reach>0) out.putInt("reach",reach);
         if (supplied!=Long.MIN_VALUE) out.putLong("supplied",supplied);
+        if (work>0) out.putInt("work",work);
         if (farm!=null) out.store("farm",UUIDUtil.CODEC,farm);
         if (building()) {
             out.putInt("elapsed",elapsed);

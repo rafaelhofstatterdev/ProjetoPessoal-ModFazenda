@@ -40,14 +40,18 @@ public final class Blueprint extends Item {
     record Step(BlockPos pos, net.minecraft.world.level.block.state.BlockState state, boolean support, Integer roof, boolean frame) {}
 
     enum Project {
-        GREENHOUSE, COOP, STABLE, BARN;
-        boolean hall() { return this == STABLE || this == BARN; }
+        GREENHOUSE, COOP, STABLE, BARN, MINE;
+        /** Built from the shared layout of {@link HallLayout}. */
+        boolean hall() { return this == STABLE || this == BARN || this == MINE; }
+        /** Height of the controller above the ground. */
+        int controlY() { return this == MINE ? GnomeMine.CONTROL_Y : CoopLayout.CONTROL_Y; }
         Item item() {
             return switch (this) {
                 case GREENHOUSE -> Greenhouse.PLAN.get();
                 case COOP -> SeedShop.COOP_PLAN.get();
                 case STABLE -> SeedShop.STABLE_PLAN.get();
                 case BARN -> SeedShop.BARN_PLAN.get();
+                case MINE -> GnomeMine.PLAN.get();
             };
         }
         static Project of(ItemStack stack) {
@@ -59,7 +63,7 @@ public final class Blueprint extends Item {
     static Map<Item,Integer> required(Project project) {
         if (!project.hall()) return required(project == Project.COOP);
         var bill = new LinkedHashMap<Item,Integer>();
-        for (var block : List.of(Greenhouse.BEAM.get(),Greenhouse.TILE.get(),Greenhouse.DOOR.get(),HallLayout.controller(project)))
+        if (project != Project.MINE) for (var block : List.of(Greenhouse.BEAM.get(),Greenhouse.TILE.get(),Greenhouse.DOOR.get(),HallLayout.controller(project)))
             bill.put(block.asItem(),0);
         for (var p : HallLayout.parts(project,Direction.NORTH))
             bill.merge(p.state().getBlock().asItem(),1,Integer::sum);
@@ -166,7 +170,7 @@ public final class Blueprint extends Item {
             if (missing > 0) return fail(player, "missing", missing, entry.getKey().getDefaultInstance().getHoverName());
         }
         var layout = new CoopLayout(site.front, site.inward);
-        var anchor = coop ? layout.control() : Greenhouse.controllerAt(site.front, site.inward);
+        var anchor = coop ? layout.at(0, project.controlY(), 0) : Greenhouse.controllerAt(site.front, site.inward);
         var controller = coop
             ? (project.hall() ? HallLayout.controller(project) : SeedShop.COOP.get()).defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, site.inward.getOpposite())
             : Greenhouse.GABLED.get().defaultBlockState().setValue(Greenhouse.INWARD, site.inward);

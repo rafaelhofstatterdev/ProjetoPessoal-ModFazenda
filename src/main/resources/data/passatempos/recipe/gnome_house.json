@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "PPP",
+    "PTP"
+  ],
+  "key": {
+    "B": "minecraft:brick",
+    "P": "minecraft:oak_planks",
+    "T": "minecraft:torch"
+  },
+  "result": {
+    "id": "passatempos:gnome_house",
+    "count": 1
+  }
+}

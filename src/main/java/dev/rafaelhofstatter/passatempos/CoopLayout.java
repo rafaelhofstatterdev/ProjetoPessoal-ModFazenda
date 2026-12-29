@@ -17,7 +17,7 @@ record CoopLayout(BlockPos front, Direction inward) {
     record Piece(int x, int y, int z, BlockState state) {}
     static CoopLayout from(BlockPos controller, BlockState state) {
         var inward = state.getValue(HORIZONTAL_FACING).getOpposite();
-        return new CoopLayout(controller.below(CONTROL_Y),inward);
+        return new CoopLayout(controller.below(HallLayout.project(state).controlY()),inward);
     }
     BlockPos at(int x,int y,int z) {
         return front.relative(inward,z).relative(inward.getClockWise(),x).above(y);
