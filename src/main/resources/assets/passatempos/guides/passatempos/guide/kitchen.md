@@ -22,6 +22,8 @@ All 12 garden foods from corn through cabbage can be eaten raw for 2 hunger poin
 - [Cornbread](cornbread.md) — 1 corn, 1 wheat and 1 egg
 - [Farm Pizza](farm_pizza.md) — 1 wheat, 1 tomato, 1 bell pepper and 1 onion
 - [Strawberry Pie](berry_pie.md) — 1 wheat, 1 strawberry, 1 egg and 1 sugar
+- [Eggplant Parmesan](eggplant_parmesan.md) — 1 eggplant, 1 tomato, 1 egg and 1 wheat
+- [Cabbage Soup](cabbage_soup.md) — 1 cabbage, 1 potato, 1 carrot and 1 onion
 
 ## Other recipes
 

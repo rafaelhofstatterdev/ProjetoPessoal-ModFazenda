@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test
 
 class KitchenTest {
     @Test fun allDishesCanBePreparedInReverseOrder() {
-        assertEquals(8, Kitchen.MENU.size)
+        assertEquals(10, Kitchen.MENU.size)
         for (dish in Kitchen.MENU) {
             val ingredients = dish.ingredients().reversed()
             assertTrue(ingredients.size in 1..4)
@@ -27,7 +27,16 @@ class KitchenTest {
                 .bindComponents(net.minecraft.core.component.DataComponents.COMMON_ITEM_COMPONENTS)
         }
         val simmer = Kitchen.MENU.filter { Kitchen.boils(net.minecraft.world.item.ItemStack(it.prep().get())) }
-        assertEquals(setOf("garden_soup", "rice_beans"), simmer.map { it.food().id.path }.toSet())
+        assertEquals(setOf("garden_soup", "rice_beans", "cabbage_soup"), simmer.map { it.food().id.path }.toSet())
+    }
+
+    @Test fun eggplantAndCabbageHaveDishes() {
+        val used = Kitchen.MENU.flatMap { it.ingredients() }
+        for (crop in listOf("eggplant", "cabbage")) assertTrue(crop in used)
+        // Both start like other recipes and are told apart by the last ingredient.
+        assertEquals("garden_soup", Kitchen.match(listOf("carrot", "potato", "tomato"), true).food().id.path)
+        assertEquals("cabbage_soup", Kitchen.match(listOf("carrot", "potato", "onion", "cabbage"), true).food().id.path)
+        assertTrue(Kitchen.MENU.first { it.food().id.path == "cabbage_soup" }.food().get() in Orders.dishes(3))
     }
 
     @Test fun omeletNeedsTwoEggsAndStoveStartsCold() {

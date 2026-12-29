@@ -37,4 +37,5 @@ Aos 100%, quebre a planta e replante com uma semente. Cada unidade crua recupera
 - [Banca de sementes](seed_stall.md)
 - [Caixa de vendas](sales_box.md)
 - [Composteira agrícola](compost_bin.md)
+- [Sopa de repolho](cabbage_soup.md)
 - [Cultivos](crops.md)

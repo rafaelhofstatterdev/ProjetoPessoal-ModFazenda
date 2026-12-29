@@ -456,5 +456,9 @@
   "orders.passatempos.closed": "Already delivered",
   "orders.passatempos.expired": "The orders changed",
   "orders.passatempos.locked": "Not enough seals",
-  "orders.passatempos.bought": "Received: %s"
+  "orders.passatempos.bought": "Received: %s",
+  "item.passatempos.eggplant_parmesan": "Eggplant Parmesan",
+  "item.passatempos.eggplant_parmesan_mix": "Uncooked Eggplant Parmesan",
+  "item.passatempos.cabbage_soup": "Cabbage Soup",
+  "item.passatempos.cabbage_soup_mix": "Uncooked Cabbage Soup"
 }

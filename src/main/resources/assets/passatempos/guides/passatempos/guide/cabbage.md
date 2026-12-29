@@ -37,4 +37,5 @@ At 100%, break the plant and sow a new seed. Each raw item restores one hunger i
 - [Seed Stall](seed_stall.md)
 - [Sales Box](sales_box.md)
 - [Farm Composter](compost_bin.md)
+- [Cabbage Soup](cabbage_soup.md)
 - [Crops](crops.md)

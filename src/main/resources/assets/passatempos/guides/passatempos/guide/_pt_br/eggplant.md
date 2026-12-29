@@ -37,4 +37,5 @@ No modo sobrevivência, colha morango, pepino e berinjela maduros com o botão d
 - [Banca de sementes](seed_stall.md)
 - [Caixa de vendas](sales_box.md)
 - [Composteira agrícola](compost_bin.md)
+- [Parmegiana de berinjela](eggplant_parmesan.md)
 - [Cultivos](crops.md)

@@ -33,7 +33,9 @@ public class Kitchen extends Rural.Facing implements EntityBlock {
             dish("farm_pizza", 10, MobEffects.SPEED, 60, "wheat", "tomato", "bell_pepper", "onion"),
             dish("berry_pie", 8, MobEffects.REGENERATION, 10, "wheat", "strawberry", "egg", "sugar"),
             dish("strawberry_jam", 5, null, 0, "strawberry", "sugar", "glass_bottle"),
-            dish("pickles", 5, null, 0, "cucumber", "onion", "glass_bottle")
+            dish("pickles", 5, null, 0, "cucumber", "onion", "glass_bottle"),
+            dish("eggplant_parmesan", 10, MobEffects.STRENGTH, 60, "eggplant", "tomato", "egg", "wheat"),
+            dish("cabbage_soup", 9, MobEffects.RESISTANCE, 60, "cabbage", "potato", "carrot", "onion")
         ));
     }
 
@@ -111,7 +113,7 @@ public class Kitchen extends Rural.Facing implements EntityBlock {
         var dish = Stove.recipe(mix);
         if (dish == null) return false;
         String name = dish.food().getId().getPath();
-        return name.equals("garden_soup") || name.equals("rice_beans");
+        return name.equals("garden_soup") || name.equals("rice_beans") || name.equals("cabbage_soup");
     }
 
     static final int CUT_TICKS = 20;
