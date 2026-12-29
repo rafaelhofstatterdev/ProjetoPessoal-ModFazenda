@@ -37,3 +37,4 @@ navigation:
 - [Estábulo alpino](stable_controller.md)
 - [Celeiro alpino](barn_controller.md)
 - [Mina dos gnomos](mine_controller.md)
+- [Visitas dos gnomos](gnome_visits.md)

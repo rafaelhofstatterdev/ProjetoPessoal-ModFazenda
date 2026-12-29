@@ -21,6 +21,7 @@ navigation:
 - [Placa de cultivo](crop_sign.md)
 
 - [Decorações do quadro](order_prizes.md)
+- [Lembranças dos gnomos](gnome_visits.md)
 
 Enfeites variados perto da [mina dos gnomos](mine_controller.md) atraem mais moradores.
 

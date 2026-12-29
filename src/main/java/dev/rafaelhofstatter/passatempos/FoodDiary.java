@@ -25,7 +25,7 @@ import net.neoforged.neoforge.registries.*;
 public final class FoodDiary extends Item {
     private static final String ID = PassatemposKt.MOD_ID;
     private static final Identifier BONUS = Identifier.fromNamespaceAndPath(ID, "food_variety");
-    private static final DeferredRegister<AttachmentType<?>> DATA = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ID);
+    static final DeferredRegister<AttachmentType<?>> DATA = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
     public static final DeferredItem<FoodDiary> BOOK = Rural.ITEMS.registerItem("food_diary", FoodDiary::new);
     static final DeferredHolder<MenuType<?>, MenuType<Menu>> MENU = MENUS.register("food_diary",

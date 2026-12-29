@@ -29,6 +29,7 @@ record GnomeRenderer(ItemModelResolver resolver) implements BlockEntityRenderer<
         stack.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(PassatemposKt.MOD_ID, "parts/" + name));
         return stack;
     }
+    static ItemStack portrait(int gnome) { return Models.GNOMES.get(Math.floorMod(gnome, Models.GNOMES.size())); }
     private static class Models {
         static final List<ItemStack> GNOMES = List.of(part("gnome_red"), part("gnome_green"), part("gnome_blue"), part("gnome_yellow"));
         static final ItemStack GEAR = part("gnome_gear"), WAGON = part("gnome_wagon");

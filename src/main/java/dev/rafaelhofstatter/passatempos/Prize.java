@@ -48,8 +48,12 @@ class Prize extends Rural.Facing {
     }
 
     static final class Wall extends Rural.Facing {
-        private static final Map<Direction, VoxelShape> SHAPES = Shapes.rotateHorizontal(Block.box(1, 1, 12, 15, 15, 16));
-        Wall(Properties p) { super(p.noCollision()); }
+        private final Map<Direction, VoxelShape> shapes;
+        Wall(Properties p) { this(p, Block.box(1, 1, 12, 15, 15, 16)); }
+        Wall(Properties p, VoxelShape north) {
+            super(p.noCollision());
+            shapes = Shapes.rotateHorizontal(north);
+        }
         @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
             var face = ctx.getClickedFace();
             if (!face.getAxis().isHorizontal()) return null;
@@ -64,7 +68,7 @@ class Prize extends Rural.Facing {
             return canSurvive(state, level, pos) ? state : Blocks.AIR.defaultBlockState();
         }
         @Override protected VoxelShape getShape(BlockState s, BlockGetter l, BlockPos pos, CollisionContext ctx) {
-            return SHAPES.get(s.getValue(HORIZONTAL_FACING));
+            return shapes.get(s.getValue(HORIZONTAL_FACING));
         }
     }
 }

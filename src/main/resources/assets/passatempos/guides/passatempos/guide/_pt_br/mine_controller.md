@@ -82,12 +82,12 @@ Dormir também conta. A produção chega ao [carrinho](gnome_cart.md) ao amanhec
 Um gnomo se muda quando o morro fica pronto. Enfeites diferentes a até 8 blocos trazem os outros: 4 tipos para o segundo, 8 para o terceiro e 12 para o quarto.
 
 - Contam flores (até 4 tipos), lanternas, velas, vasos, fogueiras, abóboras, colmeias, sino e fardo de feno.
-- Do Passatempos contam placa de cultivo, caixa de colheita, espantalho, cerca, caminho, banco, barril, mesa, carroça, almofada, barril de cerveja, banca, composteira, treliça, [quadro de encomendas](order_board.md) e as [decorações dele](order_prizes.md).
+- Do Passatempos contam placa de cultivo, caixa de colheita, espantalho, cerca, caminho, banco, barril, mesa, carroça, almofada, barril de cerveja, banca, composteira, treliça, [quadro de encomendas](order_board.md) as [decorações dele](order_prizes.md) e as [lembranças dos gnomos](gnome_visits.md).
 - Repetir o mesmo enfeite não soma. Cores e variações da mesma peça contam como uma só.
 
 ## O dia dos gnomos
 
-De manhã o carrinho sai do túnel e os gnomos passeiam pelo jardim e pelo morro. À noite eles entram com lanternas, e dá para ouvir as picaretas. Eles são só moradores: não atacam, não morrem e não atrapalham a passagem.
+De manhã o carrinho sai do túnel e os gnomos passeiam pelo jardim e pelo morro. À noite eles entram com lanternas, e dá para ouvir as picaretas. Eles são só moradores: não atacam, não morrem e não atrapalham a passagem. De vez em quando, um deles [visita quem dorme por perto](gnome_visits.md).
 
 ## Se não render
 

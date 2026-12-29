@@ -71,6 +71,9 @@ public final class Rural {
         Supply.init();
         Prize.init();
         GnomeMine.init();
+        GnomeGift.init();
+        bus.addListener(GnomeGift::network);
+        GnomeGift.KEEPSAKES.forEach(ITEMS::registerSimpleBlockItem);
         GnomeMine.ALL.forEach(ITEMS::registerSimpleBlockItem);
         Prize.ALL.forEach(ITEMS::registerSimpleBlockItem);
         ALL.forEach(ITEMS::registerSimpleBlockItem);

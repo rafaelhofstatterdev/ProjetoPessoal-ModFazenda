@@ -30,6 +30,9 @@
     "passatempos:prize_pumpkin",
     "passatempos:rooster_vane",
     "passatempos:trellis",
-    "passatempos:compost_bin"
+    "passatempos:compost_bin",
+    "passatempos:painted_mushroom",
+    "passatempos:wooden_gnome",
+    "passatempos:gnome_door"
   ]
 }
