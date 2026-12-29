@@ -72,6 +72,8 @@ public final class Rural {
         Prize.init();
         GnomeMine.init();
         GnomeGift.init();
+        GnomeDinner.init();
+        ITEMS.registerSimpleBlockItem(GnomeDinner.TABLE);
         bus.addListener(GnomeGift::network);
         GnomeGift.KEEPSAKES.forEach(ITEMS::registerSimpleBlockItem);
         GnomeMine.ALL.forEach(ITEMS::registerSimpleBlockItem);
@@ -147,6 +149,7 @@ public final class Rural {
         @Override protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level,
                 BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
             int index = slot(pos, hit);
+            if (level.getBlockEntity(pos) instanceof Sample sample && GnomeDinner.collect(player, sample, index)) return InteractionResult.SUCCESS;
             Item product = this == TABLE.get() ? (serving(stack) ? stack.getItem() : null) : crop(stack.getItem(), !storesItem);
             if (product == null) return InteractionResult.TRY_WITH_EMPTY_HAND;
             if (!level.isClientSide() && level.getBlockEntity(pos) instanceof Sample sample) {
@@ -157,8 +160,9 @@ public final class Rural {
             return InteractionResult.SUCCESS;
         }
         @Override protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
             int index = slot(pos, hit);
+            if (level.getBlockEntity(pos) instanceof Sample sample && GnomeDinner.collect(player, sample, index)) return InteractionResult.SUCCESS;
+            if (!player.getMainHandItem().isEmpty()) return InteractionResult.PASS;
             if (!level.isClientSide() && level.getBlockEntity(pos) instanceof Sample sample && !sample.items.get(index).isEmpty()) {
                 ItemStack item = sample.items.get(index);
                 sample.set(index, ItemStack.EMPTY);

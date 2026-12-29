@@ -7,6 +7,8 @@ item_ids:
   - passatempos:painted_mushroom
   - passatempos:wooden_gnome
   - passatempos:gnome_door
+  - passatempos:gnome_note
+  - passatempos:gnome_table
 ---
 
 # Visitas dos gnomos
@@ -50,6 +52,8 @@ Cada embrulho traz um destes:
 - **Portinha de gnomo:** vai na lateral de um bloco, como um tronco, e precisa de apoio atrás.
 
 Elas só vêm dos gnomos e não têm receita. Cada uma também conta como enfeite para a mina.
+
+Dizem que os gnomos sentem de longe o cheiro de comida bem-feita, ainda mais quando a mesa está posta no jardim.
 
 ## Se ninguém aparecer
 
