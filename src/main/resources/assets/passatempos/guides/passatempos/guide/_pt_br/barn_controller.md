@@ -906,6 +906,8 @@ Qualquer jogador pode usar os estoques. Instale quatro [silos](grain_silo.md) em
 
 Clique no controlador para consultar o total nos silos e os espaços ocupados. Silos danificados permitem apenas retiradas até o reparo. Funis inserem pela lateral ou por cima e retiram por baixo. Se a transferência parar, verifique o tipo, a qualidade, o espaço livre e o sinal de redstone.
 
+O celeiro também [abastece cochos e comedouros](supply_pulley.md) a até 32 blocos, ou 64 com roldanas.
+
 Veja também [Estábulo](stable_controller.md).
 
 <Recipe id="passatempos:barn_controller" />

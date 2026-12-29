@@ -9,7 +9,7 @@ item_ids:
 
 # Silo de colheitas
 
-Cada silo do [celeiro](barn_controller.md) aceita até 4.096 unidades de uma só colheita e qualidade. Clique com a colheita para depositar a pilha. Clique de mão vazia para retirar até 64. Agache e clique de mão vazia para consultar. Esvazie antes de trocar o produto. Aceita as colheitas das 21 culturas, sem sementes. Use funis para entrada e saída.
+Cada silo do [celeiro](barn_controller.md) aceita até 4.096 unidades de uma só colheita e qualidade. Clique com a colheita para depositar a pilha. Clique de mão vazia para retirar até 64. Agache e clique de mão vazia para consultar. Esvazie antes de trocar o produto. Aceita as colheitas das 21 culturas, sem sementes. Use funis para entrada e saída. O trigo, o milho, o arroz e a soja também [alimentam os animais](supply_pulley.md) por perto.
 
 <Recipe id="passatempos:grain_silo" />
 

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "CIC",
+    "SES",
+    "CIC"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "I": "minecraft:iron_ingot",
+    "S": "minecraft:string",
+    "E": "minecraft:emerald"
+  },
+  "result": {
+    "id": "passatempos:supply_pulley",
+    "count": 1
+  }
+}

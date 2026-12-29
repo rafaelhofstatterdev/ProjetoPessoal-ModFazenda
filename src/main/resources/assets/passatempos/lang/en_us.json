@@ -23,7 +23,7 @@
   "hall.passatempos.shell": "Complete the 3×3×7 tower to deposit.",
   "hall.passatempos.reject": "Use one crop and quality per silo.",
   "hall.passatempos.empty": "Empty silo • 0/4096",
-  "hall.passatempos.barn": "Silos %s/16384 • Crates %s/216 slots",
+  "hall.passatempos.barn": "Silos %s/16384 • Crates %s/216 • Range %s • Supplies %s",
   "hall.passatempos.missing": "Check the part at %s",
   "hall.passatempos.herd": "%s/8 • Sneak and click a bed with a leashed animal",
   "hall.passatempos.one": "Lead one animal at a time",
@@ -395,7 +395,7 @@
   "coop.passatempos.status.sleep": "Sleeping",
   "coop.passatempos.status.paused": "Paused",
   "coop.passatempos.status.busy": "Busy",
-  "coop.passatempos.status.empty": "No seeds",
+  "coop.passatempos.status.empty": "No food",
   "coop.passatempos.status.far": "Too far",
   "coop.passatempos.status.blocked": "Path blocked",
   "coop.passatempos.status.away": "Not loaded",
@@ -428,5 +428,8 @@
   "brew.passatempos.fill": "Hops %s/4 • Wheat %s/4 • Bottles %s/4",
   "brew.passatempos.sealed": "Barrel sealed • %s beers in one day",
   "brew.passatempos.wait": "Fermenting • %s%% • %s in-game hours left",
-  "brew.passatempos.ready": "%s beers ready • Collect with an empty hand"
+  "brew.passatempos.ready": "%s beers ready • Collect with an empty hand",
+  "item.passatempos.supply_pulley": "Supply Pulley",
+  "hall.passatempos.reach": "Range extended to %s blocks • Supplies %s",
+  "hall.passatempos.reach_max": "Maximum range • %s blocks"
 }
