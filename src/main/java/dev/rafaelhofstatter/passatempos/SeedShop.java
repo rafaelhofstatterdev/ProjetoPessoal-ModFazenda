@@ -20,7 +20,7 @@ public final class SeedShop {
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, ID);
-    private static final DeferredRegister.DataComponents DATA = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ID);
+    static final DeferredRegister.DataComponents DATA = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, ID);
 
     public static final DeferredBlock<WallCalendar> CALENDAR = BLOCKS.registerBlock("wall_calendar", WallCalendar::new);
     static final DeferredHolder<MenuType<?>, MenuType<WallCalendar.Menu>> CALENDAR_MENU = MENUS.register("wall_calendar",

@@ -7,6 +7,8 @@ item_ids:
   - passatempos:painted_mushroom
   - passatempos:wooden_gnome
   - passatempos:gnome_door
+  - passatempos:gnome_note
+  - passatempos:gnome_table
 ---
 
 # Gnome Visits
@@ -50,6 +52,8 @@ Each parcel holds one of these:
 - **Tiny Gnome Door:** hangs on the side of a block, such as a log, and needs backing.
 
 They only come from the gnomes and have no recipe. Each one also counts as a decoration for the mine.
+
+They say gnomes can smell good cooking from far away, even more so when the table is set in the garden.
 
 ## If nobody comes
 

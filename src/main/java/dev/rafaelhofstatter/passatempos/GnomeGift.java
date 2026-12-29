@@ -6,7 +6,7 @@ import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.*;
 import net.minecraft.network.codec.*;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
@@ -174,9 +174,10 @@ final class GnomeGift {
         }
         return null;
     }
-    private static void give(ServerPlayer p, Gift gift) {
-        PacketDistributor.sendToPlayer(p, new Note(gift));
-        for (var stack : gift.stacks) p.getInventory().placeItemBackInInventory(stack.copy());
+    private static void give(ServerPlayer p, Gift gift) { give(p, new Note(gift)); }
+    static void give(ServerPlayer p, Note note) {
+        PacketDistributor.sendToPlayer(p, note);
+        for (var stack : note.stacks) p.getInventory().placeItemBackInInventory(stack.copy());
     }
 
     static final class Parcel extends Rural.Facing implements EntityBlock {
@@ -222,13 +223,12 @@ final class GnomeGift {
     }
 
     /** Opens the note on the player's screen. */
-    record Note(int kind, int note, int gnome, List<ItemStack> stacks) implements CustomPacketPayload {
+    record Note(Component message, int gnome, List<ItemStack> stacks) implements CustomPacketPayload {
         static final Type<Note> TYPE = new Type<>(Identifier.fromNamespaceAndPath(PassatemposKt.MOD_ID, "gnome_note"));
-        static final StreamCodec<RegistryFriendlyByteBuf, Note> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Note::kind,
-            ByteBufCodecs.VAR_INT, Note::note, ByteBufCodecs.VAR_INT, Note::gnome, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Note::stacks, Note::new);
-        Note(Gift gift) { this(gift.kind.ordinal(), gift.note, gift.gnome, gift.stacks.stream().map(ItemStack::copy).toList()); }
+        static final StreamCodec<RegistryFriendlyByteBuf, Note> CODEC = StreamCodec.composite(
+            ComponentSerialization.STREAM_CODEC, Note::message, ByteBufCodecs.VAR_INT, Note::gnome, ItemStack.STREAM_CODEC.apply(ByteBufCodecs.list()), Note::stacks, Note::new);
+        Note(Gift gift) { this(text("note." + gift.kind.ordinal() + "." + gift.note), gift.gnome, gift.stacks.stream().map(ItemStack::copy).toList()); }
         @Override public Type<Note> type() { return TYPE; }
-        Component message() { return text("note." + kind + "." + note); }
         Component name() { return text("gnome." + gnome); }
     }
     static void network(RegisterPayloadHandlersEvent event) { event.registrar("1").playToClient(Note.TYPE, Note.CODEC); }

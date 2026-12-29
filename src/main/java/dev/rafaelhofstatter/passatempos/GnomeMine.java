@@ -84,10 +84,13 @@ final class GnomeMine {
         }
         return Math.min(MAX_FLOWERS, flowers.size()) + others.size();
     }
+    static Iterable<BlockPos> garden(CoopStorage mine) {
+        var center = Coop.layout(mine).at(0, 0, 1);
+        return BlockPos.betweenClosed(center.offset(-RADIUS, -1, -RADIUS), center.offset(RADIUS, 5, RADIUS));
+    }
     static int charms(ServerLevel level, CoopStorage mine) {
         var garden = new HashSet<BlockState>();
-        var center = Coop.layout(mine).at(0, 0, 1);
-        for (var pos : BlockPos.betweenClosed(center.offset(-RADIUS, -1, -RADIUS), center.offset(RADIUS, 5, RADIUS)))
+        for (var pos : garden(mine))
             if (level.hasChunkAt(pos)) garden.add(level.getBlockState(pos));
         return charms(garden);
     }
@@ -111,6 +114,7 @@ final class GnomeMine {
         }
         int gnomes = gnomes(charms(level, mine));
         mine.plate(gnomes, "");
+        GnomeDinner.update(level, mine, gnomes);
         long today = Math.floorDiv(level.getOverworldClockTime(), 24000L);
         if (mine.supplied == today) return;
         long nights = mine.supplied == Long.MIN_VALUE ? 0 : Math.clamp(today - mine.supplied, 0, MAX_NIGHTS);

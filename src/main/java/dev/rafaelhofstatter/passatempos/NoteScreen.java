@@ -56,6 +56,7 @@ final class NoteScreen extends Screen {
             g.item(stack, sx, y + 98);
             g.itemDecorations(font, stack, sx, y + 98);
         }
+        if (note.stacks().isEmpty()) g.text(font, GnomeGift.text("ps"), x + 12, y + 102, INK, false);
         if (note.stacks().size() == 1) g.text(font, note.stacks().getFirst().getHoverName(), x + 34, y + 102, INK, false);
     }
 }

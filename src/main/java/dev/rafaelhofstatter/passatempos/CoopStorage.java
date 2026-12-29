@@ -26,6 +26,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     String label = "";
     int number;
     int reach; // Barn supply upgrades.
+    long dined = Long.MIN_VALUE; // Last night the gnomes looked for dinner.
     long supplied = Long.MIN_VALUE; // Last day a barn filled this feeder.
     long entryUntil; // Short-lived request from a returning hen, never persisted.
     final Map<UUID,String> status = new HashMap<>();
@@ -177,6 +178,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
             if (animal!=null) herd.put(slot,animal);
         }
         reach=Math.clamp(in.getIntOr("reach",0),0,Supply.MAX_LEVEL);
+        dined=in.getLongOr("dined",Long.MIN_VALUE);
         supplied=in.getLongOr("supplied",Long.MIN_VALUE);
         work=Math.clamp(in.getIntOr("work",0),0,7);
         farm=in.read("farm",UUIDUtil.CODEC).orElse(null);
@@ -192,6 +194,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
         super.saveAdditional(out);
         herd.forEach((slot,id) -> out.store("bed"+slot,UUIDUtil.CODEC,id));
         if (reach>0) out.putInt("reach",reach);
+        if (dined!=Long.MIN_VALUE) out.putLong("dined",dined);
         if (supplied!=Long.MIN_VALUE) out.putLong("supplied",supplied);
         if (work>0) out.putInt("work",work);
         if (farm!=null) out.store("farm",UUIDUtil.CODEC,farm);
