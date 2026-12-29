@@ -24,7 +24,7 @@ record GnomeRenderer(ItemModelResolver resolver) implements BlockEntityRenderer<
     static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(GnomeMine.TYPE.get(), ctx -> new GnomeRenderer(ctx.itemModelResolver()));
     }
-    private static ItemStack part(String name) {
+    static ItemStack part(String name) {
         var stack = new ItemStack(Items.STICK);
         stack.set(DataComponents.ITEM_MODEL, Identifier.fromNamespaceAndPath(PassatemposKt.MOD_ID, "parts/" + name));
         return stack;

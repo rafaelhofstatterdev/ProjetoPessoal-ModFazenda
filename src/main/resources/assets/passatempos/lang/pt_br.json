@@ -512,5 +512,15 @@
   "gift.passatempos.favorite.0": "Pizza! Com tomate, que é o meu nome! Chorei um pouco, mas foi a cebola.",
   "gift.passatempos.favorite.1": "Igual à sopa de repolho da minha avó. Ela tem 412 anos e mandou um abraço.",
   "gift.passatempos.favorite.2": "Torta de morango! Não conte a ninguém, mas por ela eu trocaria de nome.",
-  "gift.passatempos.favorite.3": "Pão de milho! É amarelo, é fofinho e combina com o meu chapéu."
+  "gift.passatempos.favorite.3": "Pão de milho! É amarelo, é fofinho e combina com o meu chapéu.",
+  "block.passatempos.bird_house": "Casinha de passarinho",
+  "block.passatempos.flower_barrow": "Carrinho de mão florido",
+  "block.passatempos.lemonade_tray": "Bandeja de limonada",
+  "block.passatempos.market_parasol": "Guarda-sol de feira",
+  "block.passatempos.apple_basket": "Cesta de maçãs",
+  "block.passatempos.mushroom_log": "Tronco de cogumelos",
+  "block.passatempos.scarf_snowman": "Boneco de neve de cachecol",
+  "block.passatempos.ice_lantern": "Lanterna de gelo",
+  "entity.passatempos.market_trader": "Feirante",
+  "market.passatempos.arrived": "Um sino ao longe: tem carroça de feira chegando!"
 }

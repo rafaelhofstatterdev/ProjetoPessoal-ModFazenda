@@ -22,6 +22,7 @@ navigation:
 
 - [Decorações do quadro](order_prizes.md)
 - [Lembranças dos gnomos](gnome_visits.md)
+- [Decorações do feirante](market_trader.md)
 
 Enfeites variados perto da [mina dos gnomos](mine_controller.md) atraem mais moradores.
 

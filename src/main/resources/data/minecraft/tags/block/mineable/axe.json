@@ -32,6 +32,12 @@
     "passatempos:gnome_cart",
     "passatempos:wooden_gnome",
     "passatempos:gnome_door",
-    "passatempos:gnome_table"
+    "passatempos:gnome_table",
+    "passatempos:bird_house",
+    "passatempos:flower_barrow",
+    "passatempos:lemonade_tray",
+    "passatempos:market_parasol",
+    "passatempos:apple_basket",
+    "passatempos:mushroom_log"
   ]
 }

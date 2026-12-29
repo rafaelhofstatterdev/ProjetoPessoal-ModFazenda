@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "passatempos:block/market_parasol",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "passatempos:block/market_parasol",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "passatempos:block/market_parasol",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "passatempos:block/market_parasol",
+      "y": 270
+    }
+  }
+}

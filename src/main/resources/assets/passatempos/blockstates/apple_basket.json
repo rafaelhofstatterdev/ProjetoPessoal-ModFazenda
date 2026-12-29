@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "passatempos:block/apple_basket",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "passatempos:block/apple_basket",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "passatempos:block/apple_basket",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "passatempos:block/apple_basket",
+      "y": 270
+    }
+  }
+}
