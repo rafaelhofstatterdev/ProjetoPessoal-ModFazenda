@@ -12,8 +12,12 @@ import dev.rafaelhofstatter.passatempos.CoopLayout.Piece;
 
 record HallLayout(Project project, Direction dir) {
     private static final Map<HallLayout,List<Piece>> CACHE = new java.util.concurrent.ConcurrentHashMap<>();
-    static Project project(BlockState state) { return state.is(STABLE.get()) ? Project.STABLE : Project.BARN; }
-    static HallBlock controller(Project project) { return project==Project.STABLE ? STABLE.get() : BARN.get(); }
+    static Project project(BlockState state) {
+        return state.is(STABLE.get()) ? Project.STABLE : state.is(GnomeMine.MINE.get()) ? Project.MINE : state.is(COOP.get()) ? Project.COOP : Project.BARN;
+    }
+    static Block controller(Project project) {
+        return project==Project.STABLE ? STABLE.get() : project==Project.MINE ? GnomeMine.MINE.get() : BARN.get();
+    }
     static List<Piece> parts(Project project,Direction dir) {
         return CACHE.computeIfAbsent(new HallLayout(project,dir),HallLayout::make);
     }
@@ -25,6 +29,7 @@ record HallLayout(Project project, Direction dir) {
     }
     private List<Piece> make() {
         var result = new ArrayList<Piece>();
+        if (project==Project.MINE) return sorted(GnomeMine.layout(dir));
         boolean stable = project==Project.STABLE;
         int radius=stable ? 5 : 7;
         for (int z=-1;z<=2*radius+1;z++) for (int x=-radius-1;x<=radius+1;x++) {
@@ -68,8 +73,11 @@ record HallLayout(Project project, Direction dir) {
                         sign<0 ? dir.getClockWise() : dir.getCounterClockWise())));
             }
         }
-        result.sort(Comparator.comparingInt(Piece::y).thenComparingInt(Piece::z).thenComparingInt(Piece::x));
-        return List.copyOf(result);
+        return sorted(result);
+    }
+    private static List<Piece> sorted(List<Piece> parts) {
+        parts.sort(Comparator.comparingInt(Piece::y).thenComparingInt(Piece::z).thenComparingInt(Piece::x));
+        return List.copyOf(parts);
     }
     static int bedZ(int slot) { return 2+2*(slot%4); }
     static BlockPos bed(CoopLayout site,int slot) { return site.at(slot<4 ? -3 : 3,0,bedZ(slot)); }
@@ -117,10 +125,10 @@ record HallLayout(Project project, Direction dir) {
         }
     }
     static BlockState replacement(Level level,BlockPos pos,Block block) {
-        for (var project : List.of(Project.STABLE,Project.BARN)) for (var dir : Direction.Plane.HORIZONTAL)
+        for (var project : List.of(Project.STABLE,Project.BARN,Project.MINE)) for (var dir : Direction.Plane.HORIZONTAL)
             for (var part : parts(project,dir)) {
                 if (!part.state().is(block)) continue;
-                var anchor=pos.above(CoopLayout.CONTROL_Y-part.y()).relative(dir,-part.z()).relative(dir.getClockWise(),-part.x());
+                var anchor=pos.above(project.controlY()-part.y()).relative(dir,-part.z()).relative(dir.getClockWise(),-part.x());
                 if (!level.hasChunkAt(anchor)) continue;
                 var state=level.getBlockState(anchor);
                 if (state.is(controller(project)) && state.getValue(Greenhouse.INWARD)==dir.getOpposite()) return part.state();

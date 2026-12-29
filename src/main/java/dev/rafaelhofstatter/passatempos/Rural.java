@@ -29,7 +29,7 @@ public final class Rural {
     private static final String ID = PassatemposKt.MOD_ID;
     static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
-    private static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
+    static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
     static final IntegerProperty HAT = IntegerProperty.create("hat", 0, 2);
     static final DeferredBlock<Display> SIGN = BLOCKS.registerBlock("crop_sign", p -> new Display(p, false));
     static final DeferredBlock<Display> CRATE = BLOCKS.registerBlock("produce_crate", p -> new Display(p, true));
@@ -70,6 +70,8 @@ public final class Rural {
         Linen.init();
         Supply.init();
         Prize.init();
+        GnomeMine.init();
+        GnomeMine.ALL.forEach(ITEMS::registerSimpleBlockItem);
         Prize.ALL.forEach(ITEMS::registerSimpleBlockItem);
         ALL.forEach(ITEMS::registerSimpleBlockItem);
         BLOCKS.register(bus);

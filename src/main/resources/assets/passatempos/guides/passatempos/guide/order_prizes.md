@@ -34,4 +34,4 @@ These pieces only come from the [order board](order_board.md) and have no recipe
 - **Prize Pumpkin:** 35 reputation, 6 seals. Wears the first-place rosette.
 - **Rooster Weathervane:** 50 reputation, 8 seals. Right-click empty-handed to turn it a quarter.
 
-Break a piece to move it. See also [Farm decorations](rural.md).
+Break a piece to move it. Each kind also counts as a decoration for the [gnome mine](mine_controller.md). See also [Farm decorations](rural.md).

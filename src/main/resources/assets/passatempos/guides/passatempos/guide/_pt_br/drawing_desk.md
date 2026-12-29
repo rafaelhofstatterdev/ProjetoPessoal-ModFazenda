@@ -21,7 +21,7 @@ Separe 159 vigas reforçadas, 349 vidros quadriculados, 6 painéis de porta de c
 
 ## Planta do galinheiro
 
-O botão **Trocar**, no alto, alterna entre estufa, [galinheiro](coop.md), estábulo e celeiro. As 12 posições de estoque servem para as quatro obras, e o custo da [planta](coop_plan.md) também é de quatro papéis e uma bolsa de tinta.
+O botão **Trocar**, no alto, alterna entre estufa, [galinheiro](coop.md), estábulo, celeiro e [mina dos gnomos](mine_controller.md). As 12 posições de estoque servem para as cinco obras, e o custo da [planta](coop_plan.md) também é de quatro papéis e uma bolsa de tinta.
 
 ## Veja também
 
@@ -30,3 +30,4 @@ O botão **Trocar**, no alto, alterna entre estufa, [galinheiro](coop.md), está
 
 - [Estábulo alpino](stable_controller.md)
 - [Celeiro alpino](barn_controller.md)
+- [Planta da mina](mine_plan.md)

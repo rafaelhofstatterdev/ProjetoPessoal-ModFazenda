@@ -51,6 +51,7 @@ public final class GreenhouseRenderer extends PictureInPictureRenderer<Greenhous
         light.setLightCoords(15728880);
         light.setOverlayCoords(OverlayTexture.NO_OVERLAY);
         boolean coop = view.project()==Blueprint.Project.COOP;
+        boolean mine = view.project()==Blueprint.Project.MINE;
         boolean yard = view.project()==Blueprint.Project.STABLE;
         var cells = view.project()!=Blueprint.Project.GREENHOUSE
             ? (coop ? CoopLayout.parts(Direction.SOUTH) : HallLayout.parts(view.project(),Direction.SOUTH)).stream().map(p -> {
@@ -72,7 +73,7 @@ public final class GreenhouseRenderer extends PictureInPictureRenderer<Greenhous
                 return faces;
             });
             pose.pushPose();
-            pose.translate(-cell.x() - .5, cell.y() - (coop ? 4 : yard ? 5 : 6), cell.z() - (coop ? 6 : yard ? 9 : view.project().hall() ? 7.5 : 6.5));
+            pose.translate(-cell.x() - .5, cell.y() - (mine ? 2 : coop ? 4 : yard ? 5 : 6), cell.z() - (mine ? 1.5 : coop ? 6 : yard ? 9 : view.project().hall() ? 7.5 : 6.5));
             for (var quad : quads) buffer.putBakedQuad(pose.last(), quad, light);
             pose.popPose();
         }

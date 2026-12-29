@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "C C",
+    "PPP",
+    "NSN"
+  ],
+  "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "minecraft:oak_planks",
+    "N": "minecraft:iron_nugget",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "passatempos:gnome_cart",
+    "count": 1
+  }
+}

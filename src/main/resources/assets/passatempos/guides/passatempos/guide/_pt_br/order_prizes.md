@@ -34,4 +34,4 @@ Estas peças só saem do [quadro de encomendas](order_board.md) e não têm rece
 - **Abóbora premiada:** 35 de reputação, 6 selos. Com a roseta de primeiro lugar.
 - **Cata-vento de galo:** 50 de reputação, 8 selos. Clique com a mão vazia para girar um quarto de volta.
 
-Quebre a peça para levá-la a outro lugar. Veja também [Decoração rural](rural.md).
+Quebre a peça para levá-la a outro lugar. Cada tipo também conta como enfeite para a [mina dos gnomos](mine_controller.md). Veja também [Decoração rural](rural.md).

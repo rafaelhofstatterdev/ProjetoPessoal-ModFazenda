@@ -25,6 +25,10 @@
     "passatempos:egg_basket",
     "passatempos:beer_barrel",
     "passatempos:order_board",
-    "passatempos:prize_pumpkin"
+    "passatempos:prize_pumpkin",
+    "passatempos:mine_controller",
+    "passatempos:gnome_house",
+    "passatempos:gnome_rail",
+    "passatempos:gnome_cart"
   ]
 }
