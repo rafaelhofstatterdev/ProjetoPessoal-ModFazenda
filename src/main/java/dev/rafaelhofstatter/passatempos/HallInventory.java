@@ -13,6 +13,7 @@ import static dev.rafaelhofstatter.passatempos.SeedShop.*;
 
 final class HallInventory extends BaseContainerBlockEntity {
     private NonNullList<ItemStack> items;
+    long supplied = Long.MIN_VALUE; // Last day a barn filled this trough.
     HallInventory(BlockPos pos,BlockState state) {
         super(HALL_INVENTORY.get(),pos,state);
         items=NonNullList.withSize(state.is(SILO.get()) ? 64 : 27, ItemStack.EMPTY);
@@ -88,10 +89,12 @@ final class HallInventory extends BaseContainerBlockEntity {
     @Override protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         ContainerHelper.saveAllItems(out,items);
+        if (supplied!=Long.MIN_VALUE) out.putLong("supplied",supplied);
     }
     @Override protected void loadAdditional(ValueInput in) {
         super.loadAdditional(in);
         items=NonNullList.withSize(getContainerSize(),ItemStack.EMPTY);
         ContainerHelper.loadAllItems(in,items);
+        supplied=in.getLongOr("supplied",Long.MIN_VALUE);
     }
 }

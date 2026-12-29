@@ -68,6 +68,7 @@ public final class Rural {
     public static void register(IEventBus bus) {
         Kitchen.registerDishes();
         Linen.init();
+        Supply.init();
         ALL.forEach(ITEMS::registerSimpleBlockItem);
         BLOCKS.register(bus);
         ITEMS.register(bus);

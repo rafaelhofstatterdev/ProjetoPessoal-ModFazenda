@@ -25,6 +25,8 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     UUID farm;
     String label = "";
     int number;
+    int reach; // Barn supply upgrades.
+    long supplied = Long.MIN_VALUE; // Last day a barn filled this feeder.
     long entryUntil; // Short-lived request from a returning hen, never persisted.
     final Map<UUID,String> status = new HashMap<>();
     CoopStorage(BlockPos pos, BlockState state) { super(COOP_TYPE.get(),pos,state); }
@@ -102,7 +104,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
         };
     }
     @Override public boolean canPlaceItem(int i,ItemStack stack) {
-        return getBlockState().is(FEED.get()) && (stack.is(ItemTags.CHICKEN_FOOD) || stack.is(Garden.FEED.get()) || Passatempos.Companion.getSeeds().contains(stack.getItem()));
+        return getBlockState().is(FEED.get()) && (stack.is(ItemTags.CHICKEN_FOOD) || stack.is(Garden.FEED.get()) || Supply.grain(stack) || Passatempos.Companion.getSeeds().contains(stack.getItem()));
     }
     @Override public int[] getSlotsForFace(Direction face) {
         return (face==Direction.DOWN ? getBlockState().is(EGGS.get()) : getBlockState().is(FEED.get())) ? SLOTS : NONE;
@@ -113,8 +115,10 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     @Override public boolean canTakeItemThroughFace(int i,ItemStack stack,Direction face) {
         return face==Direction.DOWN && getBlockState().is(EGGS.get());
     }
-    // Soy feed first, then the plainest seeds.
-    private static int rank(ItemStack meal) { return meal.is(Garden.FEED.get()) ? -1 : SeedBag.quality(meal); }
+    // Soy feed first, then grain, then the plainest seeds.
+    private static int rank(ItemStack meal) {
+        return meal.is(Garden.FEED.get()) ? -2 : Supply.grain(meal) ? -1 : SeedBag.quality(meal);
+    }
     int seed() {
         int best=-1;
         for (int i : SLOTS) if (canPlaceItem(i,items.get(i)) && (best<0 || rank(items.get(i))<rank(items.get(best)))) best=i;
@@ -167,6 +171,8 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
             UUID animal=in.read("bed"+slot,UUIDUtil.CODEC).orElse(null);
             if (animal!=null) herd.put(slot,animal);
         }
+        reach=Math.clamp(in.getIntOr("reach",0),0,Supply.MAX_LEVEL);
+        supplied=in.getLongOr("supplied",Long.MIN_VALUE);
         farm=in.read("farm",UUIDUtil.CODEC).orElse(null);
         label=in.getStringOr("label","");
         number=in.getIntOr("number",0);
@@ -179,6 +185,8 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     @Override protected void saveAdditional(ValueOutput out) {
         super.saveAdditional(out);
         herd.forEach((slot,id) -> out.store("bed"+slot,UUIDUtil.CODEC,id));
+        if (reach>0) out.putInt("reach",reach);
+        if (supplied!=Long.MIN_VALUE) out.putLong("supplied",supplied);
         if (farm!=null) out.store("farm",UUIDUtil.CODEC,farm);
         if (building()) {
             out.putInt("elapsed",elapsed);
@@ -191,6 +199,8 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     }
     @Override public void preRemoveSideEffects(BlockPos pos,BlockState state) {
         if (paid && building() && level instanceof ServerLevel server) refund(server,pos);
+        if (reach>0 && level instanceof ServerLevel server)
+            net.minecraft.world.level.block.Block.popResource(server,pos,new ItemStack(Supply.PULLEY.get(),reach));
         if (getBlockState().is(COOP.get()) && level instanceof ServerLevel server) {
             var data=Coop.registry(server);
             for (var h : data.flock(Coop.dim(server),pos)) data.release(h.hen());

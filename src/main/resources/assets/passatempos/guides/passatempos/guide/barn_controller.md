@@ -906,6 +906,8 @@ Everyone can use the stores. Install four [silos](grain_silo.md) in two pairs be
 
 Click the controller for silo totals and occupied crate slots. Damaged silos allow withdrawals only until repaired. Hoppers insert from above or the side and extract below. For a stalled transfer, check type, quality, free space and redstone power.
 
+The barn also [supplies troughs and feeders](supply_pulley.md) up to 32 blocks away, or 64 with pulleys.
+
 See the [stable](stable_controller.md).
 
 <Recipe id="passatempos:barn_controller" />

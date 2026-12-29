@@ -27,6 +27,8 @@ public final class HallBlock extends Rural.Facing implements EntityBlock {
             if (box.building()) box.advance(server);
             else if (state.is(STABLE.get()) && Math.floorMod(level.getGameTime()+pos.asLong(),20)==0)
                 StableRoutine.update(server,box);
+            else if (state.is(BARN.get()) && Math.floorMod(level.getGameTime()+pos.asLong(),Supply.PERIOD)==0)
+                Supply.update(server,box);
         };
     }
     static Component text(String key,Object... args) { return Component.translatable("hall.passatempos."+key,args); }
@@ -55,7 +57,16 @@ public final class HallBlock extends Rural.Facing implements EntityBlock {
                 var missing=HallLayout.missing(level,box);
                 if (missing!=null) p.sendOverlayMessage(text("missing",missing.toShortString()));
                 else if (state.is(STABLE.get())) p.sendOverlayMessage(text("herd",box.herd.size()));
-                else {
+                else if (p.getMainHandItem().is(Supply.PULLEY.get())) {
+                    if (box.reach>=Supply.MAX_LEVEL) p.sendOverlayMessage(text("reach_max",Supply.range(box.reach)));
+                    else {
+                        box.reach++;
+                        box.setChanged();
+                        p.getMainHandItem().consume(1,p);
+                        level.playSound(null,pos,net.minecraft.sounds.SoundEvents.CHAIN_PLACE,net.minecraft.sounds.SoundSource.BLOCKS,1,1);
+                        p.sendOverlayMessage(text("reach",Supply.range(box.reach),Supply.targets(server,box).size()));
+                    }
+                } else {
                     int crops=0,occupied=0;
                     var site=Coop.layout(box);
                     for (var part : HallLayout.parts(Blueprint.Project.BARN,site.inward())) {
@@ -65,7 +76,7 @@ public final class HallBlock extends Rural.Facing implements EntityBlock {
                             else for (int i=0;i<27;i++) if (!storage.getItem(i).isEmpty()) occupied++;
                         }
                     }
-                    p.sendOverlayMessage(text("barn",crops,occupied));
+                    p.sendOverlayMessage(text("barn",crops,occupied,Supply.range(box.reach),Supply.targets(server,box).size()));
                 }
             }
         }
