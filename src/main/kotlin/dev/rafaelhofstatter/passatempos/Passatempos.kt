@@ -102,12 +102,16 @@ class Passatempos(bus: IEventBus) {
             event.accept(Garden.ESPRESSO.get())
             event.accept(Garden.LATTE.get())
             event.accept(Garden.MOCHA.get())
+            event.accept(Garden.BEER.get())
             Garden.CROPS.take(12).forEach { event.accept(it.produce().get()) }
             event.accept(Garden.ROASTED.get())
             event.accept(Garden.SALAD.get())
         }
         if (event.tabKey == CreativeModeTabs.INGREDIENTS) {
             Garden.CROPS.drop(12).take(3).forEach { event.accept(it.produce().get()) }
+            event.accept(Garden.FEED.get())
+            event.accept(Linen.FABRIC.get())
+            event.accept(Linen.TABLECLOTH.get())
             event.accept(Garden.ROASTED_COFFEE.get())
             event.accept(Garden.GROUND.get())
             event.accept(Garden.CLAY_CUP.get())

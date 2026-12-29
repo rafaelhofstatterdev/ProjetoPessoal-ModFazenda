@@ -32,5 +32,6 @@ navigation:
 
 - [Banco rural](farm_bench.md)
 - [Mesa rural](farm_table.md)
+- [Cortina, toalha e almofada](cotton_fabric.md)
 - [Barril rural](farm_barrel.md)
 - [Carroça de hortaliças](farm_cart.md)

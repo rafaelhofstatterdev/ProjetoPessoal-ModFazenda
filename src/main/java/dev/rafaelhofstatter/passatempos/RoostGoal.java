@@ -99,9 +99,9 @@ final class RoostGoal extends Goal {
         if (home!=null && home.controller().equals(controller.getBlockPos()) && home.farm().equals(controller.farm)
             && Coop.layout(controller).missing(level)==null && level.getBlockEntity(target) instanceof CoopStorage feed
             && bond.fed()!=Livestock.day(hen) && feed.seed()>=0) {
-            feed.removeItem(feed.seed(),1);
+            var meal=feed.removeItem(feed.seed(),1);
             feed.setChanged();
-            hen.setData(Livestock.BOND.get(),bond.care(Livestock.day(hen),true));
+            hen.setData(Livestock.BOND.get(),bond.feed(Livestock.day(hen),meal));
             level.sendParticles(ParticleTypes.HAPPY_VILLAGER,center.x,center.y+.25,center.z,4,.1,.1,.1,.01);
             status("ready");
         }

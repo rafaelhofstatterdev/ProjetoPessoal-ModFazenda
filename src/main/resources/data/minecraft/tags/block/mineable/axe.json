@@ -22,6 +22,7 @@
     "passatempos:coop_controller",
     "passatempos:chicken_nest",
     "passatempos:coop_feeder",
-    "passatempos:egg_basket"
+    "passatempos:egg_basket",
+    "passatempos:beer_barrel"
   ]
 }

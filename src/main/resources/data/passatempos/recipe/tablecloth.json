@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "passatempos:cotton_fabric",
+    "passatempos:cotton_fabric",
+    "passatempos:cotton_fabric",
+    "minecraft:green_dye"
+  ],
+  "result": {
+    "id": "passatempos:tablecloth",
+    "count": 1
+  }
+}

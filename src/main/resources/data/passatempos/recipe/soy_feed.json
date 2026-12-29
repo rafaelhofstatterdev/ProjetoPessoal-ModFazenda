@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "passatempos:soybean",
+    "passatempos:soybean",
+    "minecraft:wheat"
+  ],
+  "result": {
+    "id": "passatempos:soy_feed",
+    "count": 4
+  }
+}

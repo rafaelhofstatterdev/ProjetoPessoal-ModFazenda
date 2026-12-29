@@ -82,7 +82,8 @@ final class StableRoutine {
             var bond=a.getData(Livestock.BOND.get());
             long day=Livestock.day(a);
             if (bond.fed()!=day && !feed.isEmpty() && (inside.contains(a.position()) || outside.contains(a.position()))) {
-                if (!feed.take(1).isEmpty()) a.setData(Livestock.BOND.get(),bond.care(day,true));
+                var meal=feed.take(1);
+                if (!meal.isEmpty()) a.setData(Livestock.BOND.get(),bond.feed(day,meal));
             }
             if (yard ? outside.contains(a.position()) : bed.closerToCenterThan(a.position(),1.15)) continue;
             var target=yard ? site.at((i%4)*2-3,0,13+i/4*2) : bed;

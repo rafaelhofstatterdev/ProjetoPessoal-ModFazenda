@@ -28,7 +28,7 @@ public final class PassatemposJei implements IModPlugin {
         var foods = new ArrayList<Item>();
         foods.addAll(java.util.List.of(Items.WHEAT, Items.CARROT, Items.POTATO, Items.BEETROOT,
             Items.PUMPKIN, Garden.GROUND.get(), Garden.ROASTED_COFFEE.get(), Garden.BREW.get(),
-            Garden.ESPRESSO.get(), Garden.LATTE.get(), Garden.MOCHA.get(), Garden.ROASTED.get(), Garden.SALAD.get()));
+            Garden.ESPRESSO.get(), Garden.LATTE.get(), Garden.MOCHA.get(), Garden.BEER.get(), Garden.ROASTED.get(), Garden.SALAD.get()));
         for (var crop : Garden.CROPS) foods.add(crop.produce().get());
         for (var food : foods) registration.addIngredientInfo(food,
             Component.translatable("sales.passatempos.lot", SalesBoxEntity.price(food.getDefaultInstance())));

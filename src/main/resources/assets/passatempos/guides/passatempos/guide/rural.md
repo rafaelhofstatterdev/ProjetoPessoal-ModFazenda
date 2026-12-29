@@ -32,5 +32,6 @@ navigation:
 
 - [Farm Bench](farm_bench.md)
 - [Farm Table](farm_table.md)
+- [Curtain, tablecloth and cushion](cotton_fabric.md)
 - [Farm Barrel](farm_barrel.md)
 - [Produce Cart](farm_cart.md)

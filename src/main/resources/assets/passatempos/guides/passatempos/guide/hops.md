@@ -35,4 +35,4 @@ Buy a gray seed for one emerald at the [stall](seed_stall.md) or break the wild 
 
 Place a [trellis](trellis.md) next to the base and allow two blocks of height. In survival, right-click at 100% to harvest. The plant returns to flowering with its star intact.
 
-Sell 16 raw units for one emerald or use the [composter](compost_bin.md). Yellow and purple [stars](quality.md) multiply growth and yield by 2 and 5. A [greenhouse](greenhouse.md) allows year-round growth.
+Ferment it with wheat in the [beer barrel](beer_barrel.md). Sell 16 raw units for one emerald or use the [composter](compost_bin.md). Yellow and purple [stars](quality.md) multiply growth and yield by 2 and 5. A [greenhouse](greenhouse.md) allows year-round growth.

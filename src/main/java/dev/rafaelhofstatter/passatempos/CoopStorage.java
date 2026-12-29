@@ -102,7 +102,7 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
         };
     }
     @Override public boolean canPlaceItem(int i,ItemStack stack) {
-        return getBlockState().is(FEED.get()) && (stack.is(ItemTags.CHICKEN_FOOD) || Passatempos.Companion.getSeeds().contains(stack.getItem()));
+        return getBlockState().is(FEED.get()) && (stack.is(ItemTags.CHICKEN_FOOD) || stack.is(Garden.FEED.get()) || Passatempos.Companion.getSeeds().contains(stack.getItem()));
     }
     @Override public int[] getSlotsForFace(Direction face) {
         return (face==Direction.DOWN ? getBlockState().is(EGGS.get()) : getBlockState().is(FEED.get())) ? SLOTS : NONE;
@@ -113,10 +113,11 @@ final class CoopStorage extends BaseContainerBlockEntity implements WorldlyConta
     @Override public boolean canTakeItemThroughFace(int i,ItemStack stack,Direction face) {
         return face==Direction.DOWN && getBlockState().is(EGGS.get());
     }
+    // Soy feed first, then the plainest seeds.
+    private static int rank(ItemStack meal) { return meal.is(Garden.FEED.get()) ? -1 : SeedBag.quality(meal); }
     int seed() {
         int best=-1;
-        for (int i : SLOTS) if (canPlaceItem(i,items.get(i)) &&
-            (best<0 || SeedBag.quality(items.get(i))<SeedBag.quality(items.get(best)))) best=i;
+        for (int i : SLOTS) if (canPlaceItem(i,items.get(i)) && (best<0 || rank(items.get(i))<rank(items.get(best)))) best=i;
         return best;
     }
     boolean deposit(ItemStack egg) {

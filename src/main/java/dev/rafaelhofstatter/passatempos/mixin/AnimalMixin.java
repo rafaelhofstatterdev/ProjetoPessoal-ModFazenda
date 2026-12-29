@@ -13,6 +13,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 abstract class AnimalMixin {
     @Inject(method="mobInteract", at=@At(value="INVOKE", target="Lnet/minecraft/world/entity/animal/Animal;usePlayerItem(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/ItemStack;)V"))
     private void passatempos$feed(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
-        if (player instanceof ServerPlayer server) Livestock.care((Animal)(Object)this,server,true);
+        if (player instanceof ServerPlayer server) Livestock.care((Animal)(Object)this,server,player.getItemInHand(hand));
     }
 }

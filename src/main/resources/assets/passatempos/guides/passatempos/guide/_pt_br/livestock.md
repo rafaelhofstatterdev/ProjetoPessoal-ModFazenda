@@ -12,7 +12,7 @@ Encontre galinhas, vacas, ovelhas e cabras comuns. Mire no animal para ver dez c
 ## Rotina diária
 
 1. Agache e clique com o botão direito com a mão principal vazia para fazer carinho (+10).
-2. Alimente normalmente (+15). Use sementes de trigo para galinhas e trigo para os demais. A comida precisa ser aceita. Se o animal estiver em intervalo de reprodução, tente mais tarde.
+2. Alimente normalmente (+15). Use sementes de trigo para galinhas e trigo para os demais. A [ração de soja](soy_feed.md) serve para todos e dá +25. A comida precisa ser aceita. Se o animal estiver em intervalo de reprodução, tente mais tarde.
 
 Cada cuidado conta uma vez por animal por dia do mundo, mesmo em grupo. A reprodução continua normal. Faltar não tira pontos.
 
@@ -22,6 +22,6 @@ O primeiro cuidado cria um vínculo pessoal, mesmo que você faça parte de uma 
 
 ## Estrelas e venda
 
-Cada 100 pontos completam um coração. A estrela começa cinza, vira amarela com 4 corações (16 dias completos) e roxa com 8 (32 dias). O máximo é 10 em 40 dias.
+Cada 100 pontos completam um coração. A estrela começa cinza, vira amarela com 4 corações (16 dias completos) e roxa com 8 (32 dias). O máximo é 10 em 40 dias. A ração de soja encurta esses prazos.
 
 A qualidade é definida na postura do ovo, na tosquia com tesoura e na ordenha de vacas ou cabras com balde vazio. A quantidade permanece igual. A ordenha pode ser repetida imediatamente. Consulte a [caixa de vendas](sales_box.md) para os lotes e a devolução dos baldes.

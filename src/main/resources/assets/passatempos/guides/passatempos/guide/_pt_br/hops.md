@@ -35,4 +35,4 @@ Compre uma semente cinza por uma esmeralda na [banca](seed_stall.md) ou quebre a
 
 Instale uma [treliça](trellis.md) ao lado da base e deixe espaço para dois blocos de altura. Na sobrevivência, clique com o botão direito aos 100% para colher. A planta volta à floração com a mesma estrela.
 
-Venda 16 unidades cruas por uma esmeralda ou use a [composteira](compost_bin.md). As [estrelas](quality.md) amarela e roxa multiplicam crescimento e produção por 2 e 5. A [estufa](greenhouse.md) permite cultivar o ano inteiro.
+Fermente com trigo no [barril de cerveja](beer_barrel.md). Venda 16 unidades cruas por uma esmeralda ou use a [composteira](compost_bin.md). As [estrelas](quality.md) amarela e roxa multiplicam crescimento e produção por 2 e 5. A [estufa](greenhouse.md) permite cultivar o ano inteiro.

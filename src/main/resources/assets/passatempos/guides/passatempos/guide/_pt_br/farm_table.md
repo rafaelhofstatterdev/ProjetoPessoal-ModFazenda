@@ -13,4 +13,6 @@ Combine tábuas de carvalho, cobre, lã vermelha e gravetos. Mire em um dos quat
 
 <Recipe id="passatempos:farm_table" />
 
+Vista a mesa com a [toalha de algodão](cotton_fabric.md).
+
 [Decoração rural](rural.md) · [Banco rural](farm_bench.md)

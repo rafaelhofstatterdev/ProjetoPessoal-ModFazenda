@@ -45,14 +45,19 @@ public final class Rural {
     static final DeferredBlock<Bench> BENCH = BLOCKS.registerBlock("farm_bench", Bench::new);
     static final DeferredBlock<FarmBarrel> BARREL = BLOCKS.registerBlock("farm_barrel", FarmBarrel::new);
     static final DeferredBlock<Display> CART = BLOCKS.registerBlock("farm_cart", p -> new Display(p, true));
-    static final DeferredBlock<Display> TABLE = BLOCKS.registerBlock("farm_table", p -> new Display(p, true));
+    static final DeferredBlock<Linen.Table> TABLE = BLOCKS.registerBlock("farm_table", Linen.Table::new);
+    static final DeferredBlock<Linen.Curtain> CURTAIN = BLOCKS.registerBlock("cotton_curtain", Linen.Curtain::new);
+    static final DeferredBlock<Linen.Cushion> CUSHION = BLOCKS.registerBlock("cotton_cushion", Linen.Cushion::new);
+    static final DeferredBlock<BeerBarrel> BREWERY = BLOCKS.registerBlock("beer_barrel", BeerBarrel::new);
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, ID);
     static final DeferredHolder<EntityType<?>, EntityType<Bench.Seat>> SEAT = ENTITIES.register("bench_seat", id ->
         EntityType.Builder.<Bench.Seat>of(Bench.Seat::new, MobCategory.MISC).sized(.1f,.1f).noSummon()
             .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
     static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FarmBarrel.Storage>> BARREL_TYPE =
         TYPES.register("farm_barrel", () -> new BlockEntityType<>(FarmBarrel.Storage::new, BARREL.get()));
-    public static final List<DeferredBlock<? extends Block>> ALL = List.of(SIGN, CRATE, CROW, FENCE, PATH, BENCH, BARREL, TABLE, CART, PREP, STOVE);
+    public static final List<DeferredBlock<? extends Block>> ALL = List.of(SIGN, CRATE, CROW, FENCE, PATH, BENCH, BARREL, TABLE, CART, PREP, STOVE, BREWERY, CURTAIN, CUSHION);
+    static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BeerBarrel.Brew>> BREW_TYPE =
+        TYPES.register("beer_barrel", () -> new BlockEntityType<>(BeerBarrel.Brew::new, BREWERY.get()));
     static final DeferredHolder<BlockEntityType<?>, BlockEntityType<Sample>> TYPE =
         TYPES.register("farm_display", () -> new BlockEntityType<>(Sample::new, SIGN.get(), CRATE.get(), TABLE.get(), CART.get(), PREP.get(), STOVE.get()));
 
@@ -62,6 +67,7 @@ public final class Rural {
 
     public static void register(IEventBus bus) {
         Kitchen.registerDishes();
+        Linen.init();
         ALL.forEach(ITEMS::registerSimpleBlockItem);
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -110,7 +116,7 @@ public final class Rural {
         }
     }
 
-    static final class Display extends Facing implements EntityBlock {
+    static class Display extends Facing implements EntityBlock {
         final boolean storesItem;
         Display(Properties p, boolean storesItem) { super(p); this.storesItem = storesItem; }
         @Override public Sample newBlockEntity(BlockPos pos, BlockState state) { return new Sample(pos, state); }

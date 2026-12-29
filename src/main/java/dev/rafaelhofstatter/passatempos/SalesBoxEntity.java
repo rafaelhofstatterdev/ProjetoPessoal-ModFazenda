@@ -30,7 +30,7 @@ public final class SalesBoxEntity extends BaseContainerBlockEntity implements Wo
         for (var crop : Garden.CROPS) if (stack.is(crop.produce().get())) return 16;
         if (stack.is(Garden.ROASTED_COFFEE.get()) || stack.is(Garden.GROUND.get())) return 8;
         if (stack.is(Garden.BREW.get())) return 4;
-        if (stack.is(Garden.ESPRESSO.get()) || stack.is(Garden.LATTE.get()) || stack.is(Garden.MOCHA.get())) return 2;
+        if (stack.is(Garden.ESPRESSO.get()) || stack.is(Garden.LATTE.get()) || stack.is(Garden.MOCHA.get()) || stack.is(Garden.BEER.get())) return 2;
         if (stack.is(Garden.ROASTED.get())) return 8;
         if (stack.is(Garden.SALAD.get())) return 2;
         if (!SeedShop.seeds().contains(stack.getItem())) return 0;

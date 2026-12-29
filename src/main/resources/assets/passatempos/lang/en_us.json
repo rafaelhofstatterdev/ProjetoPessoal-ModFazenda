@@ -417,5 +417,16 @@
   "hall.passatempos.select": "Sneak and click the bed with a leashed animal",
   "hall.passatempos.occupied": "Occupied bed",
   "plan.passatempos.sprinkler": "Manual sprinkler at %s • 11×11 coverage",
-  "desk.passatempos.block.passatempos.straw_bed": "Straw beds"
+  "desk.passatempos.block.passatempos.straw_bed": "Straw beds",
+  "block.passatempos.beer_barrel": "Beer Barrel",
+  "block.passatempos.cotton_curtain": "Cotton Curtain",
+  "block.passatempos.cotton_cushion": "Cotton Cushion",
+  "item.passatempos.farm_beer": "Farm Beer",
+  "item.passatempos.cotton_fabric": "Cotton Fabric",
+  "item.passatempos.tablecloth": "Tablecloth",
+  "item.passatempos.soy_feed": "Soy Feed",
+  "brew.passatempos.fill": "Hops %s/4 • Wheat %s/4 • Bottles %s/4",
+  "brew.passatempos.sealed": "Barrel sealed • %s beers in one day",
+  "brew.passatempos.wait": "Fermenting • %s%% • %s in-game hours left",
+  "brew.passatempos.ready": "%s beers ready • Collect with an empty hand"
 }
