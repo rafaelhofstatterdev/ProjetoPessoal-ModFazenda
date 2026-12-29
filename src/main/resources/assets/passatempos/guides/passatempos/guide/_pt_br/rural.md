@@ -20,6 +20,8 @@ navigation:
 - [Caixa de hortaliças](produce_crate.md)
 - [Placa de cultivo](crop_sign.md)
 
+- [Decorações do quadro](order_prizes.md)
+
 ## Mobiliário
 
 <GameScene zoom="2">

@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "passatempos:block/order_board",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "passatempos:block/order_board",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "passatempos:block/order_board",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "passatempos:block/order_board",
+      "y": 270
+    }
+  }
+}

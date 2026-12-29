@@ -23,6 +23,8 @@
     "passatempos:chicken_nest",
     "passatempos:coop_feeder",
     "passatempos:egg_basket",
-    "passatempos:beer_barrel"
+    "passatempos:beer_barrel",
+    "passatempos:order_board",
+    "passatempos:prize_pumpkin"
   ]
 }

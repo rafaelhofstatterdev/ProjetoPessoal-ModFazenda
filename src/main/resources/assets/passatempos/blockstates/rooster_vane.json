@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "passatempos:block/rooster_vane",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "passatempos:block/rooster_vane",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "passatempos:block/rooster_vane",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "passatempos:block/rooster_vane",
+      "y": 270
+    }
+  }
+}

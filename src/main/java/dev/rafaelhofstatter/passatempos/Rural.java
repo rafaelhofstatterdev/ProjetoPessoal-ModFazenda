@@ -27,7 +27,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
 
 public final class Rural {
     private static final String ID = PassatemposKt.MOD_ID;
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
+    static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ID);
     static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ID);
     private static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, ID);
     static final IntegerProperty HAT = IntegerProperty.create("hat", 0, 2);
@@ -69,6 +69,8 @@ public final class Rural {
         Kitchen.registerDishes();
         Linen.init();
         Supply.init();
+        Prize.init();
+        Prize.ALL.forEach(ITEMS::registerSimpleBlockItem);
         ALL.forEach(ITEMS::registerSimpleBlockItem);
         BLOCKS.register(bus);
         ITEMS.register(bus);

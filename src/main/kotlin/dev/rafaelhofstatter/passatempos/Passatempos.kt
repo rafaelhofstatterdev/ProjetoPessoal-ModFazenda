@@ -67,6 +67,7 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.BOX.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.DESK.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.ADMIN.get())
+        if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(SeedShop.ORDERS.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(CompostBin.BIN.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(Greenhouse.PLAN.get())
@@ -93,6 +94,7 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(Irrigation.SPRINKLER.get())
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             Rural.ALL.forEach { event.accept(it.get()) }
+            Prize.ALL.forEach { event.accept(it.get()) }
             event.accept(SeedShop.ROASTER.get())
             event.accept(SeedShop.MILL.get())
             event.accept(SeedShop.MAKER.get())

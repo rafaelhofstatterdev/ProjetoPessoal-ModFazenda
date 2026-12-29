@@ -29,6 +29,7 @@ navigation:
 - [Galinheiro](coop.md)
 - [Decoração rural](rural.md)
 - [Diário alimentar](food_diary.md)
+- [Quadro de encomendas](order_board.md)
 - [Mesa administrativa](farm_desk.md)
 
 [Amizade animal](livestock.md)
