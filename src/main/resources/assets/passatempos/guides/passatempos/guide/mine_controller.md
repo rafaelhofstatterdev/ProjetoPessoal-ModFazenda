@@ -82,12 +82,12 @@ Sleeping counts too. The output reaches the [cart](gnome_cart.md) at sunrise. Me
 One gnome moves in when the hill is complete. Different decorations within 8 blocks bring the others: 4 kinds for the second, 8 for the third and 12 for the fourth.
 
 - Flowers (up to 4 kinds), lanterns, candles, flower pots, campfires, pumpkins, beehives, bells and hay bales count.
-- From Passatempos, the crop sign, produce crate, scarecrow, fence, path, bench, barrel, table, cart, cushion, beer barrel, seed stall, composter, trellis, [order board](order_board.md) and [its decorations](order_prizes.md) count.
+- From Passatempos, the crop sign, produce crate, scarecrow, fence, path, bench, barrel, table, cart, cushion, beer barrel, seed stall, composter, trellis, [order board](order_board.md) [its decorations](order_prizes.md) and the [gnome keepsakes](gnome_visits.md) count.
 - Repeating a decoration adds nothing. Colors and variants of one piece count once.
 
 ## A gnome's day
 
-In the morning the cart leaves the tunnel and the gnomes stroll around the garden and the hill. At night they go in with lanterns, and you can hear their picks. They are only residents: they never attack, die or block your way.
+In the morning the cart leaves the tunnel and the gnomes stroll around the garden and the hill. At night they go in with lanterns, and you can hear their picks. They are only residents: they never attack, die or block your way. Now and then, one of them [visits whoever sleeps nearby](gnome_visits.md).
 
 ## If nothing arrives
 

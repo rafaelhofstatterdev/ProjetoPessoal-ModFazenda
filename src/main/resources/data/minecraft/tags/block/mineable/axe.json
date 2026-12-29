@@ -29,6 +29,8 @@
     "passatempos:mine_controller",
     "passatempos:gnome_house",
     "passatempos:gnome_rail",
-    "passatempos:gnome_cart"
+    "passatempos:gnome_cart",
+    "passatempos:wooden_gnome",
+    "passatempos:gnome_door"
   ]
 }

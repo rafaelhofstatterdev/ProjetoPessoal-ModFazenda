@@ -21,6 +21,7 @@ navigation:
 - [Crop Marker](crop_sign.md)
 
 - [Order Board Decorations](order_prizes.md)
+- [Gnome keepsakes](gnome_visits.md)
 
 Varied decorations near the [gnome mine](mine_controller.md) attract more residents.
 

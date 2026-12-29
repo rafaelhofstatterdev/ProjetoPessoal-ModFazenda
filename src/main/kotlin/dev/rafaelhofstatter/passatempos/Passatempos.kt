@@ -97,6 +97,7 @@ class Passatempos(bus: IEventBus) {
         if (event.tabKey == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             Rural.ALL.forEach { event.accept(it.get()) }
             Prize.ALL.forEach { event.accept(it.get()) }
+            GnomeGift.KEEPSAKES.forEach { event.accept(it.get()) }
             event.accept(SeedShop.ROASTER.get())
             event.accept(SeedShop.MILL.get())
             event.accept(SeedShop.MAKER.get())

@@ -37,3 +37,4 @@ navigation:
 - [Alpine stable](stable_controller.md)
 - [Alpine barn](barn_controller.md)
 - [Gnome Mine](mine_controller.md)
+- [Gnome Visits](gnome_visits.md)
