@@ -21,6 +21,7 @@ import net.neoforged.neoforge.registries.*;
 
 public final class Livestock {
     private static final DeferredRegister<AttachmentType<?>> DATA = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, PassatemposKt.MOD_ID);
+    static final int MEAL=15, RICH_MEAL=25;
     record Bond(UUID owner, boolean farm, int points, long pet, long fed) {
         static final Bond NONE = new Bond(new UUID(0,0),false,0,Long.MIN_VALUE,Long.MIN_VALUE);
         static final Codec<Bond> CODEC = RecordCodecBuilder.create(b -> b.group(
@@ -32,10 +33,12 @@ public final class Livestock {
         SeedQuality quality() {
             return points>=800 ? SeedQuality.PURPLE : points>=400 ? SeedQuality.YELLOW : SeedQuality.GRAY;
         }
-        Bond care(long day, boolean food) {
+        Bond care(long day, boolean food) { return care(day,food,food ? MEAL : 10); }
+        Bond care(long day, boolean food, int gain) {
             if ((food ? fed : pet) == day) return this;
-            return new Bond(owner,farm,Math.min(1000,points+(food?15:10)),food?pet:day,food?day:fed);
+            return new Bond(owner,farm,Math.min(1000,points+gain),food?pet:day,food?day:fed);
         }
+        Bond feed(long day, ItemStack meal) { return care(day,true,meal.is(Garden.FEED.get()) ? RICH_MEAL : MEAL); }
         Bond bind(UUID player, FarmRegistry data) {
             if (!equals(NONE) && (!farm || data.exists(owner))) return this;
             return new Bond(player,false,points,pet,fed);
@@ -66,11 +69,12 @@ public final class Livestock {
         var player=event.getEntity();
         if (event.getHand()!=InteractionHand.MAIN_HAND || !player.getMainHandItem().isEmpty() ||
             !player.isShiftKeyDown() || player.isSpectator() || !supported(event.getTarget())) return;
-        if (player instanceof ServerPlayer server) care(event.getTarget(),server,false);
+        if (player instanceof ServerPlayer server) care(event.getTarget(),server,ItemStack.EMPTY);
         event.setCancellationResult(InteractionResult.SUCCESS);
         event.setCanceled(true);
     }
-    public static void care(Entity animal, ServerPlayer player, boolean food) {
+    public static void care(Entity animal, ServerPlayer player, ItemStack meal) {
+        boolean food=!meal.isEmpty();
         if (!supported(animal) || !animal.isAlive() || player.isSpectator()) return;
         var data=FarmDesk.registry(player);
         Bond old=animal.getData(BOND.get());
@@ -81,7 +85,7 @@ public final class Livestock {
             player.sendOverlayMessage(Component.translatable("animal.passatempos.other"));
             return;
         }
-        Bond next=bound.care(day(animal),food);
+        Bond next=food ? bound.feed(day(animal),meal) : bound.care(day(animal),false);
         if (!old.equals(next)) animal.setData(BOND.get(),next);
         if (bound==next) {
             player.sendOverlayMessage(Component.translatable("animal.passatempos.done"));

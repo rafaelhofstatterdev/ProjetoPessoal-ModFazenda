@@ -13,4 +13,6 @@ Combine oak planks, copper, red wool and sticks. Aim at one of the four corners 
 
 <Recipe id="passatempos:farm_table" />
 
+Dress it with the [cotton tablecloth](cotton_fabric.md).
+
 [Farm decorations](rural.md) · [Farm Bench](farm_bench.md)

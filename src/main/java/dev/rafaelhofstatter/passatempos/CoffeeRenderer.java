@@ -30,7 +30,8 @@ public final class CoffeeRenderer implements BlockEntityRenderer<CoffeeStation.W
     @Override public void extractRenderState(CoffeeStation.Work work, State s, float partial, Vec3 camera,
             ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(work, s, partial, camera, overlay);
-        var level = (net.minecraft.client.multiplayer.ClientLevel) work.getLevel();
+        // GuideME scenes use their own level type.
+        var level = work.getLevel();
         s.kind = work.kind;
         s.angle = work.getBlockState().getValue(BlockStateProperties.LIT)
             ? (level.getGameTime() % 20 + partial) * 18f : 0;
@@ -39,9 +40,11 @@ public final class CoffeeRenderer implements BlockEntityRenderer<CoffeeStation.W
             var part = new MovingBlockRenderState();
             part.blockPos = part.randomSeedPos = s.blockPos;
             part.blockState = block.defaultBlockState();
-            part.biome = level.getBiome(s.blockPos);
-            part.lightEngine = level.getLightEngine();
-            part.cardinalLighting = level.cardinalLighting();
+            if (level instanceof net.minecraft.client.multiplayer.ClientLevel client) {
+                part.biome = client.getBiome(s.blockPos);
+                part.lightEngine = client.getLightEngine();
+                part.cardinalLighting = client.cardinalLighting();
+            }
             s.parts[i++] = part;
         }
     }

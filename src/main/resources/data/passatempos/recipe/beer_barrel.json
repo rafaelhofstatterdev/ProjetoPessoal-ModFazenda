@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "P P",
+    "SCS"
+  ],
+  "key": {
+    "P": "minecraft:oak_planks",
+    "C": "minecraft:copper_ingot",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "passatempos:beer_barrel",
+    "count": 1
+  }
+}

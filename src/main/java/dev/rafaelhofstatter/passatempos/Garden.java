@@ -76,6 +76,15 @@ public final class Garden {
     public static final DeferredItem<Item> LATTE = drink("latte", MobEffects.JUMP_BOOST, 90);
     public static final DeferredItem<Item> MOCHA = drink("mocha", MobEffects.REGENERATION, 10);
 
+    /** Animal feed ground from soybeans. It is worth more friendship than plain food. */
+    public static final DeferredItem<Item> FEED = ITEMS.registerItem("soy_feed", Item::new);
+    public static final DeferredItem<Item> BEER = ITEMS.registerItem("farm_beer", p -> new Item(p.stacksTo(16)
+        .craftRemainder(Items.GLASS_BOTTLE).food(
+            new FoodProperties.Builder().nutrition(3).saturationModifier(.4f).alwaysEdible().build(),
+            net.minecraft.world.item.component.Consumables.defaultDrink()
+                .onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(
+                    new MobEffectInstance(MobEffects.ABSORPTION, 60 * 20), 1f)).build()).usingConvertsTo(Items.GLASS_BOTTLE)));
+
     private static DeferredItem<Item> drink(String name, net.minecraft.core.Holder<MobEffect> effect, int seconds) {
         return ITEMS.registerItem(name, p -> new Item(p.stacksTo(1).food(
             new FoodProperties.Builder().nutrition(4).saturationModifier(.5f).alwaysEdible().build(),
@@ -109,6 +118,9 @@ public final class Garden {
     public static final DeferredItem<Item> SALAD = ITEMS.registerItem("vegetable_salad",
         p -> new Item(p.stacksTo(1).food(food(8, 0.7f)).usingConvertsTo(Items.BOWL)));
 
+    static Variety variety(String name) {
+        return CROPS.stream().filter(v -> v.crop.getId().getPath().equals(name + "_crop")).findFirst().orElseThrow();
+    }
     public static Variety variety(Block block) {
         if (block instanceof CornBlock tall && tall.upper) return variety(tall.base());
         return CROPS.stream().filter(v -> block == v.crop.get()).findFirst().orElseThrow();

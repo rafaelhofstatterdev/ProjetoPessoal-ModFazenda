@@ -29,7 +29,7 @@ Buy a gray seed for one emerald at the stall. Alternatively, break the wild plan
 
 Use seeds on farmland.
 
-At 100%, break the plant and sow a new seed. Each raw item restores one hunger icon. Sell 16 units for one emerald or compost the leftovers.
+At 100%, break the plant and sow a new seed. Each raw item restores one hunger icon. Mix it with wheat to make [soy feed](soy_feed.md). Sell 16 units for one emerald or compost the leftovers.
 
 ## See also
 

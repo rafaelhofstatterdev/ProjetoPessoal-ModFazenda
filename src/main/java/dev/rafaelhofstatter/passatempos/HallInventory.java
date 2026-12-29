@@ -57,7 +57,7 @@ final class HallInventory extends BaseContainerBlockEntity {
     }
     @Override public boolean canPlaceItem(int i,ItemStack s) {
         if (getBlockState().is(CRATE.get())) return true;
-        if (getBlockState().is(TROUGH.get())) return s.is(Items.WHEAT);
+        if (getBlockState().is(TROUGH.get())) return s.is(Items.WHEAT) || s.is(Garden.FEED.get());
         var first=sample();
         return harvest(s) && (first.isEmpty() || ItemStack.isSameItemSameComponents(s,first)) && assembled();
     }

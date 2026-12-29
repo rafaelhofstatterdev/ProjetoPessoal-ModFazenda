@@ -25,6 +25,7 @@ Os 12 alimentos da horta, do milho ao repolho, podem ser consumidos crus. Cada u
 
 ## Outras receitas
 
+- [Barril de cerveja](beer_barrel.md)
 - [Café](coffee.md)
 - [Torrador](roaster.md)
 - [Moedor de café](coffee_mill.md)

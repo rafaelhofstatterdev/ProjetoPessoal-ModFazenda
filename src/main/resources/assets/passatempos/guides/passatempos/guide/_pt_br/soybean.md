@@ -29,7 +29,7 @@ Compre uma semente cinza por uma esmeralda na banca. Outra opção é quebrar a 
 
 Use a semente na terra arada.
 
-Aos 100%, quebre a planta e replante com uma semente. Cada unidade crua recupera um ícone de fome. Venda 16 unidades por uma esmeralda ou leve as sobras à composteira.
+Aos 100%, quebre a planta e replante com uma semente. Cada unidade crua recupera um ícone de fome. Misture com trigo para fazer [ração](soy_feed.md). Venda 16 unidades por uma esmeralda ou leve as sobras à composteira.
 
 ## Veja também
 

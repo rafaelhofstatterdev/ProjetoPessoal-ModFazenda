@@ -1,0 +1,132 @@
+{
+  "variants": {
+    "facing=north,hem=false,open=false,rod=false": {
+      "model": "passatempos:block/cotton_curtain_lower_joined",
+      "y": 0
+    },
+    "facing=north,hem=false,open=false,rod=true": {
+      "model": "passatempos:block/cotton_curtain_joined",
+      "y": 0
+    },
+    "facing=north,hem=false,open=true,rod=false": {
+      "model": "passatempos:block/cotton_curtain_open_lower_joined",
+      "y": 0
+    },
+    "facing=north,hem=false,open=true,rod=true": {
+      "model": "passatempos:block/cotton_curtain_open_joined",
+      "y": 0
+    },
+    "facing=north,hem=true,open=false,rod=false": {
+      "model": "passatempos:block/cotton_curtain_lower",
+      "y": 0
+    },
+    "facing=north,hem=true,open=false,rod=true": {
+      "model": "passatempos:block/cotton_curtain",
+      "y": 0
+    },
+    "facing=north,hem=true,open=true,rod=false": {
+      "model": "passatempos:block/cotton_curtain_open_lower",
+      "y": 0
+    },
+    "facing=north,hem=true,open=true,rod=true": {
+      "model": "passatempos:block/cotton_curtain_open",
+      "y": 0
+    },
+    "facing=east,hem=false,open=false,rod=false": {
+      "model": "passatempos:block/cotton_curtain_lower_joined",
+      "y": 90
+    },
+    "facing=east,hem=false,open=false,rod=true": {
+      "model": "passatempos:block/cotton_curtain_joined",
+      "y": 90
+    },
+    "facing=east,hem=false,open=true,rod=false": {
+      "model": "passatempos:block/cotton_curtain_open_lower_joined",
+      "y": 90
+    },
+    "facing=east,hem=false,open=true,rod=true": {
+      "model": "passatempos:block/cotton_curtain_open_joined",
+      "y": 90
+    },
+    "facing=east,hem=true,open=false,rod=false": {
+      "model": "passatempos:block/cotton_curtain_lower",
+      "y": 90
+    },
+    "facing=east,hem=true,open=false,rod=true": {
+      "model": "passatempos:block/cotton_curtain",
+      "y": 90
+    },
+    "facing=east,hem=true,open=true,rod=false": {
+      "model": "passatempos:block/cotton_curtain_open_lower",
+      "y": 90
+    },
+    "facing=east,hem=true,open=true,rod=true": {
+      "model": "passatempos:block/cotton_curtain_open",
+      "y": 90
+    },
+    "facing=south,hem=false,open=false,rod=false": {
+      "model": "passatempos:block/cotton_curtain_lower_joined",
+      "y": 180
+    },
+    "facing=south,hem=false,open=false,rod=true": {
+      "model": "passatempos:block/cotton_curtain_joined",
+      "y": 180
+    },
+    "facing=south,hem=false,open=true,rod=false": {
+      "model": "passatempos:block/cotton_curtain_open_lower_joined",
+      "y": 180
+    },
+    "facing=south,hem=false,open=true,rod=true": {
+      "model": "passatempos:block/cotton_curtain_open_joined",
+      "y": 180
+    },
+    "facing=south,hem=true,open=false,rod=false": {
+      "model": "passatempos:block/cotton_curtain_lower",
+      "y": 180
+    },
+    "facing=south,hem=true,open=false,rod=true": {
+      "model": "passatempos:block/cotton_curtain",
+      "y": 180
+    },
+    "facing=south,hem=true,open=true,rod=false": {
+      "model": "passatempos:block/cotton_curtain_open_lower",
+      "y": 180
+    },
+    "facing=south,hem=true,open=true,rod=true": {
+      "model": "passatempos:block/cotton_curtain_open",
+      "y": 180
+    },
+    "facing=west,hem=false,open=false,rod=false": {
+      "model": "passatempos:block/cotton_curtain_lower_joined",
+      "y": 270
+    },
+    "facing=west,hem=false,open=false,rod=true": {
+      "model": "passatempos:block/cotton_curtain_joined",
+      "y": 270
+    },
+    "facing=west,hem=false,open=true,rod=false": {
+      "model": "passatempos:block/cotton_curtain_open_lower_joined",
+      "y": 270
+    },
+    "facing=west,hem=false,open=true,rod=true": {
+      "model": "passatempos:block/cotton_curtain_open_joined",
+      "y": 270
+    },
+    "facing=west,hem=true,open=false,rod=false": {
+      "model": "passatempos:block/cotton_curtain_lower",
+      "y": 270
+    },
+    "facing=west,hem=true,open=false,rod=true": {
+      "model": "passatempos:block/cotton_curtain",
+      "y": 270
+    },
+    "facing=west,hem=true,open=true,rod=false": {
+      "model": "passatempos:block/cotton_curtain_open_lower",
+      "y": 270
+    },
+    "facing=west,hem=true,open=true,rod=true": {
+      "model": "passatempos:block/cotton_curtain_open",
+      "y": 270
+    }
+  }
+}

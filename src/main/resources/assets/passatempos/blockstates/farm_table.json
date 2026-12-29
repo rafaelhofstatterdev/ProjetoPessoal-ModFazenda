@@ -1,19 +1,35 @@
 {
   "variants": {
-    "facing=north": {
+    "facing=north,cloth=false": {
       "model": "passatempos:block/farm_table",
       "y": 0
     },
-    "facing=east": {
+    "facing=north,cloth=true": {
+      "model": "passatempos:block/farm_table_cloth",
+      "y": 0
+    },
+    "facing=east,cloth=false": {
       "model": "passatempos:block/farm_table",
       "y": 90
     },
-    "facing=south": {
+    "facing=east,cloth=true": {
+      "model": "passatempos:block/farm_table_cloth",
+      "y": 90
+    },
+    "facing=south,cloth=false": {
       "model": "passatempos:block/farm_table",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,cloth=true": {
+      "model": "passatempos:block/farm_table_cloth",
+      "y": 180
+    },
+    "facing=west,cloth=false": {
       "model": "passatempos:block/farm_table",
+      "y": 270
+    },
+    "facing=west,cloth=true": {
+      "model": "passatempos:block/farm_table_cloth",
       "y": 270
     }
   }

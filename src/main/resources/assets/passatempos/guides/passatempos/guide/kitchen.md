@@ -25,6 +25,7 @@ All 12 garden foods from corn through cabbage can be eaten raw for 2 hunger poin
 
 ## Other recipes
 
+- [Beer Barrel](beer_barrel.md)
 - [Coffee](coffee.md)
 - [Coffee Roaster](roaster.md)
 - [Coffee Mill](coffee_mill.md)

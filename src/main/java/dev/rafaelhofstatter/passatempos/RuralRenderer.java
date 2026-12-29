@@ -25,7 +25,7 @@ public record RuralRenderer(ItemModelResolver resolver) implements BlockEntityRe
     }
     static class State extends BlockEntityRenderState {
         final ItemStackRenderState[] icons = java.util.stream.Stream.generate(ItemStackRenderState::new).limit(4).toArray(ItemStackRenderState[]::new);
-        boolean table, cart, stove, prep;
+        boolean cloth, table, cart, stove, prep;
         boolean crate;
         float angle, cut, heat;
         boolean cooking;
@@ -38,17 +38,19 @@ public record RuralRenderer(ItemModelResolver resolver) implements BlockEntityRe
         state.stove = sample.getBlockState().is(Rural.STOVE.get());
         state.prep = sample.getBlockState().is(Rural.PREP.get());
         state.table = state.stove || state.prep || sample.getBlockState().is(Rural.TABLE.get());
+        state.cloth = sample.getBlockState().getValueOrElse(Linen.CLOTH, false);
         state.cart = sample.getBlockState().is(Rural.CART.get());
         state.crate = state.cart || sample.getBlockState().is(Rural.CRATE.get());
-        var level = (net.minecraft.client.multiplayer.ClientLevel) sample.getLevel();
+        // GuideME scenes use their own level type.
+        var level = sample.getLevel();
         state.cooking = state.stove && sample.getBlockState().getValue(BlockStateProperties.LIT);
         state.heat = (level.getGameTime() % 40 + partial) * (float)Math.PI / 20;
         state.cut = -1;
-        if (state.prep && sample.cutUntil > level.getGameTime()) {
+        if (state.prep && sample.cutUntil > level.getGameTime() && level instanceof net.minecraft.client.multiplayer.ClientLevel client) {
             state.cut = Math.max(0, 1 - (sample.cutUntil - level.getGameTime() - partial) / Kitchen.CUT_TICKS);
-            state.blade = part(level, state, Blocks.IRON_BLOCK);
-            state.handle = part(level, state, Blocks.DARK_OAK_PLANKS);
-            state.rivet = part(level, state, Blocks.COPPER_BLOCK);
+            state.blade = part(client, state, Blocks.IRON_BLOCK);
+            state.handle = part(client, state, Blocks.DARK_OAK_PLANKS);
+            state.rivet = part(client, state, Blocks.COPPER_BLOCK);
         }
         state.angle = -sample.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING).toYRot();
         for (int i = 0; i < sample.items.size(); i++)
@@ -91,7 +93,7 @@ public record RuralRenderer(ItemModelResolver resolver) implements BlockEntityRe
                 // Lay flat sprites on the cloth and keep volumetric models upright.
                 boolean flat = bounds.getZsize() < .2;
                 if (s.stove) pose.translate(.5, 1.07, .5);
-                else pose.translate(.25 + (i % 2) * .5, s.prep ? 1.005 : .815, .25 + (i / 2) * .5);
+                else pose.translate(.25 + (i % 2) * .5, s.prep ? 1.005 : s.cloth ? .845 : .815, .25 + (i / 2) * .5);
                 if (s.cooking) {
                     pose.translate(.035 * Math.sin(s.heat * 3), .024 * (1 + Math.sin(s.heat * 6)), 0);
                     pose.mulPose(Axis.YP.rotationDegrees(5 * (float)Math.sin(s.heat * 2)));

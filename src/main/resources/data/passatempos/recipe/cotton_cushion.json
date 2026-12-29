@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "FFF",
+    "CCC"
+  ],
+  "key": {
+    "F": "passatempos:cotton_fabric",
+    "C": "passatempos:cotton"
+  },
+  "result": {
+    "id": "passatempos:cotton_cushion",
+    "count": 2
+  }
+}

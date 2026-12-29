@@ -417,5 +417,16 @@
   "hall.passatempos.select": "Agache e clique na cama com o animal no laço",
   "hall.passatempos.occupied": "Cama ocupada",
   "plan.passatempos.sprinkler": "Aspersor manual em %s • alcance 11×11",
-  "desk.passatempos.block.passatempos.straw_bed": "Camas de palha"
+  "desk.passatempos.block.passatempos.straw_bed": "Camas de palha",
+  "block.passatempos.beer_barrel": "Barril de cerveja",
+  "block.passatempos.cotton_curtain": "Cortina de algodão",
+  "block.passatempos.cotton_cushion": "Almofada de algodão",
+  "item.passatempos.farm_beer": "Cerveja da fazenda",
+  "item.passatempos.cotton_fabric": "Tecido de algodão",
+  "item.passatempos.tablecloth": "Toalha de mesa",
+  "item.passatempos.soy_feed": "Ração de soja",
+  "brew.passatempos.fill": "Lúpulo %s/4 • Trigo %s/4 • Frascos %s/4",
+  "brew.passatempos.sealed": "Barril fechado • %s cervejas em um dia",
+  "brew.passatempos.wait": "Fermentando • %s%% • Faltam %s horas do jogo",
+  "brew.passatempos.ready": "%s cervejas prontas • Retire com a mão vazia"
 }

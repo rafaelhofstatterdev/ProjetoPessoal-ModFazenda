@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SSS",
+    "FFF",
+    "FFF"
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "F": "passatempos:cotton_fabric"
+  },
+  "result": {
+    "id": "passatempos:cotton_curtain",
+    "count": 3
+  }
+}
