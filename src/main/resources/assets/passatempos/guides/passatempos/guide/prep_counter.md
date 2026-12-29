@@ -25,6 +25,8 @@ The built-in knife chops for one second. No tool is needed. During the cut the i
 - [Cornbread](cornbread.md) — 1 corn, 1 wheat and 1 egg
 - [Farm Pizza](farm_pizza.md) — 1 wheat, 1 tomato, 1 bell pepper and 1 onion
 - [Strawberry Pie](berry_pie.md) — 1 wheat, 1 strawberry, 1 egg and 1 sugar
+- [Eggplant Parmesan](eggplant_parmesan.md) — 1 eggplant, 1 tomato, 1 egg and 1 wheat
+- [Cabbage Soup](cabbage_soup.md) — 1 cabbage, 1 potato, 1 carrot and 1 onion
 - [Food Diary](food_diary.md)
 - [Strawberry Jam](strawberry_jam.md) — 1 strawberry, 1 sugar and 1 glass bottle
 - [Pickles](pickles.md) — 1 cucumber, 1 onion and 1 glass bottle

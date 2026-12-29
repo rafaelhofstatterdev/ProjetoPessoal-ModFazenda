@@ -22,6 +22,8 @@ Os 12 alimentos da horta, do milho ao repolho, podem ser consumidos crus. Cada u
 - [Pão de milho](cornbread.md) — 1 milho, 1 trigo e 1 ovo
 - [Pizza da fazenda](farm_pizza.md) — 1 trigo, 1 tomate, 1 pimentão e 1 cebola
 - [Torta de morango](berry_pie.md) — 1 trigo, 1 morango, 1 ovo e 1 açúcar
+- [Parmegiana de berinjela](eggplant_parmesan.md) — 1 berinjela, 1 tomate, 1 ovo e 1 trigo
+- [Sopa de repolho](cabbage_soup.md) — 1 repolho, 1 batata, 1 cenoura e 1 cebola
 
 ## Outras receitas
 

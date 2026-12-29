@@ -37,4 +37,5 @@ In survival, right-click or break mature strawberries, cucumbers and eggplants. 
 - [Seed Stall](seed_stall.md)
 - [Sales Box](sales_box.md)
 - [Farm Composter](compost_bin.md)
+- [Eggplant Parmesan](eggplant_parmesan.md)
 - [Crops](crops.md)

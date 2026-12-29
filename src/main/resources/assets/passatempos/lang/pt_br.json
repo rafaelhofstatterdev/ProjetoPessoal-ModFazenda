@@ -456,5 +456,9 @@
   "orders.passatempos.closed": "Já entregue",
   "orders.passatempos.expired": "Os pedidos mudaram",
   "orders.passatempos.locked": "Faltam selos ou reputação",
-  "orders.passatempos.bought": "Recebido: %s"
+  "orders.passatempos.bought": "Recebido: %s",
+  "item.passatempos.eggplant_parmesan": "Parmegiana de berinjela",
+  "item.passatempos.eggplant_parmesan_mix": "Preparo de parmegiana de berinjela",
+  "item.passatempos.cabbage_soup": "Sopa de repolho",
+  "item.passatempos.cabbage_soup_mix": "Preparo de sopa de repolho"
 }
